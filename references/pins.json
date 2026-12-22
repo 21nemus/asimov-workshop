@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-18T08:42:19.163Z",
- "retrieved": "2026-10-09 (repositories); 2026-10-21 (docs.menlo.ai export); 2026-11-18 (asimov-1 sim variants)",
+ "retrieved": "2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants)",
  "note": "Hashes are SHA-256 of the exact bytes read from the upstream revision.",
  "sources": [
   {
@@ -290,26 +290,26 @@
    "files": {}
   },
   {
-   "id": "docs.menlo.ai",
-   "repository": "https://docs.menlo.ai",
+   "id": "docs.asimov.inc",
+   "repository": "https://docs.asimov.inc",
    "commit": null,
    "why": "Hardware overview, system tour, part organisation and assembly steps. Full-text export used so the exact text read is hashable.",
-   "license": "No licence stated on the documentation site (checked 2026-10-09 and 2026-10-21). Text is paraphrased and linked, not copied.",
+   "license": "No licence stated on the documentation site (checked 2026-10-09, 2026-10-21 and 2026-12-22). Text is paraphrased and linked, not copied.",
    "files": {
     "docs-llms.txt": {
-     "sha256": "fa658556e7bc51840d5e2243ae0e4e18ae2a36c7204f4fd9d4effecf48aef69e",
-     "bytes": 35677
+     "sha256": "dbab75e3f8fc399452a8c430dc6e5ef8cae7f2caa9d3f7a5d9f68e1b1a7ad4e7",
+     "bytes": 47216
     },
     "docs-llms-full.txt": {
-     "sha256": "7c7ac81cf1432b3a8118ad4ca5026dd36160ac6fd3341ac533040bf350d025b1",
-     "bytes": 976320
+     "sha256": "8608dc756a7c79530b64b2dd83a26f6d971c74090b45820c5752f8e335397693",
+     "bytes": 743156
     }
    },
    "urls": [
-    "https://docs.menlo.ai/llms.txt",
-    "https://docs.menlo.ai/llms-full.txt"
+    "https://docs.asimov.inc/llms.txt",
+    "https://docs.asimov.inc/llms-full.txt"
    ],
-   "retrievedAt": "2026-10-21T07:54:44Z"
+   "retrievedAt": "2026-12-22T12:01:58Z"
   },
   {
    "id": "asimov-1@sim-variants",

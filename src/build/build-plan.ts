@@ -37,6 +37,13 @@ export const MODULE_VIEWS: Record<string, [number, number, number]> = {
   'right-arm': [0.5, 0.3, 0.82],
   torso: [0.9, 0.3, 0.32],
 };
+/** Steps done from behind: the RPU goes in through the open back, the hip covers close it. */
+const STEP_VIEWS: Record<string, [number, number, number]> = {
+  'pelvis/07': [-0.85, 0.3, 0.45],
+  'pelvis/08': [-0.85, 0.3, -0.45],
+  'torso/07': [-0.95, 0.3, 0.2],
+};
+const viewOf = (plan: ModulePlan, sp: StepPlan) => new Vector3(...(STEP_VIEWS[sp.step.id] ?? plan.view));
 export const MODULE_NAMES: Record<string, string> = { 'left-leg': 'Left leg', 'right-leg': 'Right leg', pelvis: 'Pelvis', 'left-arm': 'Left arm', 'right-arm': 'Right arm', torso: 'Torso and head' };
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -107,7 +114,7 @@ export function applyBuildState(robot: RobotModel, plan: ModulePlan, index: numb
 
 /** Main parts approach from outside the module; fasteners slide in along their own axis. */
 export function planFlights(robot: RobotModel, plan: ModulePlan, sp: StepPlan, pace = 1): Flight[] {
-  const view = new Vector3(...plan.view);
+  const view = viewOf(plan, sp);
   const approachWorld = new Vector3(view.x * 0.35, 0.55, view.z).normalize();
   const flights: Flight[] = [];
   const centroid = new Vector3();
@@ -167,6 +174,6 @@ export function stepShot(robot: RobotModel, plan: ModulePlan, index: number, fov
   const fov = (fovDeg * Math.PI) / 180;
   // Close enough to read the step, far enough to keep the module around it in view.
   const dist = Math.min(1.9, Math.max(0.95, (radius / Math.sin(fov / 2)) * 1.5));
-  const pos = center.clone().addScaledVector(new Vector3(...plan.view).normalize(), dist);
+  const pos = center.clone().addScaledVector(viewOf(plan, sp).normalize(), dist);
   return { position: [pos.x, Math.max(0.25, pos.y), pos.z], target: [center.x, center.y, center.z] };
 }

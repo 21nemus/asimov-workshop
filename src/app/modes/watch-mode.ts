@@ -237,15 +237,15 @@ export class WatchMode implements Mode {
           applyFlights(this.ctx.robot, flights, 0);
           this.ctx.highlights.clear('watch');
         }
-        if (k < 0) this.caption('BUILD: the left leg goes together in Menlo’s 14 documented steps.', 'From the assembly guide at docs.menlo.ai');
+        if (k < 0) this.caption('BUILD: the left leg goes together in Asimov’s 14 documented steps.', 'From the assembly guide at docs.asimov.inc');
         else if (k === CABLE_STEP) {
           // One documented electrical relationship: docs step 9 joins the two ankle actuators.
           const actuators = p.steps[k].parts.filter((q) => q.kind === 'actuator').map((q) => q.i);
           this.ctx.highlights.set('watch', actuators, 0.85);
-          this.caption('Step 9: one 100 mm XT30 (2+2) cable joins ankle actuators A and B.', 'Actuator IDs 5 and 6 · docs.menlo.ai, left leg, step 9');
+          this.caption('Step 9: one 100 mm XT30 (2+2) cable joins ankle actuators A and B.', 'Actuator IDs 5 and 6 · docs.asimov.inc, left leg, step 9');
         } else {
           const s = p.steps[k].step;
-          this.caption('BUILD: the left leg goes together in Menlo’s 14 documented steps.', `Step ${s.n} of ${p.steps.length}: ${s.title}`);
+          this.caption('BUILD: the left leg goes together in Asimov’s 14 documented steps.', `Step ${s.n} of ${p.steps.length}: ${s.title}`);
         }
         stepT += dt;
         if (flights.length) applyFlights(this.ctx.robot, flights, stepT);

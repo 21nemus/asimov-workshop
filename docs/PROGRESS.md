@@ -3,6 +3,19 @@
 Running record so another session can continue without the chat history.
 Newest entries at the top of each section.
 
+## BUILD follows the current manual (2026-12-22)
+
+Asimov's manual moved to docs.asimov.inc in a new layout. The export was re-pinned (`8608dc75…`) and
+`tools/build-assembly.mjs` rewritten for it; `tools/build-lessons.mjs` now matches parts first and
+bolts second, over all modules. What changed for a builder: `docs/DISCREPANCIES.md` D4 to D8.
+
+- All 1,184 CAD parts belong to a documented step; 110 of 112 bolt lines match in size and count.
+- The step card lists tools with the bolts they are for, and items the CAD does not contain (shoes,
+  WAGO connectors, wire) by name only. Battery, RPU and head unit arrive whole and link their page.
+- Three steps done from behind are shown from behind (`STEP_VIEWS` in `src/build/build-plan.ts`).
+- The rest of `.reference-cache/` (CAD, simulation models, viewer) is not on this machine any more:
+  `npm run sources:fetch` restores it. Two tests skip without it.
+
 ## Skins: Santa and Christmas tree (2026-12-22)
 
 Two costumes for the display robot, worn in EXPLORE and TEST only (picker in both panels, deep

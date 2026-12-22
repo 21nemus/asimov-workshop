@@ -58,10 +58,10 @@ const SOURCES = [
     license: 'BSD-3-Clause (GitHub API)', files: [],
   },
   {
-    id: 'docs.menlo.ai', repository: 'https://docs.menlo.ai', commit: null,
+    id: 'docs.asimov.inc', repository: 'https://docs.asimov.inc', commit: null,
     why: 'Hardware overview, system tour, part organisation and assembly steps. Full-text export used so the exact text read is hashable.',
-    license: 'No licence stated on the documentation site (checked 2026-10-09 and 2026-10-21). Text is paraphrased and linked, not copied.',
-    dir: '.', files: ['docs-llms.txt', 'docs-llms-full.txt'], urls: ['https://docs.menlo.ai/llms.txt', 'https://docs.menlo.ai/llms-full.txt'],
+    license: 'No licence stated on the documentation site (checked 2026-10-09, 2026-10-21 and 2026-12-22). Text is paraphrased and linked, not copied.',
+    dir: '.', files: ['docs-llms.txt', 'docs-llms-full.txt'], urls: ['https://docs.asimov.inc/llms.txt', 'https://docs.asimov.inc/llms-full.txt'],
   },
   {
     id: 'asimov-1@sim-variants', repository: 'https://github.com/menloresearch/asimov-1', commit: '43aa368adebcce099c3d80d33b37df68b6d48bf1',
@@ -97,7 +97,7 @@ function gitBlobSha256(repoDir, commit, path) {
 }
 
 function pin() {
-  const out = { generated: new Date().toISOString(), retrieved: '2026-10-09 (repositories); 2026-10-21 (docs.menlo.ai export); 2026-11-18 (asimov-1 sim variants)', note: 'Hashes are SHA-256 of the exact bytes read from the upstream revision.', sources: [], userSupplied: USER_SUPPLIED };
+  const out = { generated: new Date().toISOString(), retrieved: '2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants)', note: 'Hashes are SHA-256 of the exact bytes read from the upstream revision.', sources: [], userSupplied: USER_SUPPLIED };
   for (const s of SOURCES) {
     const entry = { ...s, files: {} };
     delete entry.dir; delete entry.gitObjects; delete entry.lfs;
@@ -107,7 +107,7 @@ function pin() {
     }
     if (s.gitObjects) for (const f of s.gitObjects) entry.files[f] = { sha256: gitBlobSha256(join(CACHE, 'asimov-1'), s.commit, f) };
     if (s.lfs) for (const l of s.lfs) entry.files[l.path] = { sha256: sha256(join(CACHE, l.cache)), bytes: readFileSync(join(CACHE, l.cache)).length, transport: 'git-lfs media endpoint', mediaUrl: `https://media.githubusercontent.com/media/menloresearch/asimov-1/${s.commit}/${l.path}` };
-    if (s.id === 'docs.menlo.ai') entry.retrievedAt = readFileSync(join(CACHE, 'docs-retrieved-at.txt'), 'utf8').trim();
+    if (s.id === 'docs.asimov.inc') entry.retrievedAt = readFileSync(join(CACHE, 'docs-retrieved-at.txt'), 'utf8').trim();
     out.sources.push(entry);
   }
   mkdirSync('references', { recursive: true });

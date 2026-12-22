@@ -6,7 +6,9 @@ repositories plus the docs export). `npm run sources:verify` re-hashes a local c
 and `npm run sources:fetch` restores the pinned files into `.reference-cache/`.
 
 Repositories retrieved 2026-10-09. Docs export re-pinned 2026-10-21 after Menlo relaunched the
-User Manual (what changed: `docs/DISCREPANCIES.md`, D1–D3). On 2026-10-21 `asimov-1` and
+User Manual (what changed: `docs/DISCREPANCIES.md`, D1–D3) and again 2026-12-22 from its new address,
+docs.asimov.inc (D4–D8). The GitHub organisation moved from `menloresearch` to `asimovinc`; the old
+links redirect and the pinned commits are the same. On 2026-10-21 `asimov-1` and
 `menlo-sdk` were still at the pinned revisions; `humanoid-policy-viewer` was at `a90090b`, three
 commits past our pin (its asimov checkpoint and `env.yaml` unchanged, `main.js` and other runtime
 files changed), and `cyclotron` at `870c161`. On 2026-11-18 `asimov-1` main (`43aa368`) was pinned
@@ -22,7 +24,7 @@ display only); the walking physics and the CAD stay on their own pins.
 | `humanoid-policy-viewer` | https://github.com/menloresearch/humanoid-policy-viewer | `0c2107805ec2a82c2788b7e2fdd06c7aaa8e18a8` (2026-10-06) | Walking policy checkpoint `asimov/model_aug_18_1` (ONNX), its training `env.yaml`, the reference policy JSON, the browser control loop, dependency lock |
 | `cyclotron` | https://github.com/menloresearch/cyclotron | `d970f0633a8794506b6f2bc897eba8c4e04e1e63` | Training framework, referenced only (not installed or run) |
 | `menlo-sdk` | https://github.com/menloresearch/menlo-sdk | `7683801135a39c5881701646119e83397274c3db` (2026-10-12) | Read-only review only (not installed, never connected): firmware facts quoted in `docs/SDK_REVIEW.md` and `docs/DISCREPANCIES.md` (Apache-2.0) |
-| `docs.menlo.ai` | https://docs.menlo.ai (full-text export `llms-full.txt`) | SHA-256 `7c7ac81c…` (retrieved 2026-10-21; first pin `ce14167f…`, 2026-10-09) | Assembly steps, part organisation, joint and actuator tables, ankle mechanism mapping (the Mechanical System Tour page carries Menlo's "update in progress" notice, see D1) |
+| `docs.asimov.inc` | https://docs.asimov.inc (full-text export `llms-full.txt`; docs.menlo.ai redirects here) | SHA-256 `8608dc75…` (retrieved 2026-12-22; earlier pins `7c7ac81c…`, 2026-10-21, and `ce14167f…`, 2026-10-09) | Assembly steps, preparation pages (battery, RPU, head), part organisation, joint and actuator tables, ankle mechanism mapping (the Mechanical System Tour page carries Menlo's "update in progress" notice, see D1) |
 | `asimov-1@sim-variants` | same repository | `43aa368adebcce099c3d80d33b37df68b6d48bf1` (2026-11-04) | `sim-model/asimov_1_25dof` (neck joints) and `sim-model/asimov_1_27dof` (wrist pitch, grippers), MJCF and all their STL meshes. Display only: the neck in the joint explorer and the gripper bench. TEST and the policy stay on `35ae7b3`. |
 
 ## Maintainer-supplied material
@@ -36,7 +38,7 @@ display only); the walking physics and the CAD stay on their own pins.
 
 | Label | Meaning | Typical source |
 | --- | --- | --- |
-| SOURCE SPEC | Stated by Menlo | docs.menlo.ai tables and steps, BOM rows, the CAD's part identity |
+| SOURCE SPEC | Stated by Menlo | docs.asimov.inc tables and steps, BOM rows, the CAD's part identity |
 | SIM VALUE | A value of the simulation model or policy configuration | MJCF, `env.yaml`, the operative policy contract |
 | CAD DERIVED | Measured on the published CAD by this project | Ankle linkage geometry, lever ratios |
 | APPROXIMATION | A simplified model valid in a stated range | The ankle linkage (rigid links, ideal joints) |

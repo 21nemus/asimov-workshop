@@ -30,3 +30,40 @@ test('fastener groups marked matched have exactly the documented count in the CA
     if (g.status === 'matched') assert.equal(g.cad.length, g.docsCount, `${s.id}`);
   }
 });
+
+const all = L as unknown as { id: string; steps: { id: string; url: string; parts: number[]; items: { name: string }[]; tools: { name: string; for: string[] }[]; carried: { text: string; url: string | null }[]; fastenerGroups: { name: string; cad: number[]; status: string }[] }[]; prepared: number[]; unplaced: number[] }[];
+const C = (parts as unknown as { parts: { center: number[]; partNumber: string | null }[] }).parts;
+
+test('every CAD part belongs to exactly one documented step', () => {
+  const seen = new Map<number, string>();
+  for (const l of all) {
+    assert.deepEqual(l.unplaced, [], `${l.id} has parts no step places`);
+    const own = [...l.steps.flatMap((s) => [...s.parts, ...s.fastenerGroups.flatMap((g) => g.cad)]), ...l.prepared];
+    for (const i of own) { assert.ok(!seen.has(i), `part ${i} in ${l.id} and ${seen.get(i)}`); seen.set(i, l.id); }
+  }
+  assert.equal(seen.size, C.length);
+});
+
+test('all steps link to the current manual', () => {
+  for (const l of all) for (const s of l.steps) assert.match(s.url, /^https:\/\/docs\.asimov\.inc\/asimov\/1\/build\/assembly-steps\/.+\/step-\d+$/);
+});
+
+test('the toe and heel bolts go in with the shoe (step 12), not with the sole (step 11)', () => {
+  for (const leg of ['left-leg', 'right-leg']) {
+    const sole = (n: string) => all.find((l) => l.id === leg)!.steps.find((s) => s.id === `${leg}/${n}`)!.fastenerGroups.find((g) => g.name === 'M4x16 Flat bolt')!.cad.map((i) => C[i].center);
+    const ends = (list: number[][]) => list.filter(([x, y]) => Math.abs(y) < 0.003 && (x < 0 || x > 0.1)).length;
+    assert.equal(sole('11').length, 9);
+    assert.equal(ends(sole('11')), 0);
+    assert.equal(sole('12').length, 6);
+    assert.equal(ends(sole('12')), 2);
+    assert.ok(all.find((l) => l.id === leg)!.steps[11].items.some((x) => x.name === 'Shoe'));
+  }
+});
+
+test('the units prepared first arrive whole, with a link to their page', () => {
+  const step = (id: string) => all.flatMap((l) => l.steps).find((s) => s.id === id)!;
+  for (const [id, part] of [['torso/07', 'ASV1_100_15X'], ['torso/08', 'ASV1_700_09X'], ['torso/10', 'ASV1_100_11X']]) {
+    assert.ok(step(id).parts.some((i) => C[i].partNumber === part), `${part} in ${id}`);
+    assert.ok(step(id).carried.some((c) => c.url?.includes('/assembly-preparations/')), `${id} links its unit`);
+  }
+});

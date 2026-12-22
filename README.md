@@ -6,7 +6,7 @@ An interactive robotics workshop about [Menlo Research](https://github.com/menlo
 humanoid, Asimov 1. It runs entirely in the browser:
 
 - **BUILD**: assemble the left leg (or any of the six modules) in place on the robot, step by
-  step, following Menlo's documented assembly guide. Every part is the published CAD part.
+  step, following Asimov's documented assembly guide. Every part is the published CAD part.
 - **UNDERSTAND**: explode and section the robot, compare the hardware with the simulation
   model, move every joint through its range (the neck too, from Menlo's newer 25-DOF model), and
   put the parallel ankle under the microscope: the RSU linkage measured from the CAD and solved

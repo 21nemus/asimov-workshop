@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Extracts Menlo's published Asimov 1 joint and actuator table (docs.menlo.ai, "Full Actuator
+// Extracts Menlo's published Asimov 1 joint and actuator table (docs.asimov.inc, "Full Actuator
 // Specifications", and the signed ankle limits of "Joint Direction and Limits") from the pinned
 // docs export into src/data/joint-specs.json. Values are copied as written; nothing is derived.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ const sha256 = createHash('sha256').update(text).digest('hex');
 function tableAfter(heading) {
   const at = text.indexOf(heading);
   if (at < 0) throw new Error(`heading not found: ${heading}`);
-  const lines = text.slice(at).split('\n');
+  const lines = text.slice(at + 1).split('\n');
   const start = lines.findIndex((l) => l.startsWith('|'));
   const rows = [];
   for (let i = start; i < lines.length && lines[i].startsWith('|'); i++) rows.push(lines[i].split('|').slice(1, -1).map((c) => c.trim()));
@@ -28,7 +28,7 @@ const range = (s) => {
 };
 
 // Full Actuator Specifications (first heading occurrence that has the table with an ID column).
-const spec = tableAfter('Full Actuator Specifications [#full-actuator-specifications]');
+const spec = tableAfter('\n### Full Actuator Specifications\n');
 const [head, ...body] = spec;
 if (head[0] !== 'ID' || !/Physical role/.test(head[1])) throw new Error(`unexpected table header: ${head.join(' | ')}`);
 const actuators = body.map((r) => ({
@@ -47,7 +47,7 @@ const actuators = body.map((r) => ({
 }));
 
 // Signed ankle limits (the actuator table says "See ankle mechanism" for the ankle rows).
-const legs = tableAfter('Legs [#legs]');
+const legs = tableAfter('\n### Legs\n');
 const ankle = {};
 for (const r of legs) {
   if (r[0] === 'Ankle pitch' || r[0] === 'Ankle roll') {
@@ -58,7 +58,7 @@ for (const r of legs) {
 }
 
 const out = {
-  source: { origin: 'https://docs.menlo.ai/asimov/1 (hardware: joints and actuators)', export: 'docs-llms-full.txt', sha256, note: 'Copied as written. The ankle actuator rows carry joint-space pitch (A) and roll (B) torques; see the ankle mechanism.' },
+  source: { origin: 'https://docs.asimov.inc/asimov/1 (hardware: joints and actuators)', export: 'docs-llms-full.txt', sha256, note: 'Copied as written. The ankle actuator rows carry joint-space pitch (A) and roll (B) torques; see the ankle mechanism.' },
   actuators,
   ankleJointLimits: ankle,
 };

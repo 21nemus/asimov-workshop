@@ -30,7 +30,7 @@ space in Menlo's lab photos, not a replica. No paid or third-party 3D assets are
 | `src/data/neck.json`, `src/data/gripper.json`, `public/robot/gripper.glb` | `menloresearch/asimov-1@43aa368` `sim-model/asimov_1_25dof` and `asimov_1_27dof` (MJCF and STL meshes) | as the row above: CERN-OHL-S-2.0 or GPL-2.0; **REVIEW** (R2) | Joint data read from the MJCF; the seven right-gripper meshes simplified |
 | `public/policy/model_aug_18_1/policy.onnx`, `mlp.bin`, `contract.json` | `menloresearch/humanoid-policy-viewer@0c21078` checkpoint `asimov/model_aug_18_1` and its `env.yaml` | **BSD-3-Clause** (the viewer's `THIRD_PARTY_NOTICES.md` releases this checkpoint under the project licence) | `mlp.bin` is the same weights re-packed; `contract.json` holds the operative values with their provenance |
 | `src/simulation/controller.ts`, `observation.ts`, `model-overlay.ts` | Ports of the viewer's control loop (`main.js main_loop`), observation code and scene overlay | **BSD-3-Clause**, © 2026 Qingzhou Lu, © 2026 Menlo Research Pte. Ltd. | Notice reproduced in `public/licenses/humanoid-policy-viewer-BSD-3-Clause.txt` |
-| `src/data/assembly.json`, `src/data/lessons.json`, `src/data/joint-specs.json` | docs.menlo.ai (assembly steps, joint and actuator tables), pinned export | No licence stated on the docs site. **REVIEW** | Step titles, part numbers, counts and table values are cited with links; prose is not copied |
+| `src/data/assembly.json`, `src/data/lessons.json`, `src/data/joint-specs.json` | docs.asimov.inc (assembly steps, joint and actuator tables), pinned export | No licence stated on the docs site. **REVIEW** | Step titles, part numbers, counts and table values are cited with links; prose is not copied |
 | `src/data/bom.json` | "Asimov 1 - Bill of Materials.xlsx" (BOM-ASV1-001, Public Release V1.1, 2026), supplied privately | No licence stated; Menlo distributes it through an email request form. **REVIEW: release blocker** | 316 records with sheet and row ids, including vendor names and procurement URLs. The workbook itself is not in the repository. |
 
 ### Open licence questions (REVIEW)
@@ -43,7 +43,7 @@ space in Menlo's lab photos, not a replica. No paid or third-party 3D assets are
    GPL-2.0 for software but does not say which covers `sim-model/` (MJCF, URDF, STL). The policy
    viewer's notices treat it as CERN-OHL-S-2.0. Both licences are reciprocal; the derived files
    here should stay under whichever applies.
-3. **Documentation-derived data.** docs.menlo.ai states no licence. The extracted data are short
+3. **Documentation-derived data.** docs.asimov.inc states no licence. The extracted data are short
    factual items (titles, counts, limits) with links; confirm this is acceptable to Menlo.
 4. **Combining MIT code with reciprocal assets.** The original code is MIT; the reciprocal
    assets are separate files used as data. CERN-OHL-S-2.0 obligations (keeping the licence,

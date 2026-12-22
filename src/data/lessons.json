@@ -10,7 +10,7 @@
      "n": 1,
      "title": "Set Up Actuator ID 3",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-1",
      "requires": [],
      "parts": [
       783
@@ -28,7 +28,8 @@
        "countNote": null
       }
      ],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     },
@@ -37,7 +38,7 @@
      "n": 2,
      "title": "Install Actuator ID 3",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-2",
      "requires": [
       "left-leg/01"
      ],
@@ -64,14 +65,26 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x10 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "EC-A3814-H14-107 actuator (part 600_02X) (ID 3) with connected cables from Step 1",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -79,7 +92,7 @@
      "n": 3,
      "title": "Install Actuator ID 4",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-3",
      "requires": [
       "left-leg/02"
      ],
@@ -115,14 +128,27 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x14 Flat bolt",
+        "M3x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "Assembly from Step 2 containing part 600_03C and EC-A3814-H14-107 actuator (part 600_02X) (ID 3)",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -130,7 +156,7 @@
      "n": 4,
      "title": "Attach Part 600_06A",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-4",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-4",
      "requires": [
       "left-leg/03"
      ],
@@ -138,21 +164,6 @@
       787
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x14 Flat bolt",
-       "type": "M4x14-flat",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        899,
-        900,
-        901,
-        978,
-        981,
-        902
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -169,6 +180,21 @@
        "status": "matched"
       },
       {
+       "name": "M4x14 Flat bolt",
+       "type": "M4x14-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        899,
+        900,
+        901,
+        978,
+        981,
+        902
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M3x20 Socket bolt",
        "type": "M3x20-socket",
        "docsCount": 1,
@@ -180,17 +206,31 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x14 Flat bolt",
+        "M3x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 3",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -200,7 +240,7 @@
      "n": 5,
      "title": "Attach Part 600_12A",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-5",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-5",
      "requires": [
       "left-leg/04"
      ],
@@ -221,17 +261,24 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x6 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 4",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -241,7 +288,7 @@
      "n": 6,
      "title": "Install the Outer Housing",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-6",
      "requires": [
       "left-leg/05"
      ],
@@ -256,10 +303,10 @@
        "docsCount": 17,
        "countNote": null,
        "cad": [
-        997,
-        996,
         994,
+        997,
         995,
+        996,
         993,
         984,
         989,
@@ -278,21 +325,32 @@
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x14 Socket bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Current assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": []
+     "notes": [
+      "The docs call this part 600_07C; the pinned CAD still has its earlier name, 600_14C. The part files are identical."
+     ]
     },
     {
      "id": "left-leg/07",
      "n": 7,
      "title": "Attach the Actuator Hub",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-7",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/thigh-assembly/step-7",
      "requires": [
       "left-leg/06"
      ],
@@ -316,22 +374,32 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
+      },
+      {
+       "name": "Tape",
+       "for": []
       },
       {
        "name": "Super glue",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 6",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -341,7 +409,7 @@
      "n": 8,
      "title": "Assemble the Knee Housing",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-8",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-8",
      "requires": [
       "left-leg/07"
      ],
@@ -395,17 +463,30 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x10 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x18 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Thigh assembly from Step 7",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -415,7 +496,7 @@
      "n": 9,
      "title": "Install Left Ankle A and B Actuators",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-9",
      "requires": [
       "left-leg/08"
      ],
@@ -453,17 +534,24 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 8",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -473,7 +561,7 @@
      "n": 10,
      "title": "Install the Linkage Cranks and Cover",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-10",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/knee-and-calf-assembly/step-10",
      "requires": [
       "left-leg/09"
      ],
@@ -516,17 +604,24 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 9",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -536,7 +631,7 @@
      "n": 11,
      "title": "Install the Linkage Shaft",
      "group": "Foot Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/foot-assembly/step-11",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/foot-assembly/step-11",
      "requires": [
       "left-leg/10"
      ],
@@ -545,22 +640,22 @@
       809,
       808,
       815,
+      800,
+      801,
       778,
       780,
       779,
       781,
-      800,
-      801,
-      774,
       777,
-      775,
-      776
+      774,
+      776,
+      775
      ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
-       "docsCount": 11,
+       "docsCount": 9,
        "countNote": null,
        "cad": [
         909,
@@ -568,8 +663,6 @@
         911,
         918,
         908,
-        912,
-        919,
         913,
         917,
         905,
@@ -579,11 +672,17 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [],
@@ -596,7 +695,7 @@
      "n": 12,
      "title": "Assemble the Foot Pivot",
      "group": "Foot Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/foot-assembly/step-12",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/foot-assembly/step-12",
      "requires": [
       "left-leg/11"
      ],
@@ -610,44 +709,65 @@
      ],
      "fastenerGroups": [
       {
+       "name": "M4x16 Flat bolt",
+       "type": "M4x16-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        914,
+        916,
+        919,
+        912,
+        915,
+        906
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M4x20 Socket bolt",
        "type": "M4x20-socket",
        "docsCount": 4,
        "countNote": null,
        "cad": [
-        894,
-        893,
         889,
-        891
+        891,
+        890,
+        892
        ],
        "status": "length-differs"
-      },
-      {
-       "name": "M4x16 Flat bolt",
-       "type": "M4x16-flat",
-       "docsCount": 4,
-       "countNote": null,
-       "cad": [
-        914,
-        916,
-        915,
-        906
-       ],
-       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [
+      {
+       "name": "Shoe",
+       "count": 1,
+       "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Foot assembly from Step 11",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": [
@@ -660,32 +780,21 @@
      "n": 13,
      "title": "Join the Ankle Assemblies",
      "group": "Ankle Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/ankle-assembly/step-13",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/ankle-assembly/step-13",
      "requires": [
       "left-leg/12"
      ],
      "parts": [
-      818,
-      819,
       802,
       810,
       803,
       804,
-      816,
-      817
+      819,
+      818,
+      817,
+      816
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x25 Socket bolt",
-       "type": "M4x25-socket",
-       "docsCount": 2,
-       "countNote": null,
-       "cad": [
-        890,
-        892
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
@@ -696,18 +805,45 @@
         933
        ],
        "status": "matched"
+      },
+      {
+       "name": "M4x25 Socket bolt",
+       "type": "M4x25-socket",
+       "docsCount": 2,
+       "countNote": null,
+       "cad": [
+        893,
+        894
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x6 Socket bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x25 Socket bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Leg assembly from Step 10",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Foot assembly from Step 12",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": [
@@ -719,14 +855,15 @@
      "n": 14,
      "title": "Left Leg Verification",
      "group": "Left Leg Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-leg-module/complete-left-leg-review/step-14",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-leg-module/complete-left-leg-review/step-14",
      "requires": [
       "left-leg/13"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
@@ -796,11 +933,6 @@
     880,
     881,
     882,
-    883,
-    884,
-    885,
-    886,
-    887,
     903,
     904,
     974,
@@ -819,7 +951,7 @@
      "n": 1,
      "title": "Set Up Actuator ID 9",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-1",
      "requires": [],
      "parts": [
       558
@@ -837,7 +969,8 @@
        "countNote": null
       }
      ],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     },
@@ -846,7 +979,7 @@
      "n": 2,
      "title": "Install Actuator ID 9",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-2",
      "requires": [
       "right-leg/01"
      ],
@@ -873,14 +1006,26 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x10 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "EC-A3814-H14-107 actuator (part 500_02X) (ID 9) with connected cables from Step 1",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -888,7 +1033,7 @@
      "n": 3,
      "title": "Install Actuator ID 10",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-3",
      "requires": [
       "right-leg/02"
      ],
@@ -924,14 +1069,27 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x14 Flat bolt",
+        "M3x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "Assembly from Step 2 containing part 500_03C and EC-A3814-H14-107 actuator (part 500_02X) (ID 9)",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -939,7 +1097,7 @@
      "n": 4,
      "title": "Attach Part 500_06A",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-4",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-4",
      "requires": [
       "right-leg/03"
      ],
@@ -947,21 +1105,6 @@
       562
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x14 Flat bolt",
-       "type": "M4x14-flat",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        770,
-        771,
-        772,
-        773,
-        709,
-        710
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -978,6 +1121,21 @@
        "status": "matched"
       },
       {
+       "name": "M4x14 Flat bolt",
+       "type": "M4x14-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        770,
+        771,
+        772,
+        773,
+        709,
+        710
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M3x20 Socket bolt",
        "type": "M3x20-socket",
        "docsCount": 1,
@@ -989,17 +1147,31 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x14 Flat bolt",
+        "M3x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 3",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1009,7 +1181,7 @@
      "n": 5,
      "title": "Attach Part 500_12A",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-5",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-5",
      "requires": [
       "right-leg/04"
      ],
@@ -1030,17 +1202,24 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x6 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 4",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1050,7 +1229,7 @@
      "n": 6,
      "title": "Install the Outer Housing",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-6",
      "requires": [
       "right-leg/05"
      ],
@@ -1072,9 +1251,9 @@
         658,
         675,
         663,
-        678,
         665,
         659,
+        678,
         681,
         676,
         664,
@@ -1087,21 +1266,32 @@
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x14 Socket bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Current assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": []
+     "notes": [
+      "The docs call this part 500_07C; the pinned CAD still has its earlier name, 500_14C. The part files are identical."
+     ]
     },
     {
      "id": "right-leg/07",
      "n": 7,
      "title": "Attach the Actuator Hub",
      "group": "Thigh Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-7",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/thigh-assembly/step-7",
      "requires": [
       "right-leg/06"
      ],
@@ -1125,22 +1315,32 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
+      },
+      {
+       "name": "Tape",
+       "for": []
       },
       {
        "name": "Super glue",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 6",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1150,7 +1350,7 @@
      "n": 8,
      "title": "Assemble the Knee Housing",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-8",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-8",
      "requires": [
       "right-leg/07"
      ],
@@ -1204,17 +1404,30 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x10 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x18 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Thigh assembly from Step 7",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1224,7 +1437,7 @@
      "n": 9,
      "title": "Install Right Ankle A and B Actuators",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-9",
      "requires": [
       "right-leg/08"
      ],
@@ -1262,17 +1475,24 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 8",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1282,7 +1502,7 @@
      "n": 10,
      "title": "Install the Linkage Cranks and Cover",
      "group": "Knee and Calf Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-10",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/knee-and-calf-assembly/step-10",
      "requires": [
       "right-leg/09"
      ],
@@ -1325,17 +1545,24 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current assembly from Step 9",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1345,7 +1572,7 @@
      "n": 11,
      "title": "Install the Linkage Shaft",
      "group": "Foot Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/foot-assembly/step-11",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/foot-assembly/step-11",
      "requires": [
       "right-leg/10"
      ],
@@ -1354,22 +1581,22 @@
       584,
       583,
       590,
+      575,
+      576,
       553,
       555,
       554,
       556,
-      575,
-      576,
-      549,
       551,
-      550,
-      552
+      549,
+      552,
+      550
      ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
-       "docsCount": 11,
+       "docsCount": 9,
        "countNote": null,
        "cad": [
         693,
@@ -1377,8 +1604,6 @@
         696,
         700,
         692,
-        699,
-        695,
         697,
         701,
         689,
@@ -1388,11 +1613,17 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [],
@@ -1405,7 +1636,7 @@
      "n": 12,
      "title": "Assemble the Foot Pivot",
      "group": "Foot Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/foot-assembly/step-12",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/foot-assembly/step-12",
      "requires": [
       "right-leg/11"
      ],
@@ -1419,44 +1650,65 @@
      ],
      "fastenerGroups": [
       {
+       "name": "M4x16 Flat bolt",
+       "type": "M4x16-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        695,
+        698,
+        702,
+        699,
+        703,
+        690
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M4x20 Socket bolt",
        "type": "M4x20-socket",
        "docsCount": 4,
        "countNote": null,
        "cad": [
-        1130,
-        1131,
         1134,
-        1132
+        1132,
+        1135,
+        1133
        ],
        "status": "length-differs"
-      },
-      {
-       "name": "M4x16 Flat bolt",
-       "type": "M4x16-flat",
-       "docsCount": 4,
-       "countNote": null,
-       "cad": [
-        698,
-        702,
-        703,
-        690
-       ],
-       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [
+      {
+       "name": "Shoe",
+       "count": 1,
+       "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Foot assembly from Step 11",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": [
@@ -1469,32 +1721,21 @@
      "n": 13,
      "title": "Join the Ankle Assemblies",
      "group": "Ankle Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/ankle-assembly/step-13",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/ankle-assembly/step-13",
      "requires": [
       "right-leg/12"
      ],
      "parts": [
-      593,
-      594,
       577,
       585,
       578,
       579,
-      591,
-      592
+      594,
+      593,
+      592,
+      591
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x25 Socket bolt",
-       "type": "M4x25-socket",
-       "docsCount": 2,
-       "countNote": null,
-       "cad": [
-        1135,
-        1133
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
@@ -1505,18 +1746,45 @@
         686
        ],
        "status": "matched"
+      },
+      {
+       "name": "M4x25 Socket bolt",
+       "type": "M4x25-socket",
+       "docsCount": 2,
+       "countNote": null,
+       "cad": [
+        1131,
+        1130
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x6 Socket bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x25 Socket bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Leg assembly from Step 10",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Foot assembly from Step 12",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": [
@@ -1528,14 +1796,15 @@
      "n": 14,
      "title": "Right Leg Verification",
      "group": "Right Leg Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-leg-module/complete-right-leg-review/step-14",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-leg-module/complete-right-leg-review/step-14",
      "requires": [
       "right-leg/13"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
@@ -1617,19 +1886,19 @@
      "n": 1,
      "title": "Install the Waist Yaw Actuator",
      "group": "Pelvis",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-1",
      "requires": [],
      "parts": [
       82,
       88,
       73,
-      108,
-      109,
       110,
+      153,
+      108,
       111,
       112,
+      109,
       152,
-      153,
       154
      ],
      "fastenerGroups": [
@@ -1669,16 +1938,27 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x18 Socket bolt"
+       ]
+      },
       {
        "name": "Paper tape",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [],
@@ -1689,21 +1969,21 @@
      "n": 2,
      "title": "Install the Left Hip Pitch Actuator",
      "group": "Pelvis",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-2",
      "requires": [
       "pelvis/01"
      ],
      "parts": [
       83,
       75,
-      107,
-      137,
-      138,
       139,
-      140,
+      143,
       141,
+      137,
       142,
-      143
+      107,
+      138,
+      140
      ],
      "fastenerGroups": [
       {
@@ -1746,17 +2026,25 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt",
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Pelvis assembly from Step 1",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1766,21 +2054,21 @@
      "n": 3,
      "title": "Install the Right Hip Pitch Actuator",
      "group": "Pelvis",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-3",
      "requires": [
       "pelvis/02"
      ],
      "parts": [
       84,
       74,
-      144,
       145,
-      146,
+      151,
       147,
-      148,
       149,
       150,
-      151
+      144,
+      148,
+      146
      ],
      "fastenerGroups": [
       {
@@ -1823,17 +2111,25 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt",
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Pelvis assembly from Step 2",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1843,7 +2139,7 @@
      "n": 4,
      "title": "Route the Hip Cables and Install the Cover",
      "group": "Pelvis",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-4",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/pelvis/step-4",
      "requires": [
       "pelvis/03"
      ],
@@ -1872,17 +2168,24 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x8 Flat bolt"
+       ]
+      },
       {
        "name": "Masking tape",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Pelvis assembly from Step 3",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1892,32 +2195,16 @@
      "n": 5,
      "title": "Install the Right Hip Roll Actuator",
      "group": "Right and Left Hip Roll",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/right-and-left-hip-roll/step-5",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/right-and-left-hip-roll/step-5",
      "requires": [
       "pelvis/04"
      ],
      "parts": [
+      85,
       77,
-      78,
-      79,
-      85
+      78
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x12 Socket bolt",
-       "type": "M4x12-socket",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        100,
-        167,
-        171,
-        168,
-        169,
-        170
-       ],
-       "status": "matched"
-      },
       {
        "name": "M4x6 Socket bolt",
        "type": "M4x6-socket",
@@ -1934,6 +2221,21 @@
        "status": "matched"
       },
       {
+       "name": "M4x12 Socket bolt",
+       "type": "M4x12-socket",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        100,
+        167,
+        171,
+        168,
+        169,
+        170
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M4x14 Socket bolt",
        "type": "M4x14-socket",
        "docsCount": 3,
@@ -1942,18 +2244,6 @@
         121,
         119,
         120
-       ],
-       "status": "matched"
-      },
-      {
-       "name": "M4x8 Socket bolt",
-       "type": "M4x8-socket",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        116,
-        118,
-        117
        ],
        "status": "matched"
       }
@@ -1965,17 +2255,26 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x6 Socket bolt",
+        "M4x12 Socket bolt",
+        "M4x14 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Pelvis assembly from Step 4",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -1985,31 +2284,16 @@
      "n": 6,
      "title": "Install the Left Hip Roll Actuator",
      "group": "Right and Left Hip Roll",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/right-and-left-hip-roll/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/right-and-left-hip-roll/step-6",
      "requires": [
       "pelvis/05"
      ],
      "parts": [
+      86,
       76,
-      80,
-      86
+      80
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x12 Socket bolt",
-       "type": "M4x12-socket",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        191,
-        190,
-        192,
-        189,
-        188,
-        187
-       ],
-       "status": "matched"
-      },
       {
        "name": "M4x6 Socket bolt",
        "type": "M4x6-socket",
@@ -2026,6 +2310,21 @@
        "status": "matched"
       },
       {
+       "name": "M4x12 Socket bolt",
+       "type": "M4x12-socket",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        191,
+        190,
+        192,
+        189,
+        188,
+        187
+       ],
+       "status": "matched"
+      },
+      {
        "name": "M4x14 Socket bolt",
        "type": "M4x14-socket",
        "docsCount": 3,
@@ -2034,18 +2333,6 @@
         179,
         180,
         178
-       ],
-       "status": "matched"
-      },
-      {
-       "name": "M4x8 Socket bolt",
-       "type": "M4x8-socket",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        181,
-        182,
-        186
        ],
        "status": "matched"
       }
@@ -2057,67 +2344,109 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x6 Socket bolt",
+        "M4x12 Socket bolt",
+        "M4x14 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Pelvis assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "No CAD part found for docs item 200_09C."
-     ]
+     "notes": []
     },
     {
      "id": "pelvis/07",
      "n": 7,
      "title": "Attach the Right Leg Module to the Pelvis",
-     "group": "Attach Left and Right Legs",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/attach-left-and-right-legs/step-7",
+     "group": "Attach Right and Left Legs",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/attach-left-and-right-legs/step-7",
      "requires": [
       "pelvis/06",
       "right-leg/14"
      ],
-     "parts": [],
+     "parts": [
+      79
+     ],
      "fastenerGroups": [
+      {
+       "name": "M4x8 Socket bolt",
+       "type": "M4x8-socket",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        116,
+        118,
+        117
+       ],
+       "status": "matched"
+      },
       {
        "name": "M5x25 Socket bolt",
        "type": "M5x25-socket",
        "docsCount": 5,
        "countNote": null,
        "cad": [
-        1140,
-        1141,
         1139,
+        1138,
+        1140,
         1142,
-        1138
+        1141
        ],
        "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
+      },
+      {
+       "name": "4 mm hex key",
+       "for": [
+        "M5x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Approved soldering and insulation supplies",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
+      },
+      {
+       "name": "Tape",
+       "for": []
       }
      ],
      "carried": [
       {
+       "text": "Pelvis assembly containing right hip roll EC-A5013-H17-100 actuator (part 200_13X) (ID 8)",
+       "count": 1,
+       "url": null
+      },
+      {
        "text": "Completed Right Leg Module",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -2126,59 +2455,99 @@
      "id": "pelvis/08",
      "n": 8,
      "title": "Attach the Left Leg Module to the Pelvis",
-     "group": "Attach Left and Right Legs",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/attach-left-and-right-legs/step-8",
+     "group": "Attach Right and Left Legs",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/attach-left-and-right-legs/step-8",
      "requires": [
       "pelvis/07",
       "left-leg/14"
      ],
-     "parts": [],
+     "parts": [
+      81
+     ],
      "fastenerGroups": [
+      {
+       "name": "M4x8 Socket bolt",
+       "type": "M4x8-socket",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        181,
+        182,
+        186
+       ],
+       "status": "matched"
+      },
       {
        "name": "M5x25 Socket bolt",
        "type": "M5x25-socket",
        "docsCount": 5,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        887,
+        886,
+        883,
+        885,
+        884
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
+      },
+      {
+       "name": "4 mm hex key",
+       "for": [
+        "M5x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Approved soldering and insulation supplies",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
+      },
+      {
+       "name": "Tape",
+       "for": []
       }
      ],
      "carried": [
       {
+       "text": "Pelvis and right-leg assembly containing left hip roll EC-A5013-H17-100 actuator (part 200_14X) (ID 2)",
+       "count": 1,
+       "url": null
+      },
+      {
        "text": "Completed Left Leg Module",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M5x25 Socket bolt: docs 5, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "pelvis/09",
      "n": 9,
      "title": "Pelvis Verification",
      "group": "Pelvis Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/pelvis-module/final-review/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/pelvis-module/final-review/step-9",
      "requires": [
       "pelvis/08"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
@@ -2195,9 +2564,7 @@
     184,
     185
    ],
-   "unplaced": [
-    81
-   ]
+   "unplaced": []
   },
   {
    "id": "left-arm",
@@ -2208,9 +2575,10 @@
      "n": 1,
      "title": "Mount the Shoulder Actuator",
      "group": "Shoulder Joint Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/shoulder-joint-assembly/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/shoulder-joint-assembly/step-1",
      "requires": [],
      "parts": [
+      1122,
       370
      ],
      "fastenerGroups": [
@@ -2237,24 +2605,28 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x8 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [],
-     "notes": [
-      "No CAD part found for docs item 400_17X (EC-A5013-H17-100 actuator)."
-     ]
+     "notes": []
     },
     {
      "id": "left-arm/02",
      "n": 2,
      "title": "Attach the Shoulder Base and Route the Cable",
      "group": "Shoulder Joint Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/shoulder-joint-assembly/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/shoulder-joint-assembly/step-2",
      "requires": [
       "left-arm/01"
      ],
@@ -2285,33 +2657,42 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "4 mm hex key",
+       "for": [
+        "M5x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
-     "notes": [
-      "No CAD part found for docs item 400_17X (EC-A5013-H17-100 actuator)."
-     ]
+     "carried": [
+      {
+       "text": "Shoulder actuator assembly containing EC-A5013-H17-100 actuator (part 400_17X) (ID 13) from Step 1",
+       "count": 1,
+       "url": null
+      }
+     ],
+     "notes": []
     },
     {
      "id": "left-arm/03",
      "n": 3,
      "title": "Prepare the Bearing Housing",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-3",
      "requires": [
       "left-arm/02"
      ],
      "parts": [
       379,
-      421,
-      422,
-      476,
-      384
+      483,
+      482,
+      478
      ],
      "fastenerGroups": [
       {
@@ -2320,15 +2701,23 @@
        "docsCount": 3,
        "countNote": null,
        "cad": [
-        423,
-        396,
-        425
+        425,
+        397,
+        398
        ],
        "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x16 Socket bolt"
+       ]
+      }
+     ],
      "carried": [],
      "notes": []
     },
@@ -2337,19 +2726,19 @@
      "n": 4,
      "title": "Prepare the Actuator Housing",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-4",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-4",
      "requires": [
       "left-arm/03"
      ],
      "parts": [
       380,
       477,
-      478,
-      479,
+      422,
       480,
-      481,
-      482,
-      483
+      476,
+      421,
+      479,
+      481
      ],
      "fastenerGroups": [
       {
@@ -2358,9 +2747,9 @@
        "docsCount": 3,
        "countNote": null,
        "cad": [
-        424,
-        397,
-        398
+        396,
+        423,
+        424
        ],
        "status": "matched"
       },
@@ -2379,7 +2768,16 @@
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x16 Socket bolt",
+        "M4x25 Socket bolt"
+       ]
+      }
+     ],
      "carried": [],
      "notes": []
     },
@@ -2388,7 +2786,7 @@
      "n": 5,
      "title": "Connect the Shoulder Cable Connectors and Position the Actuators",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-5",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-5",
      "requires": [
       "left-arm/04"
      ],
@@ -2397,18 +2795,6 @@
       385
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x8 Socket bolt",
-       "type": "M4x8-socket",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        431,
-        400,
-        432
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -2421,6 +2807,18 @@
         495,
         497,
         494
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M4x8 Socket bolt",
+       "type": "M4x8-socket",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        431,
+        400,
+        432
        ],
        "status": "matched"
       }
@@ -2437,19 +2835,32 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
       {
-       "name": "Actuator housing from Step 4",
-       "count": 1,
-       "countNote": null
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "Actuator housing from Step 4",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -2457,7 +2868,7 @@
      "n": 6,
      "title": "Close the Shoulder Actuator Housing",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/upper-arm-assembly/step-6",
      "requires": [
       "left-arm/05"
      ],
@@ -2469,30 +2880,37 @@
        "docsCount": 3,
        "countNote": null,
        "cad": [
-        430,
+        433,
         429,
-        433
+        430
        ],
        "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
       {
-       "name": "Bearing housing from Step 3",
-       "count": 1,
-       "countNote": null
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Actuator housing assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "Bearing housing from Step 3",
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -2502,7 +2920,7 @@
      "n": 7,
      "title": "Connect and Join the Shoulder Assemblies",
      "group": "Shoulder and Upper Arm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/shoulder-and-upper-arm-connection/step-7",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/shoulder-and-upper-arm-connection/step-7",
      "requires": [
       "left-arm/06"
      ],
@@ -2511,6 +2929,21 @@
       367
      ],
      "fastenerGroups": [
+      {
+       "name": "M3x16 Flat bolt",
+       "type": "M3x16-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        515,
+        520,
+        516,
+        519,
+        517,
+        518
+       ],
+       "status": "matched"
+      },
       {
        "name": "M4x12 Flat bolt",
        "type": "M4x12-flat",
@@ -2527,21 +2960,6 @@
         513
        ],
        "status": "matched"
-      },
-      {
-       "name": "M3x16 Flat bolt",
-       "type": "M3x16-flat",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        515,
-        520,
-        516,
-        519,
-        517,
-        518
-       ],
-       "status": "matched"
       }
      ],
      "cables": [
@@ -2551,26 +2969,39 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Approved soldering and insulation supplies",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Shoulder assembly from Step 2",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Upper arm assembly from Step 6",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -2580,7 +3011,7 @@
      "n": 8,
      "title": "Attach the Shoulder Yaw Joint Plate and Shaft Mount",
      "group": "Shoulder and Upper Arm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/shoulder-and-upper-arm-connection/step-8",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/shoulder-and-upper-arm-connection/step-8",
      "requires": [
       "left-arm/07"
      ],
@@ -2623,17 +3054,30 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current shoulder assembly from Step 7",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -2643,7 +3087,7 @@
      "n": 9,
      "title": "Install the Elbow Actuator and Route Its Cables",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-9",
      "requires": [
       "left-arm/08"
      ],
@@ -2664,7 +3108,8 @@
        "countNote": null
       }
      ],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     },
@@ -2673,7 +3118,7 @@
      "n": 10,
      "title": "Attach the Elbow Housing Plates",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-10",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-10",
      "requires": [
       "left-arm/09"
      ],
@@ -2682,21 +3127,6 @@
       373
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x16 Flat bolt",
-       "type": "M4x16-flat",
-       "docsCount": 10,
-       "countNote": null,
-       "cad": [
-        408,
-        409,
-        407,
-        410,
-        406,
-        411
-       ],
-       "status": "length-differs"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -2711,33 +3141,62 @@
         457
        ],
        "status": "matched"
+      },
+      {
+       "name": "M4x16 Flat bolt",
+       "type": "M4x16-flat",
+       "docsCount": 10,
+       "countNote": null,
+       "cad": [
+        446,
+        403,
+        402,
+        447,
+        450,
+        401,
+        405,
+        448,
+        404,
+        449
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Elbow actuator-and-housing assembly from Step 9",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x16 Flat bolt: the docs specify 10; the CAD has M4x10-flat at this location (6). Shown as modelled in the CAD.",
-      "M4x16 Flat bolt: docs 10, CAD 6 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "left-arm/11",
      "n": 11,
      "title": "Attach the Elbow Shaft Plate and Actuator Housing",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-11",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-11",
      "requires": [
       "left-arm/10"
      ],
@@ -2766,52 +3225,59 @@
        "type": "M4x10-flat",
        "docsCount": 3,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        408,
+        410,
+        407
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Assembly from Step 10",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x10 Flat bolt: docs 3, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "left-arm/12",
      "n": 12,
      "title": "Install and Connect the Wrist Actuator",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-12",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/forearm-assembly/step-12",
      "requires": [
       "left-arm/11"
      ],
      "parts": [
+      388,
       376,
       377,
-      378,
-      388
+      378
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x10 Flat bolt",
-       "type": "M4x10-flat",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -2836,32 +3302,55 @@
         417
        ],
        "status": "matched"
+      },
+      {
+       "name": "M4x10 Flat bolt",
+       "type": "M4x10-flat",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        409,
+        406,
+        411
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Assembly from Step 11",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x10 Flat bolt: docs 3, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "left-arm/13",
      "n": 13,
      "title": "Connect the Shoulder and Elbow Assemblies",
      "group": "Upper Arm and Forearm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/upper-arm-and-forearm-connection/step-13",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/upper-arm-and-forearm-connection/step-13",
      "requires": [
       "left-arm/12"
      ],
@@ -2873,12 +3362,12 @@
        "docsCount": 6,
        "countNote": null,
        "cad": [
+        441,
+        442,
         444,
         445,
-        399,
         443,
-        441,
-        442
+        399
        ],
        "status": "matched"
       },
@@ -2888,72 +3377,78 @@
        "docsCount": 12,
        "countNote": null,
        "cad": [
-        529,
-        528,
-        530,
         527,
+        536,
+        530,
+        533,
+        525,
+        528,
+        534,
         531,
-        526
+        526,
+        529,
+        535,
+        532
        ],
-       "status": "partial"
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [
       {
        "name": "WAGO connector",
        "count": 4,
        "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x12 Socket bolt",
+        "M4x30 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Shoulder and upper arm assembly from Step 8",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Forearm assembly from Step 12",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x30 Socket bolt: docs 12, CAD 6 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "left-arm/14",
      "n": 14,
      "title": "Left Arm Verification",
      "group": "Left Arm Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/left-arm-module/final-assembly/step-14",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/left-arm-module/final-assembly/step-14",
      "requires": [
       "left-arm/13"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
    ],
    "prepared": [
+    384,
     386,
-    401,
-    402,
-    403,
-    404,
-    405,
-    446,
-    447,
-    448,
-    449,
-    450,
     451,
     452,
     453,
@@ -2973,13 +3468,7 @@
     472,
     473,
     474,
-    475,
-    525,
-    532,
-    533,
-    534,
-    535,
-    536
+    475
    ],
    "unplaced": []
   },
@@ -2992,9 +3481,10 @@
      "n": 1,
      "title": "Mount the Shoulder Actuator",
      "group": "Shoulder Joint Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/shoulder-joint-assembly/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/shoulder-joint-assembly/step-1",
      "requires": [],
      "parts": [
+      1123,
       210
      ],
      "fastenerGroups": [
@@ -3021,24 +3511,28 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x8 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [],
-     "notes": [
-      "No CAD part found for docs item 300_17X (EC-A5013-H17-100 actuator)."
-     ]
+     "notes": []
     },
     {
      "id": "right-arm/02",
      "n": 2,
      "title": "Attach the Shoulder Base and Route the Cable",
      "group": "Shoulder Joint Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/shoulder-joint-assembly/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/shoulder-joint-assembly/step-2",
      "requires": [
       "right-arm/01"
      ],
@@ -3069,71 +3563,42 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "4 mm hex key",
+       "for": [
+        "M5x25 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
-     "notes": [
-      "No CAD part found for docs item 300_17X (EC-A5013-H17-100 actuator)."
-     ]
+     "carried": [
+      {
+       "text": "Shoulder actuator assembly containing EC-A5013-H17-100 actuator (part 300_17X) (ID 18) from Step 1",
+       "count": 1,
+       "url": null
+      }
+     ],
+     "notes": []
     },
     {
      "id": "right-arm/03",
      "n": 3,
      "title": "Prepare the Bearing Housing",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-3",
      "requires": [
       "right-arm/02"
      ],
      "parts": [
       219,
-      279,
-      280,
-      317,
-      224
-     ],
-     "fastenerGroups": [
-      {
-       "name": "M4x16 Socket bolt",
-       "type": "M4x16-socket",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        281,
-        238,
-        283
-       ],
-       "status": "matched"
-      }
-     ],
-     "cables": [],
-     "consumables": [],
-     "carried": [],
-     "notes": []
-    },
-    {
-     "id": "right-arm/04",
-     "n": 4,
-     "title": "Prepare the Actuator Housing",
-     "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-4",
-     "requires": [
-      "right-arm/03"
-     ],
-     "parts": [
-      220,
-      318,
-      319,
-      320,
-      321,
-      322,
+      324,
       323,
-      324
+      319
      ],
      "fastenerGroups": [
       {
@@ -3144,6 +3609,52 @@
        "cad": [
         239,
         240,
+        283
+       ],
+       "status": "matched"
+      }
+     ],
+     "cables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x16 Socket bolt"
+       ]
+      }
+     ],
+     "carried": [],
+     "notes": []
+    },
+    {
+     "id": "right-arm/04",
+     "n": 4,
+     "title": "Prepare the Actuator Housing",
+     "group": "Upper Arm Assembly",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-4",
+     "requires": [
+      "right-arm/03"
+     ],
+     "parts": [
+      220,
+      318,
+      280,
+      321,
+      317,
+      320,
+      279,
+      322
+     ],
+     "fastenerGroups": [
+      {
+       "name": "M4x16 Socket bolt",
+       "type": "M4x16-socket",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        281,
+        238,
         282
        ],
        "status": "matched"
@@ -3154,16 +3665,25 @@
        "docsCount": 4,
        "countNote": null,
        "cad": [
-        284,
-        236,
         286,
-        285
+        284,
+        285,
+        236
        ],
        "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x16 Socket bolt",
+        "M4x25 Socket bolt"
+       ]
+      }
+     ],
      "carried": [],
      "notes": []
     },
@@ -3172,7 +3692,7 @@
      "n": 5,
      "title": "Connect the Shoulder Cable Connectors and Position the Actuators",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-5",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-5",
      "requires": [
       "right-arm/04"
      ],
@@ -3181,18 +3701,6 @@
       225
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x8 Socket bolt",
-       "type": "M4x8-socket",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        362,
-        365,
-        361
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -3205,6 +3713,18 @@
         1144,
         1143,
         1146
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M4x8 Socket bolt",
+       "type": "M4x8-socket",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        362,
+        365,
+        361
        ],
        "status": "matched"
       }
@@ -3221,19 +3741,32 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
       {
-       "name": "Actuator housing from Step 4",
-       "count": 1,
-       "countNote": null
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
-     "carried": [],
+     "carried": [
+      {
+       "text": "Actuator housing from Step 4",
+       "count": 1,
+       "url": null
+      }
+     ],
      "notes": []
     },
     {
@@ -3241,7 +3774,7 @@
      "n": 6,
      "title": "Close the Shoulder Actuator Housing",
      "group": "Upper Arm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/upper-arm-assembly/step-6",
      "requires": [
       "right-arm/05"
      ],
@@ -3253,30 +3786,37 @@
        "docsCount": 3,
        "countNote": null,
        "cad": [
-        363,
+        364,
         366,
-        364
+        363
        ],
        "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
       {
-       "name": "Bearing housing from Step 3",
-       "count": 1,
-       "countNote": null
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Actuator housing assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "Bearing housing from Step 3",
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3286,7 +3826,7 @@
      "n": 7,
      "title": "Connect and Join the Shoulder Assemblies",
      "group": "Shoulder and Upper Arm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/shoulder-and-upper-arm-connection/step-7",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/shoulder-and-upper-arm-connection/step-7",
      "requires": [
       "right-arm/06"
      ],
@@ -3295,6 +3835,21 @@
       207
      ],
      "fastenerGroups": [
+      {
+       "name": "M3x16 Flat bolt",
+       "type": "M3x16-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        274,
+        272,
+        277,
+        273,
+        276,
+        275
+       ],
+       "status": "matched"
+      },
       {
        "name": "M4x12 Flat bolt",
        "type": "M4x12-flat",
@@ -3311,21 +3866,6 @@
         270
        ],
        "status": "matched"
-      },
-      {
-       "name": "M3x16 Flat bolt",
-       "type": "M3x16-flat",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        274,
-        272,
-        277,
-        273,
-        276,
-        275
-       ],
-       "status": "matched"
       }
      ],
      "cables": [
@@ -3335,26 +3875,39 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Approved soldering and insulation supplies",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Shoulder assembly from Step 2",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Upper arm assembly from Step 6",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3364,7 +3917,7 @@
      "n": 8,
      "title": "Attach the Shoulder Yaw Joint Plate and Shaft Mount",
      "group": "Shoulder and Upper Arm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/shoulder-and-upper-arm-connection/step-8",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/shoulder-and-upper-arm-connection/step-8",
      "requires": [
       "right-arm/07"
      ],
@@ -3407,17 +3960,30 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Current shoulder assembly from Step 7",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3427,7 +3993,7 @@
      "n": 9,
      "title": "Install the Elbow Actuator and Route Its Cables",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-9",
      "requires": [
       "right-arm/08"
      ],
@@ -3448,7 +4014,8 @@
        "countNote": null
       }
      ],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     },
@@ -3457,7 +4024,7 @@
      "n": 10,
      "title": "Attach the Elbow Housing Plates",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-10",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-10",
      "requires": [
       "right-arm/09"
      ],
@@ -3466,6 +4033,21 @@
       213
      ],
      "fastenerGroups": [
+      {
+       "name": "M3x12 Flat bolt",
+       "type": "M3x12-flat",
+       "docsCount": 6,
+       "countNote": null,
+       "cad": [
+        340,
+        341,
+        339,
+        342,
+        344,
+        343
+       ],
+       "status": "matched"
+      },
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
@@ -3484,35 +4066,33 @@
         335
        ],
        "status": "matched"
-      },
-      {
-       "name": "M3x12 Flat bolt",
-       "type": "M3x12-flat",
-       "docsCount": 6,
-       "countNote": null,
-       "cad": [
-        340,
-        341,
-        339,
-        342,
-        344,
-        343
-       ],
-       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x16 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Elbow actuator-and-housing assembly from Step 9",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3522,7 +4102,7 @@
      "n": 11,
      "title": "Attach the Elbow Shaft Plate and Actuator Housing",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-11",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-11",
      "requires": [
       "right-arm/10"
      ],
@@ -3560,17 +4140,30 @@
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x16 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Assembly from Step 10",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3580,29 +4173,17 @@
      "n": 12,
      "title": "Install and Connect the Wrist Actuator",
      "group": "Forearm Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-12",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/forearm-assembly/step-12",
      "requires": [
       "right-arm/11"
      ],
      "parts": [
+      228,
       216,
       217,
-      218,
-      228
+      218
      ],
      "fastenerGroups": [
-      {
-       "name": "M4x10 Flat bolt",
-       "type": "M4x10-flat",
-       "docsCount": 3,
-       "countNote": null,
-       "cad": [
-        327,
-        334,
-        325
-       ],
-       "status": "matched"
-      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
@@ -3627,20 +4208,45 @@
         1154
        ],
        "status": "matched"
+      },
+      {
+       "name": "M4x10 Flat bolt",
+       "type": "M4x10-flat",
+       "docsCount": 3,
+       "countNote": null,
+       "cad": [
+        327,
+        334,
+        325
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Assembly from Step 11",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
      "notes": []
@@ -3650,7 +4256,7 @@
      "n": 13,
      "title": "Connect the Shoulder and Elbow Assemblies",
      "group": "Upper Arm and Forearm Connection",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/upper-arm-and-forearm-connection/step-13",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/upper-arm-and-forearm-connection/step-13",
      "requires": [
       "right-arm/12"
      ],
@@ -3662,12 +4268,12 @@
        "docsCount": 6,
        "countNote": null,
        "cad": [
-        349,
-        348,
-        350,
-        347,
+        351,
         352,
-        351
+        348,
+        349,
+        350,
+        347
        ],
        "status": "matched"
       },
@@ -3677,68 +4283,78 @@
        "docsCount": 12,
        "countNote": null,
        "cad": [
+        241,
+        250,
+        244,
         247,
-        246,
+        242,
+        251,
         248,
         245,
-        249
+        235,
+        249,
+        243,
+        246
        ],
-       "status": "partial"
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [
       {
        "name": "WAGO connector",
        "count": 4,
        "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x12 Socket bolt",
+        "M4x30 Socket bolt"
+       ]
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Shoulder and upper arm assembly from Step 8",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Forearm assembly from Step 12",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x30 Socket bolt: docs 12, CAD 5 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "right-arm/14",
      "n": 14,
      "title": "Right Arm Verification",
      "group": "Right Arm Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/right-arm-module/final-assembly/step-14",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/right-arm-module/final-assembly/step-14",
      "requires": [
       "right-arm/13"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
    ],
    "prepared": [
+    224,
     226,
-    235,
-    241,
-    242,
-    243,
-    244,
-    250,
-    251,
     292,
     293,
     294,
@@ -3771,12 +4387,14 @@
      "n": 1,
      "title": "Install the Shoulder Hardware",
      "group": "Torso Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-1",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-1",
      "requires": [],
      "parts": [
       1010,
       1016,
-      1017
+      1017,
+      1030,
+      1033
      ],
      "fastenerGroups": [
       {
@@ -3784,29 +4402,41 @@
        "type": "M6x85-socket",
        "docsCount": 2,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        1067,
+        1066
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "5 mm hex key",
+       "for": [
+        "M6x85 Socket bolt"
+       ]
+      }
+     ],
      "carried": [],
-     "notes": [
-      "No CAD part found for docs item m6-steel-nylon-insert-locknut-din-985 (M6 nylon-insert locknuts).",
-      "M6x85 Socket bolt: docs 2, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/02",
      "n": 2,
      "title": "Install the Waist Plate",
      "group": "Torso Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-2",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-2",
      "requires": [
       "torso/01"
      ],
      "parts": [
-      1011
+      1011,
+      1034,
+      1035,
+      1031,
+      1032
      ],
      "fastenerGroups": [
       {
@@ -3814,35 +4444,44 @@
        "type": "M6x25-flat",
        "docsCount": 4,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        1081,
+        1080,
+        1078,
+        1079
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "4 mm hex key",
+       "for": [
+        "M6x25 Flat bolt"
+       ]
+      },
       {
        "name": "Masking tape or temporary retainer",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Torso assembly from Step 1",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "No CAD part found for docs item m6-steel-nylon-insert-locknut-din-985 (M6 nylon-insert locknuts).",
-      "M6x25 Flat bolt: docs 4, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/03",
      "n": 3,
      "title": "Install the Neck Yaw Actuator",
      "group": "Torso Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-3",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-3",
      "requires": [
       "torso/02"
      ],
@@ -3870,14 +4509,14 @@
        "docsCount": 6,
        "countNote": null,
        "cad": [
-        23,
-        19,
-        22,
-        18,
-        24,
-        20
+        1084,
+        1087,
+        1083,
+        1088,
+        1085,
+        1086
        ],
-       "status": "length-differs"
+       "status": "matched"
       }
      ],
      "cables": [
@@ -3888,7 +4527,7 @@
       },
       {
        "name": "600 mm double-ended XT30 (2+2) cable",
-       "count": 1,
+       "count": 2,
        "countNote": null
       },
       {
@@ -3902,34 +4541,45 @@
        "countNote": null
       },
       {
-       "name": "300 mm single-ended JST-XH cable",
+       "name": "Head Board speaker cable",
        "count": 1,
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x12 Flat bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Torso assembly from Step 2",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x12 Flat bolt: the docs specify 6; the CAD has M4x10-flat at this location (6). Shown as modelled in the CAD."
-     ]
+     "notes": []
     },
     {
      "id": "torso/04",
      "n": 4,
      "title": "Install the Speaker",
      "group": "Torso Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-4",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/torso-assembly/step-4",
      "requires": [
       "torso/03"
      ],
@@ -3943,16 +4593,18 @@
        "docsCount": 4,
        "countNote": null,
        "cad": [
-        47,
-        48
+        1074,
+        1077,
+        1075,
+        1076
        ],
-       "status": "length-differs"
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [
       {
-       "name": "50 mm wire",
+       "name": "50 mm AWG 26 wire, cut from the wire and connector kit",
        "count": 2,
        "countNote": null
       },
@@ -3960,90 +4612,93 @@
        "name": "WAGO connector",
        "count": 2,
        "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x8 Socket bolt"
+       ]
       },
       {
        "name": "Approved soldering and insulation supplies",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Torso assembly from Step 3",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x8 Socket bolt: the docs specify 4; the CAD has M4x14-socket at this location (2). Shown as modelled in the CAD.",
-      "M4x8 Socket bolt: docs 4, CAD 2 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/05",
      "n": 5,
      "title": "Attach the Arm Modules",
-     "group": "Attach Left and Right Arms",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/attach-left-and-right-arms/step-5",
+     "group": "Attach Right and Left Arms",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/attach-left-and-right-arms/step-5",
      "requires": [
       "torso/04",
       "left-arm/14",
       "right-arm/14"
      ],
      "parts": [
-      1014,
-      1018
+      1018,
+      1014
      ],
-     "fastenerGroups": [
-      {
-       "name": "M4x30 Socket bolt",
-       "type": "M4x30-socket",
-       "docsCount": 24,
-       "countNote": null,
-       "cad": [
-        49,
-        50
-       ],
-       "status": "length-differs"
-      }
-     ],
+     "fastenerGroups": [],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x30 Socket bolt (carried with arm modules)"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Torso assembly from Step 4",
-       "count": 1
-      },
-      {
-       "text": "Completed Left Arm Module",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Completed Right Arm Module",
-       "count": 1
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "Completed Left Arm Module",
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "M4x30 Socket bolt (carried with arm modules)",
+       "count": 24,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x30 Socket bolt: the docs specify 24; the CAD has M4x14-socket at this location (2). Shown as modelled in the CAD.",
-      "M4x30 Socket bolt: docs 24, CAD 2 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/06",
      "n": 6,
      "title": "Attach the Torso to the Pelvis",
      "group": "Attach Lower Half and Wiring",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/attach-lower-half-and-wiring/step-6",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/attach-lower-half-and-wiring/step-6",
      "requires": [
       "torso/05",
       "pelvis/09"
@@ -4055,53 +4710,96 @@
        "type": "M4x20-socket",
        "docsCount": 6,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        1072,
+        1070,
+        1073,
+        1069,
+        1071,
+        1068
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [
+     "items": [],
+     "tools": [
+      {
+       "name": "3 mm hex key",
+       "for": [
+        "M4x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Torso-with-arms assembly from Step 5",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Completed pelvis and lower-body assembly",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x20 Socket bolt: docs 6, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/07",
      "n": 7,
      "title": "Install the RPU and Connect Its Cable Connectors",
      "group": "Attach Lower Half and Wiring",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/attach-lower-half-and-wiring/step-7",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/attach-lower-half-and-wiring/step-7",
      "requires": [
       "torso/06"
      ],
-     "parts": [],
+     "parts": [
+      1025,
+      1024,
+      1027,
+      1028,
+      1124
+     ],
      "fastenerGroups": [
+      {
+       "name": "M3x8 Socket bolt",
+       "type": "M3x8-socket",
+       "docsCount": 2,
+       "countNote": "in RPU Setup",
+       "cad": [
+        1178,
+        1179
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M3x18 Socket bolt",
+       "type": "M3x18-socket",
+       "docsCount": 4,
+       "countNote": "in RPU Setup",
+       "cad": [
+        1175,
+        1176,
+        1177,
+        1174
+       ],
+       "status": "matched"
+      },
       {
        "name": "M3x8 Socket bolt",
        "type": "M3x8-socket",
        "docsCount": 4,
        "countNote": null,
        "cad": [
-        1178,
-        1179,
         1183,
-        1182
+        1180,
+        1182,
+        1181
        ],
        "status": "matched"
       }
@@ -4113,17 +4811,25 @@
        "countNote": null
       }
      ],
-     "consumables": [
+     "items": [],
+     "tools": [
       {
-       "name": "Robot Processing Unit (RPU)",
-       "count": 1,
-       "countNote": null
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x8 Socket bolt"
+       ]
       }
      ],
      "carried": [
       {
        "text": "Integrated torso and pelvis assembly from Step 6",
-       "count": 1
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "Robot Processing Unit (RPU)",
+       "count": 1,
+       "url": "https://docs.asimov.inc/asimov/1/build/assembly-preparations/compute-module-setup/rpu-setup"
       }
      ],
      "notes": []
@@ -4133,27 +4839,69 @@
      "n": 8,
      "title": "Install the Neck Pitch Actuator and Head Base",
      "group": "Head Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/head-assembly/step-8",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/head-assembly/step-8",
      "requires": [
       "torso/07"
      ],
      "parts": [
-      1,
-      0,
-      2,
       4,
-      13
+      7,
+      8,
+      2,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      13,
+      1,
+      0
      ],
      "fastenerGroups": [
+      {
+       "name": "M2.5x6 Socket bolt",
+       "type": "M2.5x6-socket",
+       "docsCount": 8,
+       "countNote": "in Head Compute Unit Setup",
+       "cad": [
+        38,
+        31,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M4x14 Socket bolt",
+       "type": "M4x14-socket",
+       "docsCount": 4,
+       "countNote": "in Head Compute Unit Setup",
+       "cad": [
+        47,
+        48,
+        49,
+        50
+       ],
+       "status": "matched"
+      },
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 5,
        "countNote": null,
        "cad": [
-        28
+        28,
+        1106,
+        1108,
+        1105,
+        1107
        ],
-       "status": "partial"
+       "status": "matched"
       },
       {
        "name": "M3x12 Socket bolt",
@@ -4161,8 +4909,8 @@
        "docsCount": 2,
        "countNote": null,
        "cad": [
-        46,
-        45
+        45,
+        46
        ],
        "status": "matched"
       },
@@ -4182,39 +4930,71 @@
        "status": "matched"
       }
      ],
-     "cables": [],
-     "consumables": [
+     "cables": [
+      {
+       "name": "200 mm double-ended XT30 (2+2) cable",
+       "count": 1,
+       "countNote": "connected to neck yaw EC-A4310-P2-36 actuator (part 100_09X) (ID 24)"
+      }
+     ],
+     "items": [
+      {
+       "name": "RPI5 Active Cooling Fan",
+       "count": 1,
+       "countNote": null
+      },
+      {
+       "name": "RPI5 RTC Battery",
+       "count": 1,
+       "countNote": null
+      }
+     ],
+     "tools": [
+      {
+       "name": "2 mm hex key",
+       "for": [
+        "M3x12 Flat bolt"
+       ]
+      },
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M3x12 Socket bolt",
+        "M3x20 Socket bolt"
+       ]
+      },
       {
        "name": "Threadlocker",
-       "count": null,
-       "countNote": "As needed"
+       "for": []
       }
      ],
      "carried": [
       {
        "text": "Integrated assembly from Step 7",
-       "count": 1
+       "count": 1,
+       "url": null
+      },
+      {
+       "text": "Head assembly from Head Compute Unit Setup (700_03C head base with 700_05C head carrier)",
+       "count": 1,
+       "url": "https://docs.asimov.inc/asimov/1/build/assembly-preparations/compute-module-setup/head-compute-unit-setup"
       }
      ],
-     "notes": [
-      "M3x12 Flat bolt: docs 5, CAD 1 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/09",
      "n": 9,
      "title": "Complete the Head Enclosure",
      "group": "Head Assembly",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/head-assembly/step-9",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/head-assembly/step-9",
      "requires": [
       "torso/08"
      ],
      "parts": [
       3,
       5,
-      6,
-      14,
-      8
+      6
      ],
      "fastenerGroups": [
       {
@@ -4225,109 +5005,177 @@
        "cad": [
         16,
         25,
+        19,
+        23,
         21,
-        17
+        17,
+        24,
+        20,
+        22,
+        18
        ],
-       "status": "partial"
+       "status": "matched"
       }
      ],
      "cables": [
       {
-       "name": "600 mm double-ended XT30 (2+2) cable",
+       "name": "1000 mm XT30-Male to XT30-Female power cable",
        "count": 1,
        "countNote": null
       },
       {
-       "name": "WAGO connector for the speaker cable",
-       "count": null,
-       "countNote": "As needed"
+       "name": "1000 mm Ethernet cable",
+       "count": 1,
+       "countNote": null
+      },
+      {
+       "name": "600 mm double-ended XT30 (2+2) cable",
+       "count": 1,
+       "countNote": null
       }
      ],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x10 Flat bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Integrated assembly from Step 8",
-       "count": 1
+       "count": 1,
+       "url": null
       }
      ],
-     "notes": [
-      "M4x10 Flat bolt: docs 10, CAD 4 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/10",
      "n": 10,
      "title": "Install the Battery Assembly and Torso Covers",
      "group": "Battery and Cover Installation",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/battery-and-cover-installation/step-10",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/battery-and-cover-installation/step-10",
      "requires": [
       "torso/09"
      ],
      "parts": [
+      1020,
+      1022,
+      1021,
+      1029,
+      1026,
       1015,
       1013
      ],
      "fastenerGroups": [
       {
-       "name": "M4x20 Flat bolt",
-       "type": "M4x20-flat",
+       "name": "M3x12 Flat bolt",
+       "type": "M3x12-flat",
        "docsCount": 2,
-       "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "countNote": "in Battery Setup",
+       "cad": [
+        1121,
+        1120
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M4x8 Socket bolt",
+       "type": "M4x8-socket",
+       "docsCount": 4,
+       "countNote": "in Battery Setup",
+       "cad": [
+        1115,
+        1113,
+        1112,
+        1110
+       ],
+       "status": "matched"
       },
       {
        "name": "M4x8 Flat bolt",
        "type": "M4x8-flat",
        "docsCount": 16,
        "countNote": null,
-       "cad": [],
-       "status": "not-in-cad"
+       "cad": [
+        1091,
+        1099,
+        1095,
+        1103,
+        1093,
+        1092,
+        1100,
+        1104,
+        1101,
+        1089,
+        1097,
+        1090,
+        1098,
+        1102,
+        1094,
+        1096
+       ],
+       "status": "matched"
+      },
+      {
+       "name": "M4x20 Flat bolt",
+       "type": "M4x20-flat",
+       "docsCount": 2,
+       "countNote": null,
+       "cad": [
+        1119,
+        1082
+       ],
+       "status": "matched"
       }
      ],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [
+      {
+       "name": "2.5 mm hex key",
+       "for": [
+        "M4x8 Flat bolt",
+        "M4x20 Flat bolt"
+       ]
+      }
+     ],
      "carried": [
       {
        "text": "Integrated robot assembly from Step 9",
-       "count": 1
+       "count": 1,
+       "url": null
       },
       {
        "text": "Battery assembly from Battery Setup",
-       "count": 1
+       "count": 1,
+       "url": "https://docs.asimov.inc/asimov/1/build/assembly-preparations/battery-setup"
       }
      ],
-     "notes": [
-      "M4x20 Flat bolt: docs 2, CAD 0 found near this step.",
-      "M4x8 Flat bolt: docs 16, CAD 0 found near this step."
-     ]
+     "notes": []
     },
     {
      "id": "torso/11",
      "n": 11,
      "title": "Torso Verification",
      "group": "Torso Verification",
-     "url": "https://docs.menlo.ai/asimov/1/build/assembly-steps/torso-module/final-verification/step-11",
+     "url": "https://docs.asimov.inc/asimov/1/build/assembly-steps/torso-module/final-verification/step-11",
      "requires": [
       "torso/10"
      ],
      "parts": [],
      "fastenerGroups": [],
      "cables": [],
-     "consumables": [],
+     "items": [],
+     "tools": [],
      "carried": [],
      "notes": []
     }
    ],
    "prepared": [
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
     51,
     52,
     53,
@@ -4350,138 +5198,45 @@
     70,
     71,
     72,
-    1021
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1109,
+    1111,
+    1114,
+    1116,
+    1117,
+    1118
    ],
-   "unplaced": [
-    7,
-    9,
-    10,
-    11,
-    12,
-    15,
-    1020,
-    1022,
-    1024,
-    1025
-   ]
+   "unplaced": []
   }
  ],
- "notInAnyLesson": [
-  7,
-  9,
-  10,
-  11,
-  12,
-  15,
-  81,
-  1020,
-  1022,
-  1024,
-  1025,
-  1026,
-  1027,
-  1028,
-  1029,
-  1030,
-  1031,
-  1032,
-  1033,
-  1034,
-  1035,
-  1036,
-  1037,
-  1038,
-  1039,
-  1040,
-  1041,
-  1042,
-  1043,
-  1044,
-  1045,
-  1046,
-  1047,
-  1048,
-  1049,
-  1050,
-  1051,
-  1052,
-  1053,
-  1054,
-  1055,
-  1056,
-  1057,
-  1058,
-  1059,
-  1060,
-  1061,
-  1062,
-  1063,
-  1064,
-  1065,
-  1066,
-  1067,
-  1068,
-  1069,
-  1070,
-  1071,
-  1072,
-  1073,
-  1074,
-  1075,
-  1076,
-  1077,
-  1078,
-  1079,
-  1080,
-  1081,
-  1082,
-  1083,
-  1084,
-  1085,
-  1086,
-  1087,
-  1088,
-  1089,
-  1090,
-  1091,
-  1092,
-  1093,
-  1094,
-  1095,
-  1096,
-  1097,
-  1098,
-  1099,
-  1100,
-  1101,
-  1102,
-  1103,
-  1104,
-  1105,
-  1106,
-  1107,
-  1108,
-  1109,
-  1110,
-  1111,
-  1112,
-  1113,
-  1114,
-  1115,
-  1116,
-  1117,
-  1118,
-  1119,
-  1120,
-  1121,
-  1122,
-  1123,
-  1124,
-  1174,
-  1175,
-  1176,
-  1177,
-  1180,
-  1181
- ]
+ "notInAnyLesson": []
 }

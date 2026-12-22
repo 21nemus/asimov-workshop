@@ -5,10 +5,10 @@ entry says what was found, where, and what ASIMOV WORKSHOP shows. Nothing here i
 silently: the app shows both values, or the one the running code uses, and says which.
 
 Revisions: CAD and repository `asimov-1@f71f3fe`, simulation model `asimov-1@35ae7b3`, policy
-viewer `0c21078`, docs export retrieved 2026-10-21 (re-pinned; first pin 2026-10-09), BOM "Public
+viewer `0c21078`, docs export retrieved 2026-12-22 (re-pinned from docs.asimov.inc; earlier pins 2026-10-21 and 2026-10-09), BOM "Public
 Release V1.1 – 2026"; display-only extras from the newer simulation models at `asimov-1@43aa368`
-(J6, J7, G6, R4). Every docs-based row below was re-checked against the 2026-10-21 export and
-still holds.
+(J6, J7, G6, R4). The joint and actuator tables and every assembly row below were
+re-checked against the 2026-12-22 export; what changed is in J1, J6, R4 and D4 to D8.
 
 ## Simulation and policy
 
@@ -28,12 +28,12 @@ still holds.
 
 | # | Finding | Evidence | Shown as |
 | --- | --- | --- | --- |
-| J1 | **Hip pitch range.** Docs: left -2.09 to 1.00 rad (right mirrored). MJCF: -1.57 to 1.57 rad. | docs joint table, MJCF | Joint explorer shows both, flagged |
+| J1 | **Hip pitch range (resolved upstream).** Earlier docs: left -2.09 to 1.00 rad (right mirrored). The 2026-12-22 docs give -1.57 to 1.57 rad for both, the same as the MJCF. | docs joint table, MJCF | Joint explorer shows both, no longer flagged |
 | J2 | **Elbow range.** Docs 0 to 2.44 rad; MJCF 0 to 2.0944 rad. | same | Both shown |
 | J3 | **Neck.** Docs list neck yaw and pitch as powered joints; the MJCF fixes the neck (23 DOF). Menlo's docs say the neck is locked for walking. | docs, MJCF | Joint explorer note |
 | J4 | **Ankle actuator rows hold joint-space values.** The docs' table lists actuators A and B (IDs 5/6, 11/12) with rated 40/17 N·m and peak 145.4/57.6 N·m, while each EC-A4310 is rated 12 and peak 36 N·m. The peaks are the ankle's joint-space pitch and roll: the CAD-measured lever ratios give 2.019 × (36 + 36) = 145.4 N·m pitch and 0.800 × 72 = 57.6 N·m roll. The rated 40/17 are **not** reproduced the same way (2 × 12 N·m gives 48.5 and 19.2); unresolved. env.yaml uses 40 and 17 as the simulated ankle torque limits. | docs table, `tools/measure-ankle.mjs`, `env.yaml` | Ankle microscope explains the peaks; TEST uses env.yaml's 40/17 |
 | J5 | **Ankle range in older docs.** The asimov/0 hardware chapter lists ankle pitch ±0.50 and roll ±0.35 rad; Asimov 1's tables and the MJCF use ±0.35 and ±0.10. | docs (asimov/0 vs asimov/1) | Asimov 1 values used |
-| J6 | **Neck pitch range.** Docs: neck pitch −0.79 to 0.79 rad. Menlo's 25-DOF model: −0.34 to 0.40 rad (neck yaw agrees, ±1.57). | docs joint table, `src/data/neck.json` | Joint explorer shows both, flagged; the head moves within the model's range |
+| J6 | **Neck pitch range.** Docs: neck pitch −0.32 to 0.39 rad (−0.79 to 0.79 before the 2026-12-22 export). Menlo's 25-DOF model: −0.34 to 0.40 rad (neck yaw agrees, ±1.57). | docs joint table, `src/data/neck.json` | Joint explorer shows both, flagged; the head moves within the model's range |
 | J7 | **Wrist yaw range.** Docs: ±3.14 rad. Menlo's 25- and 27-DOF models give each wrist a 3.14 rad span in one direction only (for example −3.14 to 0 rad); the 23-DOF walking model allows ±3.14. | docs, MJCF at `43aa368` and `35ae7b3` | Not shown: the arms use the walking model |
 
 ## Hardware geometry (CAD) vs simulation model (MJCF)
@@ -78,9 +78,28 @@ threadlocker note on many steps.
 
 | # | Finding | Evidence | Shown as |
 | --- | --- | --- | --- |
-| D1 | **Joint table source flagged as outdated.** The Mechanical System Tour page now says its images and descriptions from "Structural Architecture" onward are outdated and being updated (older illustrations show actuated toes). That section holds the actuator table, the joint limits and the parallel-ankle mapping behind J1–J5 and A1–A4. The extracted values are identical in both exports. | docs Mechanical System Tour, `tools/build-joint-specs.mjs` output unchanged | Still SOURCE SPEC; not yet stated in the app. Re-check when Menlo publishes the update |
+| D1 | **Joint table source flagged as outdated.** The Mechanical System Tour page now says its images and descriptions from "Structural Architecture" onward are outdated and being updated (older illustrations show actuated toes). That section holds the actuator table, the joint limits and the parallel-ankle mapping behind J1–J5 and A1–A4. The extracted values were identical in the first two exports; the 2026-12-22 export changed the hip pitch and neck pitch ranges (J1, J6) and still carries the notice. | docs Mechanical System Tour, `tools/build-joint-specs.mjs` output unchanged | Still SOURCE SPEC; not yet stated in the app. Re-check when Menlo publishes the update |
 | D2 | **Assembly steps.** The last step of both legs, the pelvis and both arms is now "… Verification" (a video check, no parts; same URLs). The torso gains Step 11 "Torso Verification", so it has 11 steps. Torso step 3 lists two more cables (1000 mm XT30 power cable, 300 mm JST-XH speaker cable) and step 4 two WAGO connectors. Part numbers, actuator IDs and fastener counts are unchanged. | `src/data/assembly.json`, `lessons.json` | BUILD follows the new export |
 | D3 | **Threadlocker.** The docs changed LOCTITE 222 (low strength) to 242 (medium strength), matching the BOM, which already listed 242 ("Change Loctite 222 for 242"). New rule: no more than 10 hours of operation in total without threadlocker. | docs Tools & Supplies, Assembly Conventions, Finish Assembly; BOM | Not shown; BUILD links to the docs for instructions |
+
+## Docs revision (docs.asimov.inc, re-pinned 2026-12-22)
+
+The manual moved from docs.menlo.ai to docs.asimov.inc (old links redirect) and was rewritten in a
+new layout: every step now has a labelled parts table and a separate list of tools and supplies.
+Export SHA-256 `7c7ac81c…` (2026-10-21) became `8608dc75…` (2026-12-22). The 76 steps, their titles
+and order are the same.
+
+| # | Finding | Evidence | Shown as |
+| --- | --- | --- | --- |
+| D4 | **Hip back covers go on last.** `200_07C` and `200_09C`, with three M4x8 bolts each, moved from pelvis steps 5 and 6 to steps 7 and 8, after the leg wires are soldered and tucked in. | docs pelvis steps 5 to 8 | BUILD follows the new order |
+| D5 | **Foot bolts and shoes.** Step 11 of both legs now takes 9 M4x16 bolts (was 11) and leaves the toe and heel holes empty; step 12 takes 6 (was 4), two of them through a printed TPU shoe. The CAD assembly has no shoes. | docs leg steps 11 and 12, CAD | BUILD places the same bolts per step; the shoe is listed, not drawn |
+| D6 | **Outer thigh housings renamed.** The docs and the repository now call them `500_07C` and `600_07C`. The files have the same SHA-256 as `500_14C` and `600_14C` at our CAD pin, whose assembly still uses the old names. The actuators `500_07X` and `600_07X` are different parts. | docs leg step 6, `asimov-1@844a6e6` vs `f71f3fe` | BUILD step 6 shows the CAD part and notes both names |
+| D7 | **Units prepared first.** The battery, the RPU and the head's compute unit are assembled on their own pages and enter the torso at steps 10, 7 and 8. Torso step 3 lists a second 600 mm cable and calls the speaker cable the Head Board speaker cable. | docs Battery Setup, RPU Setup, Head Compute Unit Setup | BUILD places the whole unit in the step that installs it and links its page |
+| D8 | **Our own matching was wrong, not the CAD.** Earlier versions of BUILD said several torso and arm bolts, the M6 locknuts and the shoulder pitch actuators were not in the CAD. They are: the tool did not look at parts placed directly in the full-body assembly. Now all 1,184 CAD parts belong to a documented step, and 110 of 112 bolt lines match the docs in size and count (the other two are A5). | `tools/build-lessons.mjs` | Corrected in BUILD |
+
+Known and not fixed yet: seven small torso parts (two cover bolts, two inserts, three M6 locknuts)
+were registered to the nearest arm or pelvis link, so they sit a few millimetres off and move with
+that link. Correcting them means rebuilding the robot asset from the CAD (`tools/cad/register.mjs`).
 
 ## Bill of materials
 
@@ -104,5 +123,5 @@ threadlocker note on many steps.
 | --- | --- | --- |
 | R1 | The asimov-1 README links `FABRICATION_MANIFEST.csv`, which is not in the repository at `f71f3fe`. Resolved upstream: present on main at `43aa368`. | repository tree |
 | R2 | The repository states CERN-OHL-S-2.0 (hardware) and GPL-2.0 (software) without saying which covers `sim-model/`. | README badges, licence files |
-| R3 | The docs site states no licence; the BOM is distributed through an email form without a licence. | docs.menlo.ai |
-| R4 | The 27-DOF simulation model has grippers, but no gripper CAD, parts list, assembly steps or control docs are published; the gripper's electrical interface board is in an open pull request (#30), and the docs' “Extend Asimov 1” page says guidance is coming soon (checked 2026-11-18). The gripper bench labels it simulation model only. | `asimov-1@43aa368`, PR #30, docs.menlo.ai |
+| R3 | The docs site states no licence; the BOM is distributed through an email form without a licence. | docs.asimov.inc |
+| R4 | The 27-DOF simulation model has grippers, but no gripper CAD, parts list, assembly steps or control docs are published; the pull request with the gripper's electrical interface board (#30) was closed without being merged, and the docs' “Extend Asimov 1” page is gone (checked 2026-12-22). The gripper bench labels it simulation model only. | `asimov-1@43aa368`, PR #30, docs.asimov.inc |

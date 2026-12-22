@@ -1,8 +1,8 @@
 {
  "source": {
-  "origin": "https://docs.menlo.ai/asimov/1 (hardware: joints and actuators)",
+  "origin": "https://docs.asimov.inc/asimov/1 (hardware: joints and actuators)",
   "export": "docs-llms-full.txt",
-  "sha256": "7c7ac81cf1432b3a8118ad4ca5026dd36160ac6fd3341ac533040bf350d025b1",
+  "sha256": "8608dc756a7c79530b64b2dd83a26f6d971c74090b45820c5752f8e335397693",
   "note": "Copied as written. The ankle actuator rows carry joint-space pitch (A) and roll (B) torques; see the ankle mechanism."
  },
  "actuators": [
@@ -10,10 +10,10 @@
    "id": 1,
    "role": "left_hip_pitch_joint",
    "model": "EC-A6416-P2-25",
-   "rangeText": "-2.09 to 1.00",
+   "rangeText": "-1.57 to 1.57",
    "range": [
-    -2.09,
-    1
+    -1.57,
+    1.57
    ],
    "velocityLimit": 12.57,
    "kt": 2.75,
@@ -106,10 +106,10 @@
    "id": 7,
    "role": "right_hip_pitch_joint",
    "model": "EC-A6416-P2-25",
-   "rangeText": "-1.00 to 2.09",
+   "rangeText": "-1.57 to 1.57",
    "range": [
-    -1,
-    2.09
+    -1.57,
+    1.57
    ],
    "velocityLimit": 12.57,
    "kt": 2.75,
@@ -406,10 +406,10 @@
    "id": 25,
    "role": "neck_pitch_joint",
    "model": "EC-A4310-P2-36",
-   "rangeText": "-0.79 to 0.79",
+   "rangeText": "-0.32 to 0.39",
    "range": [
-    -0.79,
-    0.79
+    -0.32,
+    0.39
    ],
    "velocityLimit": 9.32,
    "kt": 1.81,

@@ -35,8 +35,12 @@ export interface LessonStep {
   parts: number[];
   fastenerGroups: { name: string; type: string | null; docsCount: number | null; countNote: string | null; cad: number[]; status: string }[];
   cables: { name: string; count: number | null; countNote: string | null }[];
-  consumables: { name: string; count: number | null; countNote: string | null }[];
-  carried: { text: string; count: number | null }[];
+  /** Listed by the docs but not in the CAD assembly (shoes, connectors, wire): never drawn. */
+  items: { name: string; count: number | null; countNote: string | null }[];
+  /** Tools and supplies, with the bolts each one is for. */
+  tools: { name: string; for: string[] }[];
+  /** Earlier work this step picks up; `url` is set for units the docs have you prepare first. */
+  carried: { text: string; count: number | null; url: string | null }[];
   notes: string[];
 }
 
@@ -62,7 +66,7 @@ const ROLES: Record<string, string> = {
   '02X': 'Hip yaw actuator (ENCOS EC-A3814-H14-107)',
   '03C': 'Thigh housing: holds the hip yaw actuator and the knee actuator',
   '04C': 'Outer thigh housing (9 holes)',
-  '14C': 'Outer thigh housing (8 holes)',
+  '14C': 'Outer thigh housing (8 holes), 07C in the current docs',
   '05A': 'Knee actuator mount',
   '06A': 'Plate over the knee actuator, fixed to the thigh housing',
   '07X': 'Knee actuator (ENCOS EC-A4315-P2-36)',
@@ -95,7 +99,19 @@ const ROLES: Record<string, string> = {
   '39C': 'Sole plate',
 };
 
+/** Items the CAD names in words, described as in the docs' preparation pages. */
+const NAMED_ROLES: Record<string, string> = {
+  XT60F: 'Charge port (100_18X in the docs)',
+  'Battery Switch': 'Battery switch (100_14X in the docs)',
+  'RPU FAN': 'Fan of the Robot Processing Unit',
+  'Motion Control Board': 'Lower board of the Robot Processing Unit, carries the Radxa CM5',
+  'Power Distribution Board': 'Upper board of the Robot Processing Unit',
+  Head_Board: 'Base of the head compute unit',
+  MediaHat_Board: 'Top of the head compute unit',
+};
+
 export function roleOf(p: PartInfo): string {
+  if (NAMED_ROLES[p.name]) return NAMED_ROLES[p.name];
   const id = p.partNumber?.replace(/^ASV1_\d{3}_/, '');
   if (id && (p.module === 'ASV1_600' || p.module === 'ASV1_500') && ROLES[id]) return ROLES[id];
   // BOM descriptions are quoted verbatim, so they appear in quotation marks.

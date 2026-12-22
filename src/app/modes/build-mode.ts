@@ -1,4 +1,4 @@
-// BUILD: assemble a module in place on the robot, step by step, following Menlo's documented
+// BUILD: assemble a module in place on the robot, step by step, following Asimov's documented
 // assembly guide. Installed parts are solid, the step's parts move into place, parts still to
 // come show as a faint outline, and the rest of the robot recedes. BUILD only poses a display
 // copy of the robot; it never touches the TEST simulation.
@@ -217,13 +217,13 @@ export class BuildMode implements Mode {
       h('div', { class: 'stephead' },
         h('p', { class: 'stephead__meta mono' }, `${s.group} · Step ${s.n} of ${total}`),
         h('h3', { class: 'stephead__title' }, s.title),
-        h('a', { class: 'ext', href: s.url, target: '_blank', rel: 'noopener' }, `Step ${s.n} in Menlo’s assembly guide`, icon('link')),
+        h('a', { class: 'ext', href: s.url, target: '_blank', rel: 'noopener' }, `Step ${s.n} in Asimov’s assembly guide`, icon('link')),
       ),
       progress, nav, h('div', { class: 'row' }, autoBtn, restart),
       ...this.stepContents(sp),
       sectionTitle('All steps'),
       this.stepList(),
-      h('p', { class: 'fine' }, 'Parts, quantities and order follow docs.menlo.ai (retrieved 2026-10-21); the shapes and positions come from the CAD at f71f3fe. Where the two disagree, both are stated.'),
+      h('p', { class: 'fine' }, 'Parts, quantities and order follow docs.asimov.inc (retrieved 2026-12-22); the shapes and positions come from the CAD at f71f3fe. Where the two disagree, both are stated.'),
     );
   }
 
@@ -264,12 +264,18 @@ export class BuildMode implements Mode {
         return li;
       })));
     }
-    const extras: [string, { name: string; count: number | null; countNote: string | null }[]][] = [['Cables', s.cables], ['Consumables', s.consumables]];
+    // Listed by the docs, not modelled in the CAD: named here, never drawn.
+    const extras: [string, { name: string; count: number | null; countNote: string | null }[]][] = [['Cables', s.cables], ['Also needed, not in the CAD', s.items]];
     for (const [title, list] of extras) {
       if (!list.length) continue;
-      out.push(sectionTitle(title), h('ul', { class: 'partlist' }, ...list.map((c) => h('li', null, h('span', { class: 'qty' }, c.count !== null ? `${c.count}×` : ''), h('span', null, c.name), h('span', { class: 'mono partlist__aside' }, c.countNote ?? '')))));
+      out.push(sectionTitle(title), h('ul', { class: 'partlist' }, ...list.map((c) => h('li', null, h('span', { class: 'qty' }, c.count !== null ? `${c.count}×` : ''), h('span', null, c.name, c.countNote ? h('small', null, ` (${c.countNote})`) : null)))));
     }
-    if (s.carried.length) out.push(h('p', { class: 'note' }, 'Brings in: ', s.carried.map((c) => c.text).join('; '), '.'));
+    if (s.tools.length) {
+      out.push(sectionTitle('Tools and supplies'), h('ul', { class: 'partlist partlist--tools' }, ...s.tools.map((t) => h('li', null, h('span', null, t.name), h('span', { class: 'mono partlist__aside' }, t.for.map((f) => f.replace(/ bolt\b.*$/, '')).join(', '))))));
+    }
+    if (s.carried.length) {
+      out.push(h('p', { class: 'note' }, 'Brings in: ', ...s.carried.flatMap((c, k) => [k ? '; ' : '', c.url ? h('a', { class: 'ext', href: c.url, target: '_blank', rel: 'noopener' }, c.text, icon('link')) : `${c.text}${c.count && c.count > 1 ? ` ×${c.count}` : ''}`]), '.'));
+    }
     for (const n of s.notes) out.push(h('p', { class: 'note note--warn' }, n));
     return out;
   }
