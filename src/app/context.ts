@@ -13,6 +13,7 @@ import type { SimulationAdapter } from '../simulation/adapter.ts';
 import type { Highlights } from './highlights.ts';
 import type { AnkleBench } from '../understand/ankle-bench.ts';
 import type { AnkleMicroscope } from '../understand/ankle-microscope.ts';
+import type { Wardrobe } from '../skins/wardrobe.ts';
 import type { Side } from '../understand/ankle-linkage.ts';
 import { standOnFloor, TRAINED_DEFAULT_POSE } from '../robot/poses.ts';
 import { NECK_REST } from '../robot/kinematics.ts';
@@ -144,6 +145,10 @@ export interface AppContext {
   pose: PoseDriver;
   selection: Signal<PartInfo | null>;
   highlights: Highlights;
+  /** Costumes for the display robot (EXPLORE and TEST). */
+  wardrobe: Wardrobe;
+  /** Rewrites the address after a change that is not a mode switch. */
+  syncUrl(): void;
   reducedMotion: () => boolean;
   /** The TEST simulation, created on first use (keeps MuJoCo and the policy out of the first load). */
   sim(onProgress?: (label: string, fraction: number) => void): Promise<SimulationAdapter>;

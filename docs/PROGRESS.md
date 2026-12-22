@@ -3,6 +3,24 @@
 Running record so another session can continue without the chat history.
 Newest entries at the top of each section.
 
+## Skins: Santa and Christmas tree (2026-12-22)
+
+Two costumes for the display robot, worn in EXPLORE and TEST only (picker in both panels, deep
+links `#explore/santa`, `#explore/tree`, `#test/santa`, `#test/tree`). Code in `src/skins/`:
+
+- `fit.ts` cuts each garment on the robot's own CAD surface: the convex hull of the body's
+  cross-section at each level, plus ease, smoothed outwards only. `sewing.ts` turns fits into
+  cloth, fur, ropes and knots; `fabrics.ts` draws every texture on a canvas. No external assets.
+- `costume.ts` hangs the pieces on the display rig's bodies, so they follow any pose. Coat
+  tails, fir tiers, beard, sack and the hat's tail lag on small springs (off with reduced motion).
+- `wardrobe.ts` loads a costume on first use, shows it only where `wornIn(mode)`, dims the
+  workshop for the tree and stops clicks reaching parts under the cloth.
+
+Display only: no mass, no collisions, not part of the simulation or the policy's observations.
+The picker says so and carries the ILLUSTRATIVE stamp. `tests/skins.test.ts` cuts both costumes on
+the shipped CAD and checks that every fitted garment encloses the surface it covers, that nothing
+reaches below the soles, and the triangle and memory budget.
+
 ## Thigh housing fix approved (2026-10-21)
 
 Developed on `fix/build-thigh-housing-mesh`, based on `b2ba334`. The maintainer

@@ -22,6 +22,8 @@ import { BuildMode } from './modes/build-mode.ts';
 import { UnderstandMode } from './modes/understand-mode.ts';
 import { WatchMode } from './modes/watch-mode.ts';
 import type { SimulationAdapter } from '../simulation/adapter.ts';
+import { Wardrobe } from '../skins/wardrobe.ts';
+import { skinFrom, viewHash, wornIn } from '../skins/catalog.ts';
 
 const MODE_IDS: ModeId[] = ['explore', 'build', 'understand', 'test', 'watch'];
 
@@ -84,20 +86,33 @@ export async function startApp(): Promise<void> {
   const pose = new PoseDriver(robot);
   const highlights = new Highlights(robot.state);
   const selection = new Signal<PartInfo | null>(null);
+  const wardrobe = new Wardrobe(robot, lighting, workshop.group, () => camera.reducedMotion);
   let simPromise: Promise<SimulationAdapter> | null = null;
   let sim: SimulationAdapter | null = null;
 
   async function go(id: ModeId, params?: ModeParams): Promise<void> {
     const next = modes.get(id);
     if (!next) { shell.toast('This area is still being built.'); return; }
+    // #explore/santa and #test/santa name a skin; the other areas use the same slot for a step.
+    const skin = wornIn(id) ? skinFrom(params?.step) : null;
+    if (skin) {
+      wardrobe.wear(skin).then(syncUrl, () => shell.toast('This skin could not be loaded. Check the connection and try again.'));
+      if (current === next) return;
+    }
     if (current === next && !params) return;
     const from = current?.id ?? null;
     if (current && current !== next) current.exit(id);
     current = next;
     shell.setActive(id);
-    const hash = id === 'explore' ? '' : `#${id}${params?.step ? `/${encodeURIComponent(params.step)}` : ''}`;
+    wardrobe.setMode(id);
+    const hash = viewHash(id, params?.step, skin ?? wardrobe.skin);
     if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
     await next.enter(from, params);
+  }
+
+  function syncUrl(): void {
+    if (!current || !wornIn(current.id)) return;
+    history.replaceState(null, '', viewHash(current.id, undefined, wardrobe.skin) || location.pathname + location.search);
   }
 
   const bench = new AnkleBench(mount, robot, lighting, workshop.materials.aluminium, workshop.materials.darkMetal);
@@ -105,7 +120,7 @@ export async function startApp(): Promise<void> {
   stage.onFrame((dt) => bench.update(dt));
   const microscopes = new Map<Side, AnkleMicroscope>();
   const ctx: AppContext = {
-    base, stage, camera, robot, workshop, lighting, mjFrame, mount, bench, ui: shell, pose, selection, highlights,
+    base, stage, camera, robot, workshop, lighting, mjFrame, mount, bench, ui: shell, pose, selection, highlights, wardrobe, syncUrl,
     microscope(side) {
       let m = microscopes.get(side);
       if (!m) {
@@ -150,7 +165,8 @@ export async function startApp(): Promise<void> {
     const r = canvas.getBoundingClientRect();
     ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(ndc, stage.camera);
-    return robot.pick(raycaster, current?.hoverable ? (p) => current!.hoverable!(p) : undefined);
+    const hit = robot.pick(raycaster, current?.hoverable ? (p) => current!.hoverable!(p) : undefined);
+    return hit && wardrobe.covers(raycaster, hit.distance) ? null : hit;
   };
   let down: { x: number; y: number; t: number; id: number } | null = null;
   canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
@@ -197,6 +213,7 @@ export async function startApp(): Promise<void> {
   stage.scene.add(contact.group);
   stage.onFrame((dt) => current?.update?.(dt));
   stage.onFrame((dt) => pose.update(dt));
+  stage.onFrame((dt) => wardrobe.update(dt));
   stage.onLateFrame(() => { robot.state.flush(); contact.update(0); });
 
   // After a mouse or touch click on a control, hand focus back to the page so the area's

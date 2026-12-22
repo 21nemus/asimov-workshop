@@ -11,7 +11,7 @@ need the maintainer's decision before a public release.
 
 | Path | What |
 | --- | --- |
-| `src/` (except the files listed below) | Application code, UI, scene, workshop props and procedural textures |
+| `src/` (except the files listed below) | Application code, UI, scene, workshop props, costumes (`src/skins/`) and procedural textures |
 | `tools/` | Build and measurement tools (CAD conversion, registration, BOM and docs extraction, ankle measurement) |
 | `tests/` | Test suite |
 | `public/favicon.svg` | Original mark |

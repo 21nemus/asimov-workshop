@@ -286,3 +286,9 @@
 }
 @media (max-width: 1099px) { .social { right: auto; bottom: auto; left: calc(16px + var(--safe-left)); top: calc(78px + var(--safe-top)); } }
 @media (max-width: 720px), (max-height: 480px) and (orientation: landscape) { .social { right: auto; bottom: auto; left: calc(16px + var(--safe-left)); top: calc(56px + var(--safe-top)); } }
+
+/* ---------- skins ---------- */
+.skins > * + * { margin-top: 10px; }
+.skins__more > * + * { margin-top: 10px; }
+.skins__more[hidden] { display: none; }
+.skins[aria-busy='true'] .chips { opacity: 0.6; }

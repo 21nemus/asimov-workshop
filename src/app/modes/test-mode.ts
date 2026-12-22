@@ -11,6 +11,7 @@ import type { PartHit } from '../../robot/robot-model.ts';
 import { mjToThree } from '../../utils/frames.ts';
 import { HOME, TEST_LANE } from '../../scene/layout.ts';
 import { FIRMWARE_MAX_VX } from '../../catalog/firmware.ts';
+import { skinPicker } from '../../ui/skins.ts';
 
 /** The one perturbation TEST offers: upstream's benchmark push magnitude, through the pelvis CoM. */
 export const TEST_PUSH = { body: 'pelvis_link', dirWorld: [0, 1, 0] as [number, number, number], forceN: 150, durationS: 0.15, label: 'Lateral push through the pelvis centre of mass' };
@@ -37,6 +38,7 @@ export class TestMode implements Mode {
   private vx = 0;
   private surface: Surface = 'baseline';
   private unsubscribe: (() => void) | null = null;
+  private disposeSkins: (() => void) | null = null;
   private active = false;
   private inspectJoint: string | null = null;
   private lastStatusKey = '';
@@ -51,7 +53,7 @@ export class TestMode implements Mode {
     const { ui, camera } = this.ctx;
     ui.panel.show('Test', 'Live policy simulation');
     ui.hint('Space start or pause · F freeze · R reset · P push');
-    const move = camera.goTo(TEST_SHOT, from ? 1.4 : 0);
+    const move = camera.goTo(this.ctx.wardrobe.shot(TEST_SHOT), from ? 1.4 : 0);
     this.renderLoading('Starting the physics engine', 0.02);
     try {
       this.sim = await this.ctx.sim((label, f) => { if (this.active) this.renderLoading(label, f); });
@@ -79,6 +81,8 @@ export class TestMode implements Mode {
     sim?.pause();
     this.unsubscribe?.();
     this.unsubscribe = null;
+    this.disposeSkins?.();
+    this.disposeSkins = null;
     this.ctx.camera.follow(null);
     this.arrow.visible = false;
     this.ctx.highlights.clear('test');
@@ -204,7 +208,8 @@ export class TestMode implements Mode {
     } });
     const frontBtn = button('Front view', { kind: 'quiet', onClick: () => {
       const r = this.rootThree();
-      void this.ctx.camera.goTo({ position: [r.x + TEST_SHOT.position[0] - HOME.x, TEST_SHOT.position[1], r.z + TEST_SHOT.position[2]], target: [r.x + 0.25, TEST_SHOT.target[1], r.z] }, 0.9).then(() => { if (this.follow && this.active) this.ctx.camera.follow(() => this.rootThree()); });
+      const shot = this.ctx.wardrobe.shot(TEST_SHOT), dx = r.x - HOME.x;
+      void this.ctx.camera.goTo({ position: [shot.position[0] + dx, shot.position[1], shot.position[2] + r.z], target: [shot.target[0] + dx, shot.target[1], r.z] }, 0.9).then(() => { if (this.follow && this.active) this.ctx.camera.follow(() => this.rootThree()); });
     } });
     const aboveCap = (v: number) => Math.abs(v) > FIRMWARE_MAX_VX + 1e-9;
     const vx = slider('Forward speed command', { min: limits.vx[0], max: limits.vx[1], step: 0.05, value: this.vx, format: (v) => `${v.toFixed(2)} m/s${aboveCap(v) ? ' · sim only' : ''}`, onInput: (v) => this.setVx(v) });
@@ -228,6 +233,9 @@ export class TestMode implements Mode {
     this.els.feet = h('div', { class: 'feet' });
     this.els.log = h('ul', { class: 'log', 'aria-label': 'Simulation event log' });
     const stats = sim.getSimulationStats();
+    this.disposeSkins?.();
+    const skins = skinPicker(this.ctx, 'test');
+    this.disposeSkins = skins.dispose;
     body.append(
       h('div', { class: 'row row--spread' }, this.els.status, h('span', { class: 'mono', style: 'color:var(--ink-3)' }, `checkpoint ${sim.contract!.checkpoint.id}`)),
       this.els.mode,
@@ -253,6 +261,7 @@ export class TestMode implements Mode {
       this.els.feet,
       sectionTitle('Camera'),
       h('div', { class: 'row' }, followBtn, frontBtn),
+      skins.el,
       sectionTitle('Event log'),
       this.els.log,
       h('p', { class: 'note' }, `Physics: ${stats.physics}. Policy: ${stats.engine}. The policy was trained in Isaac Lab (PhysX), so this is a sim-to-sim run, not a hardware result. The robot is drawn from the hardware CAD and posed by the simulation’s joints; where CAD and simulation geometry differ (the knee sits 24 mm higher in the CAD), the motion follows the simulation.`),

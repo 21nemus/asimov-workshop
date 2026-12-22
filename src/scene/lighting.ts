@@ -6,6 +6,7 @@ import {
   DirectionalLight,
   Group,
   HemisphereLight,
+  type Light,
   Mesh,
   MeshBasicMaterial,
   PlaneGeometry,
@@ -24,6 +25,8 @@ export interface Lighting {
   /** Re-aims the shadow frustum at a point (the robot may walk across the mat). */
   follow(x: number, z: number): void;
   setQuality(level: 'high' | 'low'): void;
+  /** Scales every light together (1 = the working light the workshop is drawn in). */
+  setLevel(level: number): void;
 }
 
 export function createLighting(scene: Scene, renderer: WebGLRenderer): Lighting {
@@ -80,6 +83,8 @@ export function createLighting(scene: Scene, renderer: WebGLRenderer): Lighting 
   group.add(day);
 
   scene.add(group);
+  const lights = group.children.filter((o): o is Light => (o as Light).isLight).map((light) => ({ light, base: light.intensity }));
+  const environment = scene.environmentIntensity;
   return {
     group,
     key,
@@ -87,6 +92,10 @@ export function createLighting(scene: Scene, renderer: WebGLRenderer): Lighting 
       key.position.set(x + 2.2, 5.0, z + 1.4);
       key.target.position.set(x, 0.5, z);
       key.target.updateMatrixWorld();
+    },
+    setLevel(level) {
+      for (const l of lights) l.light.intensity = l.base * level;
+      scene.environmentIntensity = environment * level;
     },
     setQuality(level) {
       key.shadow.mapSize.set(level === 'high' ? 2048 : 1024, level === 'high' ? 2048 : 1024);

@@ -8,6 +8,7 @@ import type { AppContext, Mode, ModeId } from '../context.ts';
 import type { PartHit } from '../../robot/robot-model.ts';
 import { HOME } from '../../scene/layout.ts';
 import type { IconName } from '../../ui/icons.ts';
+import { skinPicker } from '../../ui/skins.ts';
 
 export const HERO_SHOT = { position: [HOME.x + 2.35, 1.3, 1.7] as [number, number, number], target: [HOME.x, 0.64, 0] as [number, number, number] };
 
@@ -21,6 +22,7 @@ const AREAS: { id: ModeId; title: string; icon: IconName; text: string }[] = [
 export class ExploreMode implements Mode {
   readonly id = 'explore' as const;
   private ctx: AppContext;
+  private disposeSkins: (() => void) | null = null;
 
   constructor(ctx: AppContext) {
     this.ctx = ctx;
@@ -28,7 +30,7 @@ export class ExploreMode implements Mode {
 
   enter(from: ModeId | null): void {
     this.ctx.pose.display(undefined, from && !this.ctx.reducedMotion() ? 0.8 : 0);
-    void this.ctx.camera.goTo(HERO_SHOT, from ? 1.3 : 0);
+    void this.ctx.camera.goTo(this.ctx.wardrobe.shot(HERO_SHOT), from ? 1.3 : 0);
     this.ctx.ui.hint('Drag to orbit · Scroll to zoom · Click a part to read its tag');
     const sel = this.ctx.selection.value;
     if (sel) this.showPart(sel);
@@ -36,6 +38,8 @@ export class ExploreMode implements Mode {
   }
 
   exit(): void {
+    this.disposeSkins?.();
+    this.disposeSkins = null;
     this.ctx.selection.set(null);
   }
 
@@ -58,6 +62,9 @@ export class ExploreMode implements Mode {
     const { panel } = this.ctx.ui;
     panel.show('Asimov 1', 'Workshop');
     clear(panel.body);
+    this.disposeSkins?.();
+    const skins = skinPicker(this.ctx, 'explore', () => void this.ctx.camera.goTo(this.ctx.wardrobe.shot(HERO_SHOT), 0.9));
+    this.disposeSkins = skins.dispose;
     panel.body.append(
       h('p', { class: 'lede lede--big' }, 'Build it. Bring it up. Test it.'),
       h('p', { class: 'lede' }, 'This is Menlo Research’s open-source humanoid, drawn from its published CAD: ',
@@ -67,6 +74,7 @@ export class ExploreMode implements Mode {
         b.addEventListener('click', () => void this.ctx.go(a.id));
         return b;
       })),
+      skins.el,
       this.finder(),
       h('p', { class: 'note' }, 'Labels on every value say where it comes from: ', stamp('SOURCE SPEC'), ' ', stamp('SIM VALUE'), ' ', stamp('CAD DERIVED'), ' ', stamp('ILLUSTRATIVE'), '. ',
         h('button', { type: 'button', class: 'linklike', on: { click: () => this.ctx.ui.openSources() } }, 'Open the source register'), '.'),
