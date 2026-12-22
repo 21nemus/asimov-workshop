@@ -12,7 +12,10 @@ import type { RobotModel } from '../src/robot/robot-model.ts';
 import { SKINS, skinFrom, viewHash, wornIn } from '../src/skins/catalog.ts';
 import { Costume, Loose } from '../src/skins/costume.ts';
 import { radiusAt, type Fit } from '../src/skins/fit.ts';
+import { dressDinosaur } from '../src/skins/dinosaur.ts';
+import { dressMechanic } from '../src/skins/mechanic.ts';
 import { dressSanta } from '../src/skins/santa.ts';
+import { dressSnowman } from '../src/skins/snowman.ts';
 import { dressTree } from '../src/skins/tree.ts';
 
 // The fabrics draw their textures on canvases; the shapes under test do not depend on them.
@@ -49,13 +52,23 @@ class Checked extends Costume {
     this.fits.push({ body, fit, points: this.surface(body), from: opts.from, to: opts.to });
     return fit;
   }
+  override shell(body: string, on: string, fit: Fit, from: number, to: number): Fit {
+    const a = model.rig.body(body).content, b = model.rig.body(on).content;
+    a.updateWorldMatrix(true, false);
+    b.updateWorldMatrix(true, false);
+    const m = b.matrixWorld.clone().invert().multiply(a.matrixWorld), v = new Vector3(), local = this.surface(body);
+    const points: number[] = [];
+    for (let i = 0; i < local.length; i += 3) { v.set(local[i], local[i + 1], local[i + 2]).applyMatrix4(m); points.push(v.x, v.y, v.z); }
+    this.fits.push({ body: `${body} in a free shape on ${on}`, fit, points, from, to });
+    return fit;
+  }
 }
 const cut = (dress: (c: Costume) => void) => {
   const c = new Checked(model, { time: { value: 0 }, twinkle: { value: 1 } });
   dress(c);
   return c;
 };
-const costumes = { santa: cut(dressSanta), tree: cut(dressTree) };
+const costumes = { santa: cut(dressSanta), tree: cut(dressTree), snowman: cut(dressSnowman), dinosaur: cut(dressDinosaur), mechanic: cut(dressMechanic) };
 
 for (const s of SKINS) {
   const c = costumes[s.id];
@@ -103,6 +116,43 @@ for (const s of SKINS) {
     assert.ok(bytes < 16e6, `${(bytes / 1e6).toFixed(1)} MB`);
   });
 }
+
+test('no closed piece is inside out', () => {
+  // Signed volume of every connected surface that closes on itself. Single hairs, sheets and
+  // linings are open and say nothing.
+  for (const [id, c] of Object.entries(costumes)) {
+    let closed = 0;
+    for (const piece of c.pieces) piece.traverse((o: Object3D) => {
+      const g = (o as Mesh).geometry;
+      if (!g?.index || o instanceof InstancedMesh) return;
+      const pos = g.getAttribute('position'), idx = g.index.array, parent = Int32Array.from({ length: pos.count }, (_, i) => i);
+      const find = (i: number): number => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+      for (let i = 0; i < idx.length; i += 3) for (const j of [1, 2]) parent[find(idx[i + j])] = find(idx[i]);
+      const parts = new Map<number, number[]>();
+      for (let i = 0; i < idx.length; i += 3) { const k = find(idx[i]); if (!parts.has(k)) parts.set(k, []); parts.get(k)!.push(i); }
+      const p = [new Vector3(), new Vector3(), new Vector3()], centre = new Vector3(), area = new Vector3();
+      for (const tris of parts.values()) {
+        if (tris.length < 24) continue;
+        centre.set(0, 0, 0); area.set(0, 0, 0);
+        let volume = 0, total = 0;
+        const load = (i: number) => p.forEach((v, j) => v.fromBufferAttribute(pos, idx[i + j]).sub(centre));
+        for (const i of tris) { load(i); for (const v of p) area.add(v); }
+        centre.copy(area).divideScalar(3 * tris.length); area.set(0, 0, 0);
+        for (const i of tris) {
+          load(i);
+          volume += p[0].dot(p[1].clone().cross(p[2])) / 6;
+          const n = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])).multiplyScalar(0.5);
+          area.add(n); total += n.length();
+        }
+        // The area vectors of a closed surface cancel out; cloth with a turned-in edge nearly does.
+        if (area.length() > 0.02 * total) continue;
+        closed++;
+        assert.ok(volume > 0, `${id}, ${piece.name}: a piece at ${centre.toArray().map((x) => x.toFixed(3))} is inside out`);
+      }
+    });
+    assert.ok(closed > 20, `${id}: only ${closed} closed pieces found`);
+  }
+});
 
 test('a loose piece lags behind a push, then settles, and ignores a jump cut', () => {
   const l = new Loose(new Vector3());

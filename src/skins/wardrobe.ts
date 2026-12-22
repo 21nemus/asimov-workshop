@@ -9,6 +9,15 @@ import { Signal } from '../ui/dom.ts';
 import { SKINS, wornIn, type SkinId } from './catalog.ts';
 import type { Costume } from './costume.ts';
 
+/** Each costume is its own download. */
+const TAILOR: Record<SkinId, () => Promise<(c: Costume) => void>> = {
+  santa: async () => (await import('./santa.ts')).dressSanta,
+  tree: async () => (await import('./tree.ts')).dressTree,
+  snowman: async () => (await import('./snowman.ts')).dressSnowman,
+  dinosaur: async () => (await import('./dinosaur.ts')).dressDinosaur,
+  mechanic: async () => (await import('./mechanic.ts')).dressMechanic,
+};
+
 export interface WardrobeState { skin: SkinId | null; dim: boolean; busy: boolean }
 
 export class Wardrobe {
@@ -51,7 +60,7 @@ export class Wardrobe {
       this.state.set({ ...this.state.value, busy: true });
       try {
         const { Costume } = await import('./costume.ts');
-        const dress = skin === 'santa' ? (await import('./santa.ts')).dressSanta : (await import('./tree.ts')).dressTree;
+        const dress = await TAILOR[skin]();
         if (!this.built.has(skin)) {
           const costume = new Costume(this.robot, this.clock);
           dress(costume);

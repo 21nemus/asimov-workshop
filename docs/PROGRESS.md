@@ -3,6 +3,30 @@
 Running record so another session can continue without the chat history.
 Newest entries at the top of each section.
 
+## Three more skins: snowman, dinosaur, mechanic (2026-12-22)
+
+Chosen by the maintainer (the astronaut idea was swapped for the snowman). Same rules as below:
+EXPLORE and TEST only, display only, ILLUSTRATIVE. Deep links `#explore/<skin>` and `#test/<skin>`
+with `snowman`, `dinosaur`, `mechanic`.
+
+- `suit.ts` holds what all full suits share (limb cuts, mittens, gloves, patches, stitching, straps,
+  rounded blocks). Santa now uses it too, with the same triangle count as before.
+- Snowman: the lowest piece of coal in the smile is the robot's own camera, seen through a hole in
+  the snow.
+- Dinosaur: the tail is bent in the vertex shader (`wagging` in `fabrics.ts`), its shadow with it.
+  The swing comes from how far one knee is ahead of the other, through two springs. It hangs still
+  with reduced motion.
+- Mechanic: denim, flannel and tools are drawn here; the badge is a plain gear, no maker's mark.
+- `Costume.shell()` declares free shapes that must clear the robot (seat, hood, cap, snowballs), so
+  the tests check those as well as the fitted garments.
+- A new test measures the signed volume of every closed piece, because an inside-out piece still
+  looks almost right: it caught the tail, the straps and the back plates.
+
+Checked: 74 tests, 72 pass, 2 skipped (need `.reference-cache/`); type-check and production build
+pass; all five skins switched in the production build without console errors; layouts at 1280x800,
+390x844 and 844x390; the simulation state with each new skin is bit-identical to a run without one
+at every common time up to 6.6 s. Not checked: a real phone.
+
 ## BUILD follows the current manual (2026-12-22)
 
 Asimov's manual moved to docs.asimov.inc in a new layout. The export was re-pinned (`8608dc75…`) and

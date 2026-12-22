@@ -20,6 +20,10 @@ export class Sewing {
   private uv: number[] = [];
   private idx: number[] = [];
   private sway: number[] = [];
+  private readonly even: boolean;
+
+  /** `even`: a woven pattern runs straight down the garment instead of following its girth. */
+  constructor(opts: { even?: boolean } = {}) { this.even = opts.even ?? false; }
 
   get empty(): boolean { return this.idx.length === 0; }
 
@@ -38,6 +42,12 @@ export class Sewing {
       face(a, b, c); face(b, d, c);
     }
     const base = this.pos.length / 3;
+    // One width for all rows, in half repeats, so the pattern also meets itself at the seam.
+    let girth = 0;
+    if (this.even) {
+      for (const row of rows) for (let j = 1; j < cols; j++) girth = Math.max(girth, 0) + row[j % C].distanceTo(row[j - 1]) / R;
+      girth = Math.max(0.5, Math.round(girth * 20) / 2) / 10;
+    }
     let v = 0;
     for (let i = 0; i < R; i++) {
       if (i > 0) v += rows[i][0].distanceTo(rows[i - 1][0]);
@@ -51,7 +61,7 @@ export class Sewing {
         m.normalize();
         this.pos.push(p.x, p.y, p.z);
         this.nor.push(m.x, m.y, m.z);
-        this.uv.push(u * 10, v * 10); // one texture repeat every 10 cm
+        this.uv.push((this.even ? (girth * j) / (cols - 1) : u) * 10, v * 10); // one texture repeat every 10 cm
         this.sway.push(w);
       }
     }

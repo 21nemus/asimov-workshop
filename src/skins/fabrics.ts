@@ -1,5 +1,5 @@
 // Fabrics and trimmings, all drawn here (no downloaded textures).
-import { AdditiveBlending, CanvasTexture, Color, CustomBlending, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, OneFactor, PointsMaterial, RepeatWrapping, SRGBColorSpace, Vector3, ZeroFactor, type Material } from 'three';
+import { AdditiveBlending, CanvasTexture, Color, CustomBlending, DoubleSide, MeshBasicMaterial, MeshDepthMaterial, MeshPhysicalMaterial, MeshStandardMaterial, OneFactor, PointsMaterial, RGBADepthPacking, RepeatWrapping, SRGBColorSpace, Vector3, ZeroFactor, type Material } from 'three';
 import { seeded } from './sewing.ts';
 
 /** Uniforms the wardrobe advances every frame. */
@@ -49,6 +49,122 @@ export function swaying<T extends Material>(m: T, offset: { value: Vector3 }): T
   m.customProgramCacheKey = () => 'skin-sway';
   return m;
 }
+
+/**
+ * Swings a tail from side to side: `sway` runs from 0 at the root to 1 at the tip. x is how far the
+ * near half goes, y the tip (it follows later), z the lift; all in the body's frame, metres.
+ */
+export function wagging<T extends Material>(m: T, wag: { value: Vector3 }): T {
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.wag = wag;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float sway;\nuniform vec3 wag;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat bend = sway * sway;\nfloat aside = mix(wag.x, wag.y, sway) * bend;\ntransformed += vec3(1.4 * aside * aside, aside, wag.z * bend);');
+  };
+  m.customProgramCacheKey = () => 'skin-wag';
+  return m;
+}
+
+/** The same swing for the tail's shadow. */
+export const waggingShadow = (wag: { value: Vector3 }) => wagging(new MeshDepthMaterial({ depthPacking: RGBADepthPacking }), wag);
+
+/** A repeating colour texture, `size` pixels for 10 cm of cloth. */
+function weave(size: number, draw: (c: CanvasRenderingContext2D) => void): CanvasTexture {
+  const t = new CanvasTexture(canvas(size, size, draw));
+  t.wrapS = t.wrapT = RepeatWrapping;
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+/** Blue denim: a diagonal twill with pale threads showing through. */
+export function denim(bump: CanvasTexture, base = '#2b4a78', pale = 'rgba(176,196,224,'): MeshPhysicalMaterial {
+  const S = 256, rand = seeded(77);
+  const map = weave(S, (c) => {
+    c.fillStyle = base;
+    c.fillRect(0, 0, S, S);
+    for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) {
+      const twill = (x + y) % 8 < 3 ? 0.2 : 0.05;
+      c.fillStyle = `${pale}${(twill * (0.5 + rand())).toFixed(3)})`;
+      c.fillRect(x, y, 2, 2);
+    }
+    for (let i = 0; i < 90; i++) { // slubs: single threads that dyed lighter or darker
+      const v = rand();
+      c.fillStyle = v > 0.5 ? `${pale}0.07)` : 'rgba(8,16,34,0.12)';
+      if (rand() > 0.4) c.fillRect(rand() * S, 0, 1 + rand() * 1.5, S); else c.fillRect(0, rand() * S, S, 1 + rand());
+    }
+  });
+  return new MeshPhysicalMaterial({ map, roughness: 0.88, metalness: 0, bumpMap: bump, bumpScale: 2, sheen: 0.25, sheenRoughness: 0.6, sheenColor: new Color('#8fb0dc') });
+}
+
+/** Woven check, for a flannel shirt. */
+export function plaid(bump: CanvasTexture, ground: string, dark: string, line: string): MeshPhysicalMaterial {
+  const S = 256;
+  const map = weave(S, (c) => {
+    c.fillStyle = ground;
+    c.fillRect(0, 0, S, S);
+    for (const turn of [false, true]) {
+      const bar = (at: number, w: number, colour: string, alpha: number) => { c.globalAlpha = alpha; c.fillStyle = colour; for (const o of [0, S / 2]) if (turn) c.fillRect(0, at + o, S, w); else c.fillRect(at + o, 0, w, S); };
+      bar(0, 46, dark, 0.52);
+      bar(20, 5, line, 0.55);
+      bar(84, 4, line, 0.4);
+    }
+    c.globalAlpha = 0.1;
+    c.fillStyle = '#000000';
+    for (let i = 0; i < S; i += 4) { c.fillRect(i, 0, 1.4, S); c.fillRect(0, i, S, 1.4); }
+    c.globalAlpha = 1;
+  });
+  return new MeshPhysicalMaterial({ map, roughness: 0.95, metalness: 0, bumpMap: bump, bumpScale: 2, sheen: 0.45, sheenRoughness: 0.6, sheenColor: new Color('#d8cfb8') });
+}
+
+/** Chunky knitting: rows of V-shaped stitches in bands of colour along the cloth's length. */
+export function knit(bands: string[]): MeshPhysicalMaterial {
+  const S = 256, stitches = 16, w = S / stitches;
+  const draw = (c: CanvasRenderingContext2D, colour: (row: number) => string, shade: string) => {
+    for (let row = 0; row < stitches; row++) {
+      c.fillStyle = colour(row);
+      c.fillRect(0, row * w, S, w + 1);
+    }
+    c.strokeStyle = shade;
+    c.lineWidth = 2.6;
+    for (let row = 0; row < stitches; row++) for (let k = 0; k < stitches; k++) {
+      c.beginPath();
+      c.moveTo(k * w, row * w); c.lineTo((k + 0.5) * w, (row + 0.95) * w); c.lineTo((k + 1) * w, row * w);
+      c.stroke();
+    }
+  };
+  const map = weave(S, (c) => draw(c, (row) => bands[Math.floor((row * bands.length) / stitches)], 'rgba(0,0,0,0.22)'));
+  const bumpMap = weave(S, (c) => draw(c, () => '#b8b8b8', '#303030'));
+  return new MeshPhysicalMaterial({ map, bumpMap, bumpScale: 3, roughness: 0.96, metalness: 0, sheen: 0.4, sheenRoughness: 0.7, sheenColor: new Color('#ffffff') });
+}
+
+/** Packed snow: white with a cool shade, grainy where the light grazes it. */
+export function snow(): MeshPhysicalMaterial {
+  const S = 256, rand = seeded(31);
+  const bumpMap = new CanvasTexture(canvas(S, S, (c) => {
+    c.fillStyle = '#808080';
+    c.fillRect(0, 0, S, S);
+    for (let i = 0; i < 1500; i++) {
+      const x = rand() * S, y = rand() * S, r = 1.2 + rand() ** 3 * 11, v = rand() > 0.5 ? 255 : 0;
+      for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) {
+        const g = c.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+        g.addColorStop(0, `rgba(${v},${v},${v},0.24)`);
+        g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+        c.fillStyle = g;
+        c.fillRect(x + ox - r, y + oy - r, 2 * r, 2 * r);
+      }
+    }
+  }));
+  bumpMap.wrapS = bumpMap.wrapT = RepeatWrapping;
+  return new MeshPhysicalMaterial({ color: new Color('#cfdae6'), roughness: 0.9, metalness: 0, bumpMap, bumpScale: 3.2, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new Color('#ffffff'), emissive: new Color('#bcd3ee'), emissiveIntensity: 0.03 });
+}
+
+/** Lumps of coal. */
+export const coal = () => new MeshPhysicalMaterial({ color: new Color('#111214'), roughness: 0.5, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.5, flatShading: true });
+/** Plain dyed cloth, thick and matt. */
+export const felt = (color: string, bump: CanvasTexture) => new MeshPhysicalMaterial({ color: new Color(color), roughness: 0.96, metalness: 0, bumpMap: bump, bumpScale: 1.6, sheen: 0.3, sheenRoughness: 0.7, sheenColor: new Color(color).lerp(new Color('#ffffff'), 0.5) });
+export const steel = () => new MeshStandardMaterial({ color: new Color('#b9bec6'), roughness: 0.3, metalness: 1 });
+export const plastic = (color: string) => new MeshPhysicalMaterial({ color: new Color(color), roughness: 0.38, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3 });
 
 export function velvet(color: string, sheen: string, bump: CanvasTexture): MeshPhysicalMaterial {
   return new MeshPhysicalMaterial({ color: new Color(color), roughness: 0.92, metalness: 0, sheen: 0.55, sheenRoughness: 0.38, sheenColor: new Color(sheen), bumpMap: bump, bumpScale: 2.6 });

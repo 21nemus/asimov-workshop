@@ -5,6 +5,7 @@ import { Costume, SIDES } from './costume.ts';
 import { clothBump, furMaterial, gold, leather, swaying, velvet } from './fabrics.ts';
 import { frame, normalAt, pointAt, radiusAt, shapeTube, type Fit } from './fit.ts';
 import { Sewing, seeded } from './sewing.ts';
+import { armFits, legFits, mitten } from './suit.ts';
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
@@ -85,52 +86,31 @@ export function dressSanta(c: Costume): void {
 
   // ---------- arms ----------
   for (const side of SIDES) {
-    const s = side === 'left' ? 1 : -1;
     const cloth = (body: string, fit: Fit, opts: Parameters<Sewing['cloth']>[1] = {}, mat = red) => {
       const w = new Sewing();
       w.cloth(fit, opts);
       return c.mesh(c.group(body), w.build(), mat, { cover: true });
     };
-    cloth(`${side}_shoulder_pitch_link`, c.fit(`${side}_shoulder_pitch_link`, frame([0, 0, 0], [0, s, 0], [1, 0, 0]), { from: 0.012, to: 0.07, ease: 0.005, smooth: 9 }), { end: 'cap' });
-    cloth(`${side}_shoulder_roll_link`, c.fit(`${side}_shoulder_roll_link`, frame([0, 0, 0]), { from: -0.118, to: 0.036, ease: 0.009, smooth: 9 }), { end: 'cap', fold: (t, th) => 0.0016 * (1 + Math.sin(t * 190 + Math.sin(th) * 2)) });
-    cloth(`${side}_shoulder_yaw_link`, c.fit(`${side}_shoulder_yaw_link`, frame([0, 0, 0]), { from: -0.134, to: 0.014, ease: 0.008, smooth: 5 }), { start: 'cap', fold: (t, th) => 0.0018 * (1 + Math.sin(t * 210 + Math.sin(th * 2) * 1.5)) });
-    const along: [number, number, number] = [0.766044, 0, -0.642788];
-    const forearm = c.fit(`${side}_elbow_link`, frame([0, 0, 0], along, [0.642788, 0, 0.766044]), { from: -0.05, to: 0.106, ease: 0.008, smooth: 5 });
+    const arm = armFits(c, side), { forearm } = arm;
+    cloth(`${side}_shoulder_pitch_link`, arm.shoulder, { end: 'cap' });
+    cloth(`${side}_shoulder_roll_link`, arm.upper, { end: 'cap', fold: (t, th) => 0.0016 * (1 + Math.sin(t * 190 + Math.sin(th) * 2)) });
+    cloth(`${side}_shoulder_yaw_link`, arm.lower, { start: 'cap', fold: (t, th) => 0.0018 * (1 + Math.sin(t * 210 + Math.sin(th * 2) * 1.5)) });
     cloth(`${side}_elbow_link`, forearm, { start: 'cap' });
     const cuff = new Sewing();
     cuff.furRing(forearm, 0.1, 0.017, rand);
     c.mesh(c.group(`${side}_elbow_link`), cuff.build(), white, { cast: false });
-    // Mitten on the wrist, thumb inwards.
-    const u = V(...along), up = V(0.642788, 0, 0.766044), y = V(0, 1, 0);
-    const mitt = new Sewing();
-    const at = (d: number, h: number, w: number) => u.clone().multiplyScalar(d).addScaledVector(up, h).addScaledVector(y, w);
-    const palm: Vector3[][] = [];
-    for (let i = 0; i <= 12; i++) {
-      const k = i / 12, d = -0.036 + k * 0.126;
-      const e = Math.sqrt(Math.max(0.0004, 1 - Math.pow(Math.max(0, (k - 0.45) / 0.55), 2)));
-      const base = 0.78 + 0.22 * Math.min(1, Math.abs(k - 0.2) * 4);
-      palm.push(Array.from({ length: 18 }, (_, j) => {
-        const th = (2 * Math.PI * j) / 18;
-        return at(d, Math.cos(th) * 0.036 * e * base, -Math.sin(th) * 0.027 * e * base);
-      }));
-    }
-    mitt.grid(palm);
-    mitt.rope([at(0.012, 0.012, -s * 0.014), at(0.032, 0.022, -s * 0.03), at(0.052, 0.026, -s * 0.037), at(0.064, 0.027, -s * 0.038)], (k) => 0.0145 * (k > 0.9 ? 0.55 : 1), { sides: 12 });
-    mitt.ball(at(0.0635, 0.027, -s * 0.038), 0.0105);
-    c.mesh(c.group(`${side}_wrist_yaw_link`), mitt.build(), black, { cover: true });
+    c.mesh(c.group(`${side}_wrist_yaw_link`), mitten(side).build(), black, { cover: true });
 
     // ---------- legs ----------
-    cloth(`${side}_hip_pitch_link`, c.fit(`${side}_hip_pitch_link`, frame([0, 0, 0.004], [0, s, 0], [1, 0, 0]), { from: 0, to: 0.094, ease: 0.006 }), { end: 'cap' });
-    cloth(`${side}_hip_yaw_link`, c.fit(`${side}_hip_yaw_link`, frame([0, 0, 0]), { from: -0.226, to: 0.074, ease: 0.008, smooth: 6 }), { start: 'cap', end: 'cap', fold: (t, th) => 0.0022 * (1 + Math.sin(t * 120 + Math.sin(th * 2) * 1.8)) });
-    const shin = c.fit(`${side}_knee_link`, frame([-0.002, 0, 0]), { from: -0.262, to: 0.08, ease: 0.008, smooth: 6 });
+    const { hip, thigh, shin, foot } = legFits(c, side);
+    cloth(`${side}_hip_pitch_link`, hip, { end: 'cap' });
+    cloth(`${side}_hip_yaw_link`, thigh, { start: 'cap', end: 'cap', fold: (t, th) => 0.0022 * (1 + Math.sin(t * 120 + Math.sin(th * 2) * 1.8)) });
     cloth(`${side}_knee_link`, shin, { end: 'cap', from: -0.165, fold: (t, th) => 0.0022 * (1 + Math.sin(t * 110 + Math.sin(th * 2) * 1.8)) });
     const boot: Fit = { ...shin, r: shin.r.map((row) => row.map((v) => Math.max(v + 0.003, 0.047))) };
     cloth(`${side}_knee_link`, boot, { to: -0.145 }, black);
     const top = new Sewing();
     top.furRing(boot, -0.152, 0.019, rand);
     c.mesh(c.group(`${side}_knee_link`), top.build(), white, { cast: false });
-    // The sole stays at the robot's own foot height, so the boot never sinks into the floor.
-    const foot = c.fit(`${side}_ankle_roll_link`, frame([0.02, 0, 0]), { from: -0.0305, to: 0.036, step: 0.006, ease: 0.007, smooth: 4 });
     cloth(`${side}_ankle_roll_link`, foot, { start: 'edge', end: 'edge' }, black);
     cloth(`${side}_ankle_roll_link`, shapeTube(frame([-0.004, 0, 0]), [{ t: 0.012, front: 0.062, back: 0.049, side: 0.045 }, { t: 0.064, front: 0.044, back: 0.043, side: 0.041 }], { rows: 7, angles: 36, power: 2 }), {}, black);
   }

@@ -119,6 +119,11 @@ export class Costume {
     return fitTube(this.surface(body), f, opts);
   }
 
+  /** Declares that a free shape hanging on `on` clears `body` between two levels, standing (checked in the tests). */
+  shell(_body: string, _on: string, fit: Fit, _from: number, _to: number): Fit {
+    return fit;
+  }
+
   /** Frees the fitting points once every garment is cut. */
   finish(): void {
     this.points.clear();
