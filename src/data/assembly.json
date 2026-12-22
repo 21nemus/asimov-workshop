@@ -64,7 +64,8 @@
       {
        "name": "M4x10 Socket bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -118,12 +119,14 @@
       {
        "name": "M4x14 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x20 Socket bolt",
        "count": 1,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -170,17 +173,20 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x14 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x20 Socket bolt",
        "count": 1,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -233,7 +239,8 @@
       {
        "name": "M3x6 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -287,7 +294,8 @@
       {
        "name": "M4x14 Socket bolt",
        "count": 17,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -329,7 +337,8 @@
       {
        "name": "M4x25 Socket bolt",
        "count": 5,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -399,12 +408,14 @@
       {
        "name": "M3x10 Flat bolt",
        "count": 18,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x18 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -464,7 +475,8 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -532,7 +544,8 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 16,
-       "countNote": null
+       "countNote": null,
+       "lock": "part"
       }
      ],
      "cables": [
@@ -632,7 +645,8 @@
       {
        "name": "M4x16 Flat bolt",
        "count": 9,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -697,12 +711,14 @@
       {
        "name": "M4x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x20 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -786,12 +802,14 @@
       {
        "name": "M3x6 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       },
       {
        "name": "M4x25 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -898,7 +916,8 @@
       {
        "name": "M4x10 Socket bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -952,12 +971,14 @@
       {
        "name": "M4x14 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x20 Socket bolt",
        "count": 1,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1004,17 +1025,20 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x14 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x20 Socket bolt",
        "count": 1,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1067,7 +1091,8 @@
       {
        "name": "M3x6 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1121,7 +1146,8 @@
       {
        "name": "M4x14 Socket bolt",
        "count": 17,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -1163,7 +1189,8 @@
       {
        "name": "M4x25 Socket bolt",
        "count": 5,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1233,12 +1260,14 @@
       {
        "name": "M3x10 Flat bolt",
        "count": 18,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x18 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1298,7 +1327,8 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -1366,7 +1396,8 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 16,
-       "countNote": null
+       "countNote": null,
+       "lock": "part"
       }
      ],
      "cables": [
@@ -1466,7 +1497,8 @@
       {
        "name": "M4x16 Flat bolt",
        "count": 9,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1531,12 +1563,14 @@
       {
        "name": "M4x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x20 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -1620,12 +1654,14 @@
       {
        "name": "M3x6 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       },
       {
        "name": "M4x25 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -1723,12 +1759,14 @@
       {
        "name": "M4x10 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x18 Socket bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -1793,12 +1831,14 @@
       {
        "name": "M4x10 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x16 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [
@@ -1867,12 +1907,14 @@
       {
        "name": "M4x10 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x16 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [
@@ -1925,7 +1967,8 @@
       {
        "name": "M3x8 Flat bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [
@@ -1993,17 +2036,20 @@
       {
        "name": "M4x6 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x12 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x14 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -2073,17 +2119,20 @@
       {
        "name": "M4x6 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x12 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x14 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -2137,12 +2186,14 @@
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       },
       {
        "name": "M5x25 Socket bolt",
        "count": 5,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2207,12 +2258,14 @@
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       },
       {
        "name": "M5x25 Socket bolt",
        "count": 5,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2307,7 +2360,8 @@
       {
        "name": "M4x8 Flat bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2346,7 +2400,8 @@
       {
        "name": "M5x25 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -2406,7 +2461,8 @@
       {
        "name": "M4x16 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -2451,12 +2507,14 @@
       {
        "name": "M4x16 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       },
       {
        "name": "M4x25 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -2502,12 +2560,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -2561,7 +2621,8 @@
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2619,12 +2680,14 @@
       {
        "name": "M3x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x12 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -2698,12 +2761,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x20 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2806,12 +2871,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x16 Flat bolt",
        "count": 10,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2871,12 +2938,14 @@
       {
        "name": "M3x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x10 Flat bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -2952,12 +3021,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 16,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x10 Flat bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3009,12 +3080,14 @@
       {
        "name": "M4x12 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x30 Socket bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -3095,7 +3168,8 @@
       {
        "name": "M4x8 Flat bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3134,7 +3208,8 @@
       {
        "name": "M5x25 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -3194,7 +3269,8 @@
       {
        "name": "M4x16 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -3239,12 +3315,14 @@
       {
        "name": "M4x16 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       },
       {
        "name": "M4x25 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -3290,12 +3368,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -3349,7 +3429,8 @@
       {
        "name": "M4x8 Socket bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3407,12 +3488,14 @@
       {
        "name": "M3x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x12 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -3486,12 +3569,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 8,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x20 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3594,12 +3679,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x16 Flat bolt",
        "count": 10,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3659,12 +3746,14 @@
       {
        "name": "M3x16 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x10 Flat bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3740,12 +3829,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 16,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x10 Flat bolt",
        "count": 3,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -3797,12 +3888,14 @@
       {
        "name": "M4x12 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x30 Socket bolt",
        "count": 12,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -3891,7 +3984,8 @@
       {
        "name": "M6x85 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -3934,7 +4028,8 @@
       {
        "name": "M6x25 Flat bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [],
@@ -3988,12 +4083,14 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M4x12 Flat bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -4087,7 +4184,8 @@
       {
        "name": "M4x8 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -4190,7 +4288,8 @@
       {
        "name": "M4x20 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [],
@@ -4232,7 +4331,8 @@
       {
        "name": "M3x8 Socket bolt",
        "count": 4,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [
@@ -4301,17 +4401,20 @@
       {
        "name": "M3x12 Flat bolt",
        "count": 5,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x12 Socket bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       },
       {
        "name": "M3x20 Socket bolt",
        "count": 6,
-       "countNote": null
+       "countNote": null,
+       "lock": "yes"
       }
      ],
      "cables": [
@@ -4391,7 +4494,8 @@
       {
        "name": "M4x10 Flat bolt",
        "count": 10,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       }
      ],
      "cables": [
@@ -4457,12 +4561,14 @@
       {
        "name": "M4x8 Flat bolt",
        "count": 16,
-       "countNote": null
+       "countNote": null,
+       "lock": "no"
       },
       {
        "name": "M4x20 Flat bolt",
        "count": 2,
-       "countNote": null
+       "countNote": null,
+       "lock": null
       }
      ],
      "cables": [],
@@ -4559,12 +4665,14 @@
     {
      "name": "M3x12 Flat bolt",
      "count": 2,
-     "countNote": null
+     "countNote": null,
+     "lock": null
     },
     {
      "name": "M4x8 Socket bolt",
      "count": 4,
-     "countNote": null
+     "countNote": null,
+     "lock": "no"
     }
    ],
    "cables": [],
@@ -4634,12 +4742,14 @@
     {
      "name": "M3x8 Socket bolt",
      "count": 2,
-     "countNote": null
+     "countNote": null,
+     "lock": null
     },
     {
      "name": "M3x18 Socket bolt",
      "count": 4,
-     "countNote": null
+     "countNote": null,
+     "lock": null
     }
    ],
    "cables": [
@@ -4746,12 +4856,14 @@
     {
      "name": "M2.5x6 Socket bolt",
      "count": 8,
-     "countNote": null
+     "countNote": null,
+     "lock": null
     },
     {
      "name": "M4x14 Socket bolt",
      "count": 4,
-     "countNote": null
+     "countNote": null,
+     "lock": null
     }
    ],
    "cables": [

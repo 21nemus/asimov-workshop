@@ -1,6 +1,7 @@
 // Renderer, scene, camera and the frame loop. Owns resizing and an adaptive pixel ratio
 // that backs off when frames run long and recovers when there is headroom. It never owns
 // simulation state: subscribers get (dt, now) and do their own fixed-step bookkeeping.
+import type { FreeArea } from './fit.ts';
 import {
   ACESFilmicToneMapping,
   PCFShadowMap,
@@ -34,8 +35,10 @@ export class Stage {
   frameMs = 16.7;
   /** When set, the render loop skips drawing (e.g. the tab is hidden). */
   paused = false;
-  /** Screen area covered by UI (side panel, bottom sheet), in CSS pixels. */
+  /** Screen area covered by UI (side panel, bottom sheet), in CSS pixels, as the view has it now. */
   private insets = { right: 0, bottom: 0 };
+  /** The same area once the interface has settled: what camera shots are composed for. */
+  covered: () => { right: number; bottom: number } = () => this.insets;
 
   constructor({ canvas, maxPixelRatio = 2 }: StageOptions) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
@@ -84,11 +87,21 @@ export class Stage {
     this.camera.updateProjectionMatrix();
   }
 
+  /** Heights of the bars that lie over the top and bottom edge of the free area, in CSS pixels. */
+  bars: () => { top: number; bottom: number } = () => ({ top: 0, bottom: 0 });
+
+  /** The part of the canvas the UI leaves free, in canvas heights. */
+  get freeArea(): FreeArea & { top: number; bottom: number } {
+    const w = this.renderer.domElement.clientWidth || window.innerWidth;
+    const h = Math.max(1, this.renderer.domElement.clientHeight || window.innerHeight);
+    const { right, bottom } = this.covered(), bars = this.bars();
+    return { w: Math.max(0.2, (w - right) / h), h: Math.max(0.2, (h - bottom) / h), top: bars.top / h, bottom: bars.bottom / h };
+  }
+
   /** Width / height of the part of the canvas the UI leaves free. */
   get freeAspect(): number {
-    const w = this.renderer.domElement.clientWidth || window.innerWidth;
-    const h = this.renderer.domElement.clientHeight || window.innerHeight;
-    return Math.max(1, w - this.insets.right) / Math.max(1, h - this.insets.bottom);
+    const { w, h } = this.freeArea;
+    return w / h;
   }
 
   onFrame(cb: FrameCallback): () => void {

@@ -9,7 +9,7 @@ import { armFits, legFits, mitten } from './suit.ts';
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
-export function dressSanta(c: Costume): void {
+export function* dressSanta(c: Costume): Generator<void> {
   const rand = seeded(2412);
   const bump = clothBump();
   const red = velvet('#a00c17', '#ff6a58', bump);
@@ -84,6 +84,7 @@ export function dressSanta(c: Costume): void {
     c.mesh(l.group, trim.build(), white, { offset: pivot, cast: false });
   }
 
+  yield;
   // ---------- arms ----------
   for (const side of SIDES) {
     const cloth = (body: string, fit: Fit, opts: Parameters<Sewing['cloth']>[1] = {}, mat = red) => {
@@ -91,7 +92,7 @@ export function dressSanta(c: Costume): void {
       w.cloth(fit, opts);
       return c.mesh(c.group(body), w.build(), mat, { cover: true });
     };
-    const arm = armFits(c, side), { forearm } = arm;
+    const arm = yield* armFits(c, side), { forearm } = arm;
     cloth(`${side}_shoulder_pitch_link`, arm.shoulder, { end: 'cap' });
     cloth(`${side}_shoulder_roll_link`, arm.upper, { end: 'cap', fold: (t, th) => 0.0016 * (1 + Math.sin(t * 190 + Math.sin(th) * 2)) });
     cloth(`${side}_shoulder_yaw_link`, arm.lower, { start: 'cap', fold: (t, th) => 0.0018 * (1 + Math.sin(t * 210 + Math.sin(th * 2) * 1.5)) });
@@ -101,8 +102,9 @@ export function dressSanta(c: Costume): void {
     c.mesh(c.group(`${side}_elbow_link`), cuff.build(), white, { cast: false });
     c.mesh(c.group(`${side}_wrist_yaw_link`), mitten(side).build(), black, { cover: true });
 
+    yield;
     // ---------- legs ----------
-    const { hip, thigh, shin, foot } = legFits(c, side);
+    const { hip, thigh, shin, foot } = yield* legFits(c, side);
     cloth(`${side}_hip_pitch_link`, hip, { end: 'cap' });
     cloth(`${side}_hip_yaw_link`, thigh, { start: 'cap', end: 'cap', fold: (t, th) => 0.0022 * (1 + Math.sin(t * 120 + Math.sin(th * 2) * 1.8)) });
     cloth(`${side}_knee_link`, shin, { end: 'cap', from: -0.165, fold: (t, th) => 0.0022 * (1 + Math.sin(t * 110 + Math.sin(th * 2) * 1.8)) });
@@ -115,6 +117,7 @@ export function dressSanta(c: Costume): void {
     cloth(`${side}_ankle_roll_link`, shapeTube(frame([-0.004, 0, 0]), [{ t: 0.012, front: 0.062, back: 0.049, side: 0.045 }, { t: 0.064, front: 0.044, back: 0.043, side: 0.041 }], { rows: 7, angles: 36, power: 2 }), {}, black);
   }
 
+  yield;
   // ---------- head ----------
   const head = 'neck_pitch_link';
   const crown = c.fit(head, frame([0.012, 0, 0]), { from: 0.05, to: 0.132, ease: 0.006, smooth: 3, angles: 48 });
@@ -197,6 +200,7 @@ export function dressSanta(c: Costume): void {
     c.mesh(l.group, beard.build(), white, { offset: pivot });
   }
 
+  yield;
   // ---------- sack ----------
   {
     const l = c.hang(torso, V(-0.13, 0, 0.27), { stiffness: 110, damping: 9, limit: 0.05 });

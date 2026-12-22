@@ -1,7 +1,8 @@
 // Per-part render state for the merged CAD meshes. Every vertex carries the index of the
-// physical part it belongs to (_PART). Two small textures, indexed by part, tell the
-// shaders whether a part is visible, highlighted or ghosted, and how far it is displaced
-// (exploded views, BUILD staging). One texture write updates any number of parts.
+// physical part it belongs to (_PART). Small textures, indexed by part, tell the shaders
+// whether a part is visible, highlighted or ghosted, how far it is displaced (exploded views,
+// BUILD staging) and how it is turned about its own centre (the kit laid out on the floor).
+// One texture write updates any number of parts.
 import { DataTexture, FloatType, HalfFloatType, NearestFilter, RGBAFormat, UnsignedByteType, Vector2, type Material, type WebGLProgramParametersWithUniforms } from 'three';
 
 export const PART_TEX_WIDTH = 64;
@@ -11,10 +12,17 @@ export class PartState {
   readonly size: Vector2;
   readonly state: DataTexture;
   readonly offset: DataTexture;
+  /** Turn about the part's pivot, as a quaternion in the body frame. */
+  readonly turn: DataTexture;
+  /** What each part turns about: its centre, in the coordinates of the mesh it is merged into. */
+  readonly pivot: DataTexture;
   private readonly stateData: Uint8Array;
   private readonly offsetData: Float32Array;
+  private readonly turnData: Float32Array;
+  private readonly pivotData: Float32Array;
   private dirtyState = false;
   private dirtyOffset = false;
+  private dirtyTurn = false;
 
   constructor(count: number, halfFloat = false) {
     this.count = count;
@@ -29,6 +37,12 @@ export class PartState {
     this.offset = new DataTexture(this.offsetData, PART_TEX_WIDTH, h, RGBAFormat, halfFloat ? HalfFloatType : FloatType);
     this.offset.magFilter = this.offset.minFilter = NearestFilter;
     this.offset.needsUpdate = true;
+    this.turnData = new Float32Array(PART_TEX_WIDTH * h * 4);
+    for (let i = 0; i < PART_TEX_WIDTH * h; i++) this.turnData[4 * i + 3] = 1;
+    this.turn = new DataTexture(this.turnData, PART_TEX_WIDTH, h, RGBAFormat, FloatType);
+    this.pivotData = new Float32Array(PART_TEX_WIDTH * h * 4);
+    this.pivot = new DataTexture(this.pivotData, PART_TEX_WIDTH, h, RGBAFormat, FloatType);
+    for (const t of [this.turn, this.pivot]) { t.magFilter = t.minFilter = NearestFilter; t.needsUpdate = true; }
   }
 
   setVisible(i: number, v: boolean): void {
@@ -65,6 +79,38 @@ export class PartState {
     return [this.offsetData[4 * i], this.offsetData[4 * i + 1], this.offsetData[4 * i + 2]];
   }
 
+  /** Set once per part when the model loads. */
+  setPivot(i: number, x: number, y: number, z: number): void {
+    this.pivotData.set([x, y, z], 4 * i);
+    this.pivot.needsUpdate = true;
+  }
+
+  /** Turns a part about its centre (quaternion in the body frame; identity is as installed). */
+  setTurn(i: number, x: number, y: number, z: number, w: number): void {
+    const o = 4 * i;
+    const d = this.turnData;
+    if (d[o] !== x || d[o + 1] !== y || d[o + 2] !== z || d[o + 3] !== w) {
+      d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w;
+      this.dirtyTurn = true;
+    }
+  }
+  getTurn(i: number): [number, number, number, number] {
+    const o = 4 * i;
+    return [this.turnData[o], this.turnData[o + 1], this.turnData[o + 2], this.turnData[o + 3]];
+  }
+  isTurned(i: number): boolean { return this.turnData[4 * i + 3] !== 1; }
+
+  /** Every part back where it is installed: visible, solid, not displaced and not turned. */
+  resetPlacement(): void {
+    for (let i = 0; i < this.count; i++) {
+      this.setVisible(i, true);
+      this.setGhost(i, false);
+      this.setDim(i, 0);
+      this.setOffset(i, 0, 0, 0);
+      this.setTurn(i, 0, 0, 0, 1);
+    }
+  }
+
   setAll(fn: (i: number) => { visible?: boolean; highlight?: number; ghost?: boolean; dim?: number }): void {
     for (let i = 0; i < this.count; i++) {
       const s = fn(i);
@@ -79,10 +125,11 @@ export class PartState {
   flush(): void {
     if (this.dirtyState) { this.state.needsUpdate = true; this.dirtyState = false; }
     if (this.dirtyOffset) { this.offset.needsUpdate = true; this.dirtyOffset = false; }
+    if (this.dirtyTurn) { this.turn.needsUpdate = true; this.dirtyTurn = false; }
   }
 
   uniforms() {
-    return { partState: { value: this.state }, partOffset: { value: this.offset }, partTexSize: { value: this.size } };
+    return { partState: { value: this.state }, partOffset: { value: this.offset }, partTurn: { value: this.turn }, partPivot: { value: this.pivot }, partTexSize: { value: this.size } };
   }
 }
 
@@ -90,13 +137,22 @@ const VERTEX_HEAD = /* glsl */ `
 attribute float _part;
 uniform sampler2D partState;
 uniform sampler2D partOffset;
+uniform sampler2D partTurn;
+uniform sampler2D partPivot;
 uniform vec2 partTexSize;
 varying float vPartHighlight;
 varying float vPartDim;
+vec2 partTexel() { return (vec2(mod(_part, partTexSize.x), floor(_part / partTexSize.x)) + 0.5) / partTexSize; }
+vec3 partSpin(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+`;
+const VERTEX_NORMAL = /* glsl */ `
+objectNormal = partSpin(texture2D(partTurn, partTexel()), objectNormal);
 `;
 const VERTEX_BODY = /* glsl */ `
-vec2 partUv = (vec2(mod(_part, partTexSize.x), floor(_part / partTexSize.x)) + 0.5) / partTexSize;
+vec2 partUv = partTexel();
 vec4 pState = texture2D(partState, partUv);
+vec3 pPivot = texture2D(partPivot, partUv).xyz;
+transformed = partSpin(texture2D(partTurn, partUv), transformed - pPivot) + pPivot;
 // Offsets are stored in body-frame metres. Quantised meshes carry a uniform dequantisation
 // scale (and no rotation) in their model matrix, so divide it out to move in object space.
 transformed += texture2D(partOffset, partUv).xyz / length(modelMatrix[0].xyz);
@@ -129,6 +185,7 @@ export function applyPartShader(material: Material, state: PartState, opts: Part
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${VERTEX_HEAD}`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${VERTEX_NORMAL}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${VERTEX_BODY.replace('PART_HIDDEN_EXPR', hidden)}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\n${VERTEX_TAIL}`);
     if (shade) {

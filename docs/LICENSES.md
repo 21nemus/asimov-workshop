@@ -15,6 +15,7 @@ need the maintainer's decision before a public release.
 | `tools/` | Build and measurement tools (CAD conversion, registration, BOM and docs extraction, ankle measurement) |
 | `tests/` | Test suite |
 | `public/favicon.svg` | Original mark |
+| `public/audio/jingle-bolts.mp3`, `src/data/song.json` | "Jingle Bolts", rendered by `tools/render-song.py`. The tune of the chorus is "Jingle Bells" by James Lord Pierpont (1857, public domain); words, middle part, arrangement and every sound are original. No samples, no recordings |
 | `docs/` | Project documentation |
 
 The workshop scene is original: procedural textures and modelled props, inspired by the kind of
@@ -26,11 +27,14 @@ space in Menlo's lab photos, not a replica. No paid or third-party 3D assets are
 | --- | --- | --- | --- |
 | `public/robot/asimov-cad.glb`, `public/robot/parts.json` | `menloresearch/asimov-1@f71f3fe` `mechanical/ASV1/FullBodyAssembly/Asimov_1.STEP` | **CERN-OHL-S-2.0** (strongly reciprocal) | Tessellated, registered and simplified by `tools/`. The source is the upstream STEP; the conversion tools are in this repository. |
 | `src/data/ankle-linkage.json` | Measurements of the same CAD (`tools/measure-ankle.mjs`) | CERN-OHL-S-2.0 (derived data) | Ball centres, axes and lengths measured by this project |
+| `public/robot/lay.json` | The same CAD meshes (`tools/build-kit.mjs`, `tools/lay-flat.mjs`) | CERN-OHL-S-2.0 (derived data) | How each part lies flat in the kit |
+| `src/data/wiring.json` | `asimovinc/asimov-1@844a6e6` `electrical/wiring/*.csv` and the power board's KiCad layout | CERN-OHL-S-2.0 (derived data) | Ends, lengths and connectors from the lists; the drawn paths are this project's approximation |
 | `public/sim/asimov_1.physics.xml`, `src/data/kinematics.json`, `public/robot/sim-links.glb` | `menloresearch/asimov-1@35ae7b3` `sim-model/` (MJCF and STL meshes) | CERN-OHL-S-2.0 per the policy viewer's notices; **REVIEW** (see below) | Visual meshes stripped for physics; link meshes simplified |
 | `src/data/neck.json`, `src/data/gripper.json`, `public/robot/gripper.glb` | `menloresearch/asimov-1@43aa368` `sim-model/asimov_1_25dof` and `asimov_1_27dof` (MJCF and STL meshes) | as the row above: CERN-OHL-S-2.0 or GPL-2.0; **REVIEW** (R2) | Joint data read from the MJCF; the seven right-gripper meshes simplified |
 | `public/policy/model_aug_18_1/policy.onnx`, `mlp.bin`, `contract.json` | `menloresearch/humanoid-policy-viewer@0c21078` checkpoint `asimov/model_aug_18_1` and its `env.yaml` | **BSD-3-Clause** (the viewer's `THIRD_PARTY_NOTICES.md` releases this checkpoint under the project licence) | `mlp.bin` is the same weights re-packed; `contract.json` holds the operative values with their provenance |
 | `src/simulation/controller.ts`, `observation.ts`, `model-overlay.ts` | Ports of the viewer's control loop (`main.js main_loop`), observation code and scene overlay | **BSD-3-Clause**, © 2026 Qingzhou Lu, © 2026 Menlo Research Pte. Ltd. | Notice reproduced in `public/licenses/humanoid-policy-viewer-BSD-3-Clause.txt` |
-| `src/data/assembly.json`, `src/data/lessons.json`, `src/data/joint-specs.json` | docs.asimov.inc (assembly steps, joint and actuator tables), pinned export | No licence stated on the docs site. **REVIEW** | Step titles, part numbers, counts and table values are cited with links; prose is not copied |
+| `src/data/assembly.json`, `src/data/lessons.json`, `src/data/kit.json`, `src/data/joint-specs.json` | docs.asimov.inc (assembly steps, module checklists, joint and actuator tables), pinned export | No licence stated on the docs site. **REVIEW** | Step titles, part numbers, counts and table values are cited with links; prose is not copied |
+| `src/build/prep.ts`, `commission.ts`, `step-help.ts` | Facts from the same manual, in this project's own words | Own text: MIT. Source: no licence stated, **REVIEW** as above | Each stage links the page it follows |
 | `src/data/bom.json` | "Asimov 1 - Bill of Materials.xlsx" (BOM-ASV1-001, Public Release V1.1, 2026), supplied privately | No licence stated; Menlo distributes it through an email request form. **REVIEW: release blocker** | 316 records with sheet and row ids, including vendor names and procurement URLs. The workbook itself is not in the repository. |
 
 ### Open licence questions (REVIEW)

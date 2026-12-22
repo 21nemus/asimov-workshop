@@ -1,17 +1,12 @@
 // Builds src/data/assembly.json from the pinned docs export (.reference-cache/docs-llms-full.txt):
 // every module's documented assembly steps in order, with each step's "Parts needed" table (part
-// numbers, actuator IDs, fasteners, cables and counts), its "Tools and supplies" list and its URL,
+// numbers, actuator IDs, fasteners, cables and counts), whether it wants threadlocker on each bolt,
+// its "Tools and supplies" list and its URL,
 // plus the parts of the three units the docs have you prepare first (battery, RPU, head).
 // Only structured facts and short step titles are extracted; instruction prose is not copied.
 // Usage: node tools/build-assembly.mjs
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-
-const FULL = readFileSync('.reference-cache/docs-llms-full.txt', 'utf8');
-const sha = (s) => createHash('sha256').update(s).digest('hex');
-const pins = JSON.parse(readFileSync('references/pins.json', 'utf8'));
-const docsPin = pins.sources.find((s) => s.id === 'docs.asimov.inc');
-if (sha(FULL) !== docsPin.files['docs-llms-full.txt'].sha256) throw new Error('docs-llms-full.txt does not match the pin');
+import { writeFileSync } from 'node:fs';
+import { docsHash, docsPin, pages, plain } from './docs-pages.mjs';
 
 const MODULES = [
   { id: 'left-leg', slug: 'left-leg-module', label: 'Left leg', prefix: '600' },
@@ -32,17 +27,17 @@ const SETUPS = [
 // Items a table lists by name and the docs number elsewhere in their text ("Pi 5 (part `700_09X`)").
 const NUMBERED = { 'Raspberry Pi 5': '700_09X', 'Radxa CM5': '100_15X' };
 
-// ---- pages: every one states its own URL and its place in the manual ----
-const pages = new Map();
-for (const text of FULL.split(/\n(?=# [^\n]+\n)/)) {
-  const url = text.match(/^- Page: (\S+)$/m)?.[1];
-  if (!url) continue;
-  const section = text.match(/^- Section: (.+)$/m)?.[1].split(' › ') ?? [];
-  pages.set(url, { title: text.trim().split('\n', 1)[0].replace(/^# /, '').trim(), group: section.at(-1), text });
+/** Bolt name -> 'yes' or 'no' as the instructions ask for threadlocker, 'part' where some of the
+ *  bolts get it and others do not. A bolt they say nothing about is left out. */
+function threadlocker(page) {
+  const said = new Map();
+  let bolt = null;
+  for (const m of page.text.slice(page.text.indexOf('\n## Instructions')).matchAll(/\*\*\d+ of\*\* (M[\d.]+x\d+ (?:Socket|Flat) bolt)|(don['’]t )?apply threadlocker/gi)) {
+    if (m[1]) bolt = m[1];
+    else if (bolt) said.set(bolt, (said.get(bolt) ?? new Set()).add(m[2] ? 'no' : 'yes'));
+  }
+  return new Map([...said].map(([name, s]) => [name, s.size > 1 ? 'part' : [...s][0]]));
 }
-
-/** Cell text without links, code marks and the manual's 3D-view colour hints. */
-const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\s*\(highlighted in [^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 
 function parsePage(page) {
   const out = { parts: [], fasteners: [], cables: [], tools: [], carried: [] };
@@ -81,6 +76,8 @@ function parsePage(page) {
     const m = line.slice(2).trim().match(/^(.*?)(?:\s*\(([A-Z](?:, [A-Z])*)\))?$/);
     out.tools.push({ name: plain(m[1]), for: (m[2]?.split(', ') ?? []).map((l) => labels.get(l) ?? (() => { throw new Error(`${page.title}: no row ${l}`); })()) });
   }
+  const lock = threadlocker(page);
+  for (const f of out.fasteners) f.lock = lock.get(f.name) ?? null;
   return out;
 }
 
@@ -117,7 +114,7 @@ req('torso', 6, last('pelvis'));
 
 const finish = pages.get('https://docs.asimov.inc/asimov/1/build/assembly-steps/finish-assembly');
 const doc = {
-  source: { origin: 'https://docs.asimov.inc (llms-full.txt)', sha256: docsPin.files['docs-llms-full.txt'].sha256, retrievedAt: docsPin.retrievedAt, note: 'Step titles, part numbers, counts, tool names and URLs are extracted; instruction text is linked, not copied.' },
+  source: { origin: 'https://docs.asimov.inc (llms-full.txt)', sha256: docsHash, retrievedAt: docsPin.retrievedAt, note: 'Step titles, part numbers, counts, tool names and URLs are extracted; instruction text is linked, not copied.' },
   modules,
   setups,
   finish: { title: finish.title, url: 'https://docs.asimov.inc/asimov/1/build/assembly-steps/finish-assembly', requires: [last('torso')] },

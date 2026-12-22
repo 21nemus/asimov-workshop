@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-18T08:42:19.163Z",
- "retrieved": "2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants)",
+ "retrieved": "2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants); 2026-12-22 (asimov-1 wiring)",
  "note": "Hashes are SHA-256 of the exact bytes read from the upstream revision.",
  "sources": [
   {
@@ -603,6 +603,29 @@
     "sim-model/asimov_1_27dof/meshes/waist_yaw_link.STL": {
      "sha256": "4574372f4057cbea7a5e4032bdf45a5c132b8f80e9a4618494a248fa369ce98f",
      "bytes": 9750034
+    }
+   }
+  },
+  {
+   "id": "asimov-1@wiring",
+   "repository": "https://github.com/asimovinc/asimov-1",
+   "commit": "844a6e625fb89bb0abe45617a141c32793efdbc1",
+   "committed": "2026-12-14T08:32:12Z",
+   "title": "Match the parts lists to the BOM: 07C names, JST-XH cable length, BOM links (#37)",
+   "why": "Repository main at retrieval (2026-12-22): the current cable lists (ends and lengths) and the power distribution board, whose layout names the ports.",
+   "license": "CERN-OHL-S-2.0 (HARDWARE-LICENSE.txt); repository software GPL-2.0 (SOFTWARE-LICENSE.txt)",
+   "files": {
+    "electrical/wiring/motor-wires.csv": {
+     "sha256": "3cbdc5503c0a627fb249843772777586aa7e6b9c20b7779bcad3ce28e53a4583",
+     "bytes": 1653
+    },
+    "electrical/wiring/misc-wires.csv": {
+     "sha256": "5f524278703d30975c1096110dc513ac77934de709b2bb46c38c18b5e069e3dd",
+     "bytes": 312
+    },
+    "electrical/rpu/power_distribution/board/board.kicad_pcb": {
+     "sha256": "e2c4ca76da27ca2814e88949fa8f4f7c51ef4a8c5102e71ac4ba2d84d89e50c7",
+     "bytes": 446934
     }
    }
   }

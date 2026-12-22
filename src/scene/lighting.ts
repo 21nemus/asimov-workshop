@@ -22,8 +22,8 @@ import { ROOM } from './layout.ts';
 export interface Lighting {
   group: Group;
   key: DirectionalLight;
-  /** Re-aims the shadow frustum at a point (the robot may walk across the mat). */
-  follow(x: number, z: number): void;
+  /** Re-aims the shadow frustum at a point (the robot may walk across the mat), `half` metres to each side. */
+  follow(x: number, z: number, half?: number): void;
   setQuality(level: 'high' | 'low'): void;
   /** Scales every light together (1 = the working light the workshop is drawn in). */
   setLevel(level: number): void;
@@ -34,11 +34,16 @@ export function createLighting(scene: Scene, renderer: WebGLRenderer): Lighting 
   const group = new Group();
   group.name = 'lighting';
 
-  const pmrem = new PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
-  scene.environment = env;
+  const reflect = () => {
+    const pmrem = new PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+    pmrem.dispose();
+  };
+  reflect();
   scene.environmentIntensity = 0.38;
-  pmrem.dispose();
+  // Phones take the graphics memory back now and then. three.js uploads everything again after
+  // that, except this map, which only ever existed there.
+  renderer.domElement.addEventListener('webglcontextrestored', reflect);
 
   const hemi = new HemisphereLight(new Color('#f6f3ec'), new Color('#4a4642'), 0.42);
   group.add(hemi);
@@ -88,7 +93,12 @@ export function createLighting(scene: Scene, renderer: WebGLRenderer): Lighting 
   return {
     group,
     key,
-    follow(x, z) {
+    follow(x, z, half = 1.4) {
+      if (cam.right !== half) {
+        cam.left = cam.bottom = -half;
+        cam.right = cam.top = half;
+        cam.updateProjectionMatrix();
+      }
       key.position.set(x + 2.2, 5.0, z + 1.4);
       key.target.position.set(x, 0.5, z);
       key.target.updateMatrixWorld();

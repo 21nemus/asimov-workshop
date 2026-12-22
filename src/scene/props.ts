@@ -164,6 +164,7 @@ export function gantry(m: PropMaterials, strapMat: Material): Group {
   // Slack strap looping from the top beam, clearly not attached to anything.
   const strap = new Mesh(new TorusGeometry(0.16, 0.012, 6, 40, Math.PI * 1.15), strapMat);
   strap.rotation.z = Math.PI * 0.92;
+  strap.name = 'gantry-strap';
   g.add(place(strap, 0, H - 0.42, 0));
   const hook = new Mesh(new TorusGeometry(0.035, 0.008, 8, 20), m.darkMetal);
   g.add(place(hook, 0, H - 0.08, 0));

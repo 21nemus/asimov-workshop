@@ -1,0 +1,10 @@
+{
+  "name": "tour-parade",
+  "description": "Flat floor: stand 0.6 s, then walk a circle to the left at 0.4 m/s and 0.6 rad/s. The guided tour shows the skins on it.",
+  "ticks": 900,
+  "commands": [
+    { "tick": 0, "vx": 0, "vy": 0, "wz": 0 },
+    { "tick": 30, "vx": 0.4, "vy": 0, "wz": 0.6 }
+  ],
+  "pushes": []
+}

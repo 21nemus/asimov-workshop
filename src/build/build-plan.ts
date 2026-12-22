@@ -112,6 +112,17 @@ export function applyBuildState(robot: RobotModel, plan: ModulePlan, index: numb
   }
 }
 
+/** The structure as outlines; the actuators and boards stay solid (the wiring map). */
+export function applyGlass(robot: RobotModel): void {
+  const st = robot.state;
+  for (const p of robot.parts) {
+    const keep = p.kind === 'actuator' || p.kind === 'electronics';
+    st.setVisible(p.i, keep);
+    st.setGhost(p.i, !keep && !isSmall(p));
+  }
+  robot.setGhostPass(true);
+}
+
 /** Main parts approach from outside the module; fasteners slide in along their own axis. */
 export function planFlights(robot: RobotModel, plan: ModulePlan, sp: StepPlan, pace = 1): Flight[] {
   const view = viewOf(plan, sp);

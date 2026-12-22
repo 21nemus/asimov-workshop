@@ -9,6 +9,8 @@ export interface Label {
   /** Screen offset of the tag from its anchor, in CSS pixels. */
   dx: number;
   dy: number;
+  /** Width of the tag, measured once it is on screen. */
+  w?: number;
 }
 
 export class LabelLayer {
@@ -42,11 +44,14 @@ export class LabelLayer {
       if (!visible) continue;
       const x = (this.v.x * 0.5 + 0.5) * width, y = (-this.v.y * 0.5 + 0.5) * height;
       l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      const line = l.el.lastElementChild as HTMLElement;
-      const len = Math.hypot(l.dx, l.dy);
-      line.style.width = `${len}px`;
-      line.style.transform = `rotate(${Math.atan2(l.dy, l.dx)}rad)`;
-      (l.el.firstElementChild as HTMLElement).style.transform = `translate(${l.dx}px, ${l.dy}px) translate(${l.dx < 0 ? '-100%' : '0'}, -50%)`;
+      const line = l.el.lastElementChild as HTMLElement, tag = l.el.firstElementChild as HTMLElement;
+      // Tags stay on the screen: closer to their point, or on its other side.
+      l.w ||= tag.offsetWidth;
+      const side = l.dx < 0 ? -1 : 1, room = (side > 0 ? width - x : x) - l.w - 6;
+      const dx = room >= Math.abs(l.dx) ? l.dx : room > 12 ? side * room : -l.dx;
+      line.style.width = `${Math.hypot(dx, l.dy)}px`;
+      line.style.transform = `rotate(${Math.atan2(l.dy, dx)}rad)`;
+      tag.style.transform = `translate(${dx}px, ${l.dy}px) translate(${dx < 0 ? '-100%' : '0'}, -50%)`;
     }
   }
 }

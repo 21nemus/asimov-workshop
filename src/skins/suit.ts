@@ -1,5 +1,6 @@
 // What every full suit shares: one fitted tube per limb segment, mittens and gloves for the wrist,
-// patches sewn onto a garment, and rounded blocks for soles, pouches and tools.
+// patches sewn onto a garment, and rounded blocks for soles, pouches and tools. The fits take the
+// longest, so they too hand over between two pieces (see wardrobe.ts).
 import { Vector3 } from 'three';
 import type { Costume, SideName } from './costume.ts';
 import { frame, normalAt, pointAt, type Fit } from './fit.ts';
@@ -15,25 +16,28 @@ const outward = (side: SideName) => (side === 'left' ? 1 : -1);
 export interface ArmFits { shoulder: Fit; upper: Fit; lower: Fit; forearm: Fit }
 
 /** Sleeve pieces from the shoulder cap to the wrist, each in its own body's frame. */
-export function armFits(c: Costume, side: SideName): ArmFits {
-  return {
-    shoulder: c.fit(`${side}_shoulder_pitch_link`, frame([0, 0, 0], [0, outward(side), 0], [1, 0, 0]), { from: 0.012, to: 0.07, ease: 0.005, smooth: 9 }),
-    upper: c.fit(`${side}_shoulder_roll_link`, frame([0, 0, 0]), { from: -0.118, to: 0.036, ease: 0.009, smooth: 9 }),
-    lower: c.fit(`${side}_shoulder_yaw_link`, frame([0, 0, 0]), { from: -0.134, to: 0.014, ease: 0.008, smooth: 5 }),
-    forearm: c.fit(`${side}_elbow_link`, frame([0, 0, 0], ALONG, ACROSS), { from: -0.05, to: 0.106, ease: 0.008, smooth: 5 }),
-  };
+export function* armFits(c: Costume, side: SideName): Generator<void, ArmFits> {
+  const shoulder = c.fit(`${side}_shoulder_pitch_link`, frame([0, 0, 0], [0, outward(side), 0], [1, 0, 0]), { from: 0.012, to: 0.07, ease: 0.005, smooth: 9 });
+  const upper = c.fit(`${side}_shoulder_roll_link`, frame([0, 0, 0]), { from: -0.118, to: 0.036, ease: 0.009, smooth: 9 });
+  yield;
+  const lower = c.fit(`${side}_shoulder_yaw_link`, frame([0, 0, 0]), { from: -0.134, to: 0.014, ease: 0.008, smooth: 5 });
+  const forearm = c.fit(`${side}_elbow_link`, frame([0, 0, 0], ALONG, ACROSS), { from: -0.05, to: 0.106, ease: 0.008, smooth: 5 });
+  yield;
+  return { shoulder, upper, lower, forearm };
 }
 
 export interface LegFits { hip: Fit; thigh: Fit; shin: Fit; foot: Fit }
 
 /** Trouser pieces and the foot. The foot stops at the robot's own sole, so nothing sinks in. */
-export function legFits(c: Costume, side: SideName): LegFits {
-  return {
-    hip: c.fit(`${side}_hip_pitch_link`, frame([0, 0, 0.004], [0, outward(side), 0], [1, 0, 0]), { from: 0, to: 0.094, ease: 0.006 }),
-    thigh: c.fit(`${side}_hip_yaw_link`, frame([0, 0, 0]), { from: -0.226, to: 0.074, ease: 0.008, smooth: 6 }),
-    shin: c.fit(`${side}_knee_link`, frame([-0.002, 0, 0]), { from: -0.262, to: 0.08, ease: 0.008, smooth: 6 }),
-    foot: c.fit(`${side}_ankle_roll_link`, frame([0.02, 0, 0]), { from: -0.0305, to: 0.036, step: 0.006, ease: 0.007, smooth: 4 }),
-  };
+export function* legFits(c: Costume, side: SideName): Generator<void, LegFits> {
+  const hip = c.fit(`${side}_hip_pitch_link`, frame([0, 0, 0.004], [0, outward(side), 0], [1, 0, 0]), { from: 0, to: 0.094, ease: 0.006 });
+  const thigh = c.fit(`${side}_hip_yaw_link`, frame([0, 0, 0]), { from: -0.226, to: 0.074, ease: 0.008, smooth: 6 });
+  yield;
+  const shin = c.fit(`${side}_knee_link`, frame([-0.002, 0, 0]), { from: -0.262, to: 0.08, ease: 0.008, smooth: 6 });
+  yield;
+  const foot = c.fit(`${side}_ankle_roll_link`, frame([0.02, 0, 0]), { from: -0.0305, to: 0.036, step: 0.006, ease: 0.007, smooth: 4 });
+  yield;
+  return { hip, thigh, shin, foot };
 }
 
 /** A point on the hand: `d` along the forearm, `h` towards the thumb side up, `w` sideways. */

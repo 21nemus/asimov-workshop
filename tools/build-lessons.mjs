@@ -8,6 +8,7 @@
 //     size and head type, chosen nearest to the step's parts; mismatched counts are reported,
 //   - docs items the CAD assembly does not contain (shoes, connectors) -> listed, never drawn,
 //   - CAD parts no step mentions (heat-set inserts, pressed bearings) -> "prepared beforehand".
+// `rows` keeps the link between a docs row and its CAD parts for the kit checklist (build-kit.mjs).
 // Usage: node tools/build-lessons.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -99,8 +100,13 @@ const work = assembly.modules.map((mod) => {
   const pool = parts.filter(inModule(mod.id));
   const placed = [];
   const steps = mod.steps.map((step) => {
-    const newParts = [], notes = [], items = [], groups = [];
+    const newParts = [], notes = [], items = [], groups = [], rows = [];
     const place = (row, near) => {
+      const got = find(row, near);
+      rows.push({ name: row.partNumber ?? row.raw, cad: got });
+      return got;
+    };
+    const find = (row, near) => {
       const want = row.count ?? 1;
       const renamed = RENAMED[row.partNumber];
       const named = NAMED[row.partNumber ?? row.raw];
@@ -159,7 +165,7 @@ const work = assembly.modules.map((mod) => {
       if (host && !hosts.length) throw new Error(`${step.id}: no CAD part ${host}`);
       groups.push({ f, note: f.countNote, anchor: hosts });
     }
-    return { step, newParts, notes, items, groups };
+    return { step, newParts, notes, items, groups, rows };
   });
   return { mod, pool, steps };
 });
@@ -206,9 +212,9 @@ const lessons = work.map(({ mod, pool, steps }) => {
   const prepared = pool.filter((p) => !used.has(p.i) && (/Insert/i.test(p.name) || /11X$|19X$|21X$/.test(p.partNumber ?? '') || p.kind === 'fastener'));
   const leftovers = pool.filter((p) => !used.has(p.i) && !prepared.includes(p));
   for (const p of prepared) used.add(p.i);
-  const out = steps.map(({ step, newParts, notes, items, groups }) => ({
-    id: step.id, n: step.n, title: step.title, group: step.group, url: step.url, requires: step.requires, parts: newParts,
-    fastenerGroups: groups.map((g) => ({ name: g.f.name, type: g.type.id, docsCount: g.f.count, countNote: g.note, cad: g.take.map((p) => p.i), status: g.status })),
+  const out = steps.map(({ step, newParts, notes, items, groups, rows }) => ({
+    id: step.id, n: step.n, title: step.title, group: step.group, url: step.url, requires: step.requires, parts: newParts, rows,
+    fastenerGroups: groups.map((g) => ({ name: g.f.name, type: g.type.id, docsCount: g.f.count, countNote: g.note, lock: g.f.lock, cad: g.take.map((p) => p.i), status: g.status })),
     cables: step.cables, items, tools: step.tools,
     carried: step.carried.map((c) => ({ text: c.text, count: c.count, url: c.setup ? setups.get(c.setup).url : null })), notes,
   }));

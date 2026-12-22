@@ -9,7 +9,7 @@ import { armFits, handPoint, legFits, mitten, outline, patch, stitch, swell, typ
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
-export function dressDinosaur(c: Costume): void {
+export function* dressDinosaur(c: Costume): Generator<void> {
   const bump = clothBump();
   const green = velvet('#3b7d3a', '#b9e07f', bump);
   const cream = velvet('#e8d9a6', '#fff6d6', bump);
@@ -77,6 +77,7 @@ export function dressDinosaur(c: Costume): void {
     c.mesh(g, seams.build(), thread, { cast: false });
   }
 
+  yield;
   // ---------- tail ----------
   {
     const g = c.group(torso);
@@ -132,6 +133,7 @@ export function dressDinosaur(c: Costume): void {
     });
   }
 
+  yield;
   // ---------- plates down the back ----------
   {
     const plates = new Sewing();
@@ -142,6 +144,7 @@ export function dressDinosaur(c: Costume): void {
     c.mesh(c.group(torso), plates.build(), orange);
   }
 
+  yield;
   // ---------- arms and legs ----------
   for (const side of SIDES) {
     const s = side === 'left' ? 1 : -1;
@@ -151,7 +154,7 @@ export function dressDinosaur(c: Costume): void {
       c.mesh(c.group(`${side}_${name}`), w.build(), green, { cover: true });
     };
     const soft = (deep: number, n: number) => (t: number, th: number) => deep * (1 + Math.sin(t * n + Math.sin(th * 2) * 1.6));
-    const arm = armFits(c, side), leg = legFits(c, side);
+    const arm = yield* armFits(c, side), leg = yield* legFits(c, side);
     cloth('shoulder_pitch_link', [arm.shoulder, { end: 'cap' }]);
     cloth('shoulder_roll_link', [arm.upper, { end: 'cap', fold: soft(0.002, 150) }]);
     cloth('shoulder_yaw_link', [arm.lower, { start: 'cap', fold: soft(0.0022, 160) }]);
@@ -180,6 +183,7 @@ export function dressDinosaur(c: Costume): void {
     c.mesh(ankle, nails.build(), white);
   }
 
+  yield;
   // ---------- hood ----------
   {
     const g = c.group(head);

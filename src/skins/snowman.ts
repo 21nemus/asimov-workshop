@@ -9,7 +9,7 @@ import { armFits, handPoint, legFits, mitten, ribbon, swell } from './suit.ts';
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
-export function dressSnowman(c: Costume): void {
+export function* dressSnowman(c: Costume): Generator<void> {
   const rand = seeded(1812);
   const bump = clothBump();
   const white = snow(), black = coal();
@@ -55,6 +55,7 @@ export function dressSnowman(c: Costume): void {
     c.mesh(g, buttons.build(), black);
   }
 
+  yield;
   // ---------- scarf ----------
   {
     const g = c.group(torso), wrap = new Sewing();
@@ -92,6 +93,7 @@ export function dressSnowman(c: Costume): void {
     c.mesh(l.group, fringe.build(), velvet('#f1ece0', '#ffffff', bump), { offset: pivot });
   }
 
+  yield;
   // ---------- arms and legs ----------
   for (const side of SIDES) {
     const s = side === 'left' ? 1 : -1;
@@ -101,7 +103,7 @@ export function dressSnowman(c: Costume): void {
       for (const [f, o] of pieces) w.cloth(f, o);
       return c.mesh(c.group(`${side}_${name}`), w.build(), mat, { cover: true });
     };
-    const arm = armFits(c, side), leg = legFits(c, side);
+    const arm = yield* armFits(c, side), leg = yield* legFits(c, side);
     put('shoulder_pitch_link', bark, [arm.shoulder, { end: 'cap', fold: ridge }]);
     put('shoulder_roll_link', bark, [arm.upper, { end: 'cap', fold: ridge }]);
     put('shoulder_yaw_link', bark, [arm.lower, { start: 'cap', fold: ridge }]);
@@ -136,6 +138,7 @@ export function dressSnowman(c: Costume): void {
     c.mesh(c.group(`${side}_ankle_roll_link`), foot.build(), white, { cover: true });
   }
 
+  yield;
   // ---------- head ----------
   {
     const g = c.group(head);

@@ -33,7 +33,10 @@ export interface LessonStep {
   url: string;
   requires: string[];
   parts: number[];
-  fastenerGroups: { name: string; type: string | null; docsCount: number | null; countNote: string | null; cad: number[]; status: string }[];
+  /** The rows of the docs' parts table with the CAD parts each one stands for. */
+  rows: { name: string; cad: number[] }[];
+  /** `lock`: whether the instructions ask for threadlocker (some bolts of a line: 'part'; not said: null). */
+  fastenerGroups: { name: string; type: string | null; docsCount: number | null; countNote: string | null; lock: 'yes' | 'no' | 'part' | null; cad: number[]; status: string }[];
   cables: { name: string; count: number | null; countNote: string | null }[];
   /** Listed by the docs but not in the CAD assembly (shoes, connectors, wire): never drawn. */
   items: { name: string; count: number | null; countNote: string | null }[];

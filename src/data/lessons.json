@@ -15,6 +15,14 @@
      "parts": [
       783
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_02X",
+       "cad": [
+        783
+       ]
+      }
+     ],
      "fastenerGroups": [],
      "cables": [
       {
@@ -45,12 +53,21 @@
      "parts": [
       784
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_03C",
+       "cad": [
+        784
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Socket bolt",
        "type": "M4x10-socket",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1001,
         999,
@@ -100,12 +117,27 @@
       788,
       786
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_07X",
+       "cad": [
+        788
+       ]
+      },
+      {
+       "name": "ASV1_600_05A",
+       "cad": [
+        786
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x14 Flat bolt",
        "type": "M4x14-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         971,
         970,
@@ -121,6 +153,7 @@
        "type": "M3x20-socket",
        "docsCount": 1,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1172
        ],
@@ -163,12 +196,21 @@
      "parts": [
       787
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_06A",
+       "cad": [
+        787
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1170,
         1165,
@@ -184,6 +226,7 @@
        "type": "M4x14-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         899,
         900,
@@ -199,6 +242,7 @@
        "type": "M3x20-socket",
        "docsCount": 1,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1171
        ],
@@ -247,12 +291,21 @@
      "parts": [
       793
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_12A",
+       "cad": [
+        793
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1137,
         1136
@@ -296,12 +349,27 @@
       795,
       785
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_07C",
+       "cad": [
+        795
+       ]
+      },
+      {
+       "name": "ASV1_600_04C",
+       "cad": [
+        785
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x14 Socket bolt",
        "type": "M4x14-socket",
        "docsCount": 17,
        "countNote": null,
+       "lock": "no",
        "cad": [
         994,
         997,
@@ -357,12 +425,21 @@
      "parts": [
       782
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_01B",
+       "cad": [
+        782
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x25 Socket bolt",
        "type": "M4x25-socket",
        "docsCount": 5,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         895,
         896,
@@ -418,12 +495,33 @@
       789,
       790
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_10C",
+       "cad": [
+        791
+       ]
+      },
+      {
+       "name": "ASV1_600_08A",
+       "cad": [
+        789
+       ]
+      },
+      {
+       "name": "ASV1_600_09A",
+       "cad": [
+        790
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x10 Flat bolt",
        "type": "M3x10-flat",
        "docsCount": 18,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         964,
         948,
@@ -451,6 +549,7 @@
        "type": "M3x18-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         956,
         955,
@@ -504,12 +603,27 @@
       796,
       797
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_15X",
+       "cad": [
+        796
+       ]
+      },
+      {
+       "name": "ASV1_600_16X",
+       "cad": [
+        797
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 12,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         929,
         930,
@@ -570,12 +684,33 @@
       799,
       794
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_17B",
+       "cad": [
+        798
+       ]
+      },
+      {
+       "name": "ASV1_600_18B",
+       "cad": [
+        799
+       ]
+      },
+      {
+       "name": "ASV1_600_13C",
+       "cad": [
+        794
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 16,
        "countNote": null,
+       "lock": "part",
        "cad": [
         921,
         922,
@@ -651,12 +786,64 @@
       776,
       775
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_36A",
+       "cad": [
+        807
+       ]
+      },
+      {
+       "name": "ASV1_600_39C",
+       "cad": [
+        809
+       ]
+      },
+      {
+       "name": "ASV1_600_37C",
+       "cad": [
+        808
+       ]
+      },
+      {
+       "name": "ASV1_600_31X",
+       "cad": [
+        815
+       ]
+      },
+      {
+       "name": "ASV1_600_19X",
+       "cad": [
+        800,
+        801
+       ]
+      },
+      {
+       "name": "6mm Bore 1-Side, 2-Post Pillow Block",
+       "cad": [
+        778,
+        780,
+        779,
+        781
+       ]
+      },
+      {
+       "name": "Steel Set-Screw Collar",
+       "cad": [
+        777,
+        774,
+        776,
+        775
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
        "docsCount": 9,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         909,
         910,
@@ -707,12 +894,40 @@
       813,
       814
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_26B",
+       "cad": [
+        806
+       ]
+      },
+      {
+       "name": "ASV1_600_25A",
+       "cad": [
+        805
+       ]
+      },
+      {
+       "name": "ASV1_600_27X",
+       "cad": [
+        811,
+        812,
+        813,
+        814
+       ]
+      },
+      {
+       "name": "Shoe",
+       "cad": []
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         914,
         916,
@@ -728,6 +943,7 @@
        "type": "M4x20-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         889,
         891,
@@ -794,12 +1010,48 @@
       817,
       816
      ],
+     "rows": [
+      {
+       "name": "ASV1_600_21X",
+       "cad": [
+        802,
+        810
+       ]
+      },
+      {
+       "name": "ASV1_600_23A",
+       "cad": [
+        803
+       ]
+      },
+      {
+       "name": "ASV1_600_24A",
+       "cad": [
+        804
+       ]
+      },
+      {
+       "name": "M4 nylon-insert locknuts",
+       "cad": [
+        819,
+        818
+       ]
+      },
+      {
+       "name": "M3 steel washer",
+       "cad": [
+        817,
+        816
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "no",
        "cad": [
         932,
         933
@@ -811,6 +1063,7 @@
        "type": "M4x25-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "no",
        "cad": [
         893,
         894
@@ -860,6 +1113,7 @@
       "left-leg/13"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -956,6 +1210,14 @@
      "parts": [
       558
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_02X",
+       "cad": [
+        558
+       ]
+      }
+     ],
      "fastenerGroups": [],
      "cables": [
       {
@@ -986,12 +1248,21 @@
      "parts": [
       559
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_03C",
+       "cad": [
+        559
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Socket bolt",
        "type": "M4x10-socket",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         669,
         671,
@@ -1041,12 +1312,27 @@
       563,
       561
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_07X",
+       "cad": [
+        563
+       ]
+      },
+      {
+       "name": "ASV1_500_05A",
+       "cad": [
+        561
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x14 Flat bolt",
        "type": "M4x14-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         705,
         706,
@@ -1062,6 +1348,7 @@
        "type": "M3x20-socket",
        "docsCount": 1,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         704
        ],
@@ -1104,12 +1391,21 @@
      "parts": [
       562
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_06A",
+       "cad": [
+        562
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         758,
         720,
@@ -1125,6 +1421,7 @@
        "type": "M4x14-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         770,
         771,
@@ -1140,6 +1437,7 @@
        "type": "M3x20-socket",
        "docsCount": 1,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         683
        ],
@@ -1188,12 +1486,21 @@
      "parts": [
       568
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_12A",
+       "cad": [
+        568
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         688,
         685
@@ -1237,12 +1544,27 @@
       570,
       560
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_07C",
+       "cad": [
+        570
+       ]
+      },
+      {
+       "name": "ASV1_500_04C",
+       "cad": [
+        560
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x14 Socket bolt",
        "type": "M4x14-socket",
        "docsCount": 17,
        "countNote": null,
+       "lock": "no",
        "cad": [
         661,
         679,
@@ -1298,12 +1620,21 @@
      "parts": [
       557
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_01B",
+       "cad": [
+        557
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x25 Socket bolt",
        "type": "M4x25-socket",
        "docsCount": 5,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1127,
         1128,
@@ -1359,12 +1690,33 @@
       564,
       565
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_10C",
+       "cad": [
+        566
+       ]
+      },
+      {
+       "name": "ASV1_500_08A",
+       "cad": [
+        564
+       ]
+      },
+      {
+       "name": "ASV1_500_09A",
+       "cad": [
+        565
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x10 Flat bolt",
        "type": "M3x10-flat",
        "docsCount": 18,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         738,
         737,
@@ -1392,6 +1744,7 @@
        "type": "M3x18-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         765,
         766,
@@ -1445,12 +1798,27 @@
       571,
       572
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_15X",
+       "cad": [
+        571
+       ]
+      },
+      {
+       "name": "ASV1_500_16X",
+       "cad": [
+        572
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 12,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         718,
         717,
@@ -1511,12 +1879,33 @@
       574,
       569
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_17B",
+       "cad": [
+        573
+       ]
+      },
+      {
+       "name": "ASV1_500_18B",
+       "cad": [
+        574
+       ]
+      },
+      {
+       "name": "ASV1_500_13C",
+       "cad": [
+        569
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 16,
        "countNote": null,
+       "lock": "part",
        "cad": [
         744,
         743,
@@ -1592,12 +1981,64 @@
       552,
       550
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_36A",
+       "cad": [
+        582
+       ]
+      },
+      {
+       "name": "ASV1_500_39C",
+       "cad": [
+        584
+       ]
+      },
+      {
+       "name": "ASV1_500_37C",
+       "cad": [
+        583
+       ]
+      },
+      {
+       "name": "ASV1_500_31X",
+       "cad": [
+        590
+       ]
+      },
+      {
+       "name": "ASV1_500_19X",
+       "cad": [
+        575,
+        576
+       ]
+      },
+      {
+       "name": "6mm Bore 1-Side, 2-Post Pillow Block",
+       "cad": [
+        553,
+        555,
+        554,
+        556
+       ]
+      },
+      {
+       "name": "Steel Set-Screw Collar",
+       "cad": [
+        551,
+        549,
+        552,
+        550
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
        "docsCount": 9,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         693,
         694,
@@ -1648,12 +2089,40 @@
       588,
       589
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_26B",
+       "cad": [
+        581
+       ]
+      },
+      {
+       "name": "ASV1_500_25A",
+       "cad": [
+        580
+       ]
+      },
+      {
+       "name": "ASV1_500_27X",
+       "cad": [
+        586,
+        587,
+        588,
+        589
+       ]
+      },
+      {
+       "name": "Shoe",
+       "cad": []
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Flat bolt",
        "type": "M4x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         695,
         698,
@@ -1669,6 +2138,7 @@
        "type": "M4x20-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1134,
         1132,
@@ -1735,12 +2205,48 @@
       592,
       591
      ],
+     "rows": [
+      {
+       "name": "ASV1_500_21X",
+       "cad": [
+        577,
+        585
+       ]
+      },
+      {
+       "name": "ASV1_500_23A",
+       "cad": [
+        578
+       ]
+      },
+      {
+       "name": "ASV1_500_24A",
+       "cad": [
+        579
+       ]
+      },
+      {
+       "name": "M4 nylon-insert locknuts",
+       "cad": [
+        594,
+        593
+       ]
+      },
+      {
+       "name": "M3 steel washer",
+       "cad": [
+        592,
+        591
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x6 Socket bolt",
        "type": "M3x6-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "no",
        "cad": [
         687,
         686
@@ -1752,6 +2258,7 @@
        "type": "M4x25-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "no",
        "cad": [
         1131,
         1130
@@ -1801,6 +2308,7 @@
       "right-leg/13"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -1901,12 +2409,46 @@
       152,
       154
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_10X",
+       "cad": [
+        82
+       ]
+      },
+      {
+       "name": "ASV1_200_16A",
+       "cad": [
+        88
+       ]
+      },
+      {
+       "name": "ASV1_200_01C",
+       "cad": [
+        73
+       ]
+      },
+      {
+       "name": "M4 square nuts",
+       "cad": [
+        110,
+        153,
+        108,
+        111,
+        112,
+        109,
+        152,
+        154
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Flat bolt",
        "type": "M4x10-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         130,
         126,
@@ -1924,6 +2466,7 @@
        "type": "M4x18-socket",
        "docsCount": 8,
        "countNote": null,
+       "lock": "no",
        "cad": [
         134,
         91,
@@ -1985,12 +2528,40 @@
       138,
       140
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_11X",
+       "cad": [
+        83
+       ]
+      },
+      {
+       "name": "ASV1_200_03A",
+       "cad": [
+        75
+       ]
+      },
+      {
+       "name": "M4 nylon-insert locknuts",
+       "cad": [
+        139,
+        143,
+        141,
+        137,
+        142,
+        107,
+        138,
+        140
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Flat bolt",
        "type": "M4x10-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         195,
         202,
@@ -2006,6 +2577,7 @@
        "type": "M4x16-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "no",
        "cad": [
         196,
         201,
@@ -2070,12 +2642,40 @@
       148,
       146
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_12X",
+       "cad": [
+        84
+       ]
+      },
+      {
+       "name": "ASV1_200_02A",
+       "cad": [
+        74
+       ]
+      },
+      {
+       "name": "M4 nylon-insert locknuts",
+       "cad": [
+        145,
+        151,
+        147,
+        149,
+        150,
+        144,
+        148,
+        146
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Flat bolt",
        "type": "M4x10-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         162,
         164,
@@ -2091,6 +2691,7 @@
        "type": "M4x16-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "no",
        "cad": [
         157,
         156,
@@ -2146,12 +2747,21 @@
      "parts": [
       87
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_15C",
+       "cad": [
+        87
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x8 Flat bolt",
        "type": "M3x8-flat",
        "docsCount": 4,
        "countNote": null,
+       "lock": "no",
        "cad": [
         96,
         97,
@@ -2204,12 +2814,33 @@
       77,
       78
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_13X",
+       "cad": [
+        85
+       ]
+      },
+      {
+       "name": "ASV1_200_05B",
+       "cad": [
+        77
+       ]
+      },
+      {
+       "name": "ASV1_200_06C",
+       "cad": [
+        78
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x6 Socket bolt",
        "type": "M4x6-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         101,
         103,
@@ -2225,6 +2856,7 @@
        "type": "M4x12-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         100,
         167,
@@ -2240,6 +2872,7 @@
        "type": "M4x14-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         121,
         119,
@@ -2293,12 +2926,33 @@
       76,
       80
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_14X",
+       "cad": [
+        86
+       ]
+      },
+      {
+       "name": "ASV1_200_04B",
+       "cad": [
+        76
+       ]
+      },
+      {
+       "name": "ASV1_200_08C",
+       "cad": [
+        80
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x6 Socket bolt",
        "type": "M4x6-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         174,
         172,
@@ -2314,6 +2968,7 @@
        "type": "M4x12-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         191,
         190,
@@ -2329,6 +2984,7 @@
        "type": "M4x14-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         179,
         180,
@@ -2381,12 +3037,21 @@
      "parts": [
       79
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_07C",
+       "cad": [
+        79
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x8 Socket bolt",
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "no",
        "cad": [
         116,
         118,
@@ -2399,6 +3064,7 @@
        "type": "M5x25-socket",
        "docsCount": 5,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1139,
         1138,
@@ -2464,12 +3130,21 @@
      "parts": [
       81
      ],
+     "rows": [
+      {
+       "name": "ASV1_200_09C",
+       "cad": [
+        81
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x8 Socket bolt",
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "no",
        "cad": [
         181,
         182,
@@ -2482,6 +3157,7 @@
        "type": "M5x25-socket",
        "docsCount": 5,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         887,
         886,
@@ -2544,6 +3220,7 @@
       "pelvis/08"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -2581,12 +3258,27 @@
       1122,
       370
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_17X",
+       "cad": [
+        1122
+       ]
+      },
+      {
+       "name": "ASV1_400_04B",
+       "cad": [
+        370
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x8 Flat bolt",
        "type": "M4x8-flat",
        "docsCount": 12,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         537,
         546,
@@ -2633,12 +3325,21 @@
      "parts": [
       368
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_02A",
+       "cad": [
+        368
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M5x25 Socket bolt",
        "type": "M5x25-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         393,
         391,
@@ -2694,12 +3395,29 @@
       482,
       478
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_13C",
+       "cad": [
+        379
+       ]
+      },
+      {
+       "name": "M4 square nuts",
+       "cad": [
+        483,
+        482,
+        478
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Socket bolt",
        "type": "M4x16-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": null,
        "cad": [
         425,
         397,
@@ -2740,12 +3458,33 @@
       479,
       481
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_14C",
+       "cad": [
+        380
+       ]
+      },
+      {
+       "name": "M4 square nuts",
+       "cad": [
+        477,
+        422,
+        480,
+        476,
+        421,
+        479,
+        481
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Socket bolt",
        "type": "M4x16-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": null,
        "cad": [
         396,
         423,
@@ -2758,6 +3497,7 @@
        "type": "M4x25-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": null,
        "cad": [
         395,
         426,
@@ -2794,12 +3534,27 @@
       383,
       385
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_18X",
+       "cad": [
+        383
+       ]
+      },
+      {
+       "name": "ASV1_400_20X",
+       "cad": [
+        385
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         420,
         496,
@@ -2815,6 +3570,7 @@
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         431,
         400,
@@ -2873,12 +3629,14 @@
       "left-arm/05"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [
       {
        "name": "M4x8 Socket bolt",
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         433,
         429,
@@ -2928,12 +3686,27 @@
       369,
       367
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_03A",
+       "cad": [
+        369
+       ]
+      },
+      {
+       "name": "ASV1_400_01A",
+       "cad": [
+        367
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x16 Flat bolt",
        "type": "M3x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         515,
         520,
@@ -2949,6 +3722,7 @@
        "type": "M4x12-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         511,
         524,
@@ -3019,12 +3793,27 @@
       371,
       372
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_05A",
+       "cad": [
+        371
+       ]
+      },
+      {
+       "name": "ASV1_400_06B",
+       "cad": [
+        372
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         438,
         440,
@@ -3042,6 +3831,7 @@
        "type": "M4x20-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         508,
         505,
@@ -3095,6 +3885,20 @@
       387,
       381
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_22X",
+       "cad": [
+        387
+       ]
+      },
+      {
+       "name": "ASV1_400_15C",
+       "cad": [
+        381
+       ]
+      }
+     ],
      "fastenerGroups": [],
      "cables": [
       {
@@ -3126,12 +3930,27 @@
       374,
       373
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_08A",
+       "cad": [
+        374
+       ]
+      },
+      {
+       "name": "ASV1_400_07A",
+       "cad": [
+        373
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         460,
         413,
@@ -3147,6 +3966,7 @@
        "type": "M4x16-flat",
        "docsCount": 10,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         446,
         403,
@@ -3204,12 +4024,27 @@
       375,
       382
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_09A",
+       "cad": [
+        375
+       ]
+      },
+      {
+       "name": "ASV1_400_16C",
+       "cad": [
+        382
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x16 Flat bolt",
        "type": "M3x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         499,
         504,
@@ -3225,6 +4060,7 @@
        "type": "M4x10-flat",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         408,
         410,
@@ -3277,12 +4113,39 @@
       377,
       378
      ],
+     "rows": [
+      {
+       "name": "ASV1_400_23X",
+       "cad": [
+        388
+       ]
+      },
+      {
+       "name": "ASV1_400_10A",
+       "cad": [
+        376
+       ]
+      },
+      {
+       "name": "ASV1_400_11A",
+       "cad": [
+        377
+       ]
+      },
+      {
+       "name": "ASV1_400_12B",
+       "cad": [
+        378
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 16,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         490,
         491,
@@ -3308,6 +4171,7 @@
        "type": "M4x10-flat",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         409,
         406,
@@ -3355,12 +4219,19 @@
       "left-arm/12"
      ],
      "parts": [],
+     "rows": [
+      {
+       "name": "WAGO connector",
+       "cad": []
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x12 Socket bolt",
        "type": "M4x12-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         441,
         442,
@@ -3376,6 +4247,7 @@
        "type": "M4x30-socket",
        "docsCount": 12,
        "countNote": null,
+       "lock": null,
        "cad": [
         527,
         536,
@@ -3438,6 +4310,7 @@
       "left-arm/13"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -3487,12 +4360,27 @@
       1123,
       210
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_17X",
+       "cad": [
+        1123
+       ]
+      },
+      {
+       "name": "ASV1_300_04B",
+       "cad": [
+        210
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x8 Flat bolt",
        "type": "M4x8-flat",
        "docsCount": 12,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         252,
         255,
@@ -3539,12 +4427,21 @@
      "parts": [
       208
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_02A",
+       "cad": [
+        208
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M5x25 Socket bolt",
        "type": "M5x25-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         231,
         230,
@@ -3600,12 +4497,29 @@
       323,
       319
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_13C",
+       "cad": [
+        219
+       ]
+      },
+      {
+       "name": "M4 square nuts",
+       "cad": [
+        324,
+        323,
+        319
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Socket bolt",
        "type": "M4x16-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": null,
        "cad": [
         239,
         240,
@@ -3646,12 +4560,33 @@
       279,
       322
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_14C",
+       "cad": [
+        220
+       ]
+      },
+      {
+       "name": "M4 square nuts",
+       "cad": [
+        318,
+        280,
+        321,
+        317,
+        320,
+        279,
+        322
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x16 Socket bolt",
        "type": "M4x16-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": null,
        "cad": [
         281,
         238,
@@ -3664,6 +4599,7 @@
        "type": "M4x25-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": null,
        "cad": [
         286,
         284,
@@ -3700,12 +4636,27 @@
       223,
       225
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_18X",
+       "cad": [
+        223
+       ]
+      },
+      {
+       "name": "ASV1_300_20X",
+       "cad": [
+        225
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1148,
         1145,
@@ -3721,6 +4672,7 @@
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         362,
         365,
@@ -3779,12 +4731,14 @@
       "right-arm/05"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [
       {
        "name": "M4x8 Socket bolt",
        "type": "M4x8-socket",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         364,
         366,
@@ -3834,12 +4788,27 @@
       209,
       207
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_03A",
+       "cad": [
+        209
+       ]
+      },
+      {
+       "name": "ASV1_300_01A",
+       "cad": [
+        207
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x16 Flat bolt",
        "type": "M3x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         274,
         272,
@@ -3855,6 +4824,7 @@
        "type": "M4x12-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         268,
         266,
@@ -3925,12 +4895,27 @@
       211,
       212
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_05A",
+       "cad": [
+        211
+       ]
+      },
+      {
+       "name": "ASV1_300_06B",
+       "cad": [
+        212
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 8,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         355,
         357,
@@ -3948,6 +4933,7 @@
        "type": "M4x20-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         290,
         288,
@@ -4001,6 +4987,20 @@
       227,
       221
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_22X",
+       "cad": [
+        227
+       ]
+      },
+      {
+       "name": "ASV1_300_15C",
+       "cad": [
+        221
+       ]
+      }
+     ],
      "fastenerGroups": [],
      "cables": [
       {
@@ -4032,12 +5032,27 @@
       214,
       213
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_08A",
+       "cad": [
+        214
+       ]
+      },
+      {
+       "name": "ASV1_300_07A",
+       "cad": [
+        213
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         340,
         341,
@@ -4053,6 +5068,7 @@
        "type": "M4x16-flat",
        "docsCount": 10,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         337,
         329,
@@ -4110,12 +5126,27 @@
       215,
       222
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_09A",
+       "cad": [
+        215
+       ]
+      },
+      {
+       "name": "ASV1_300_16C",
+       "cad": [
+        222
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x16 Flat bolt",
        "type": "M3x16-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         313,
         314,
@@ -4131,6 +5162,7 @@
        "type": "M4x10-flat",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         332,
         326,
@@ -4183,12 +5215,39 @@
       217,
       218
      ],
+     "rows": [
+      {
+       "name": "ASV1_300_23X",
+       "cad": [
+        228
+       ]
+      },
+      {
+       "name": "ASV1_300_10A",
+       "cad": [
+        216
+       ]
+      },
+      {
+       "name": "ASV1_300_11A",
+       "cad": [
+        217
+       ]
+      },
+      {
+       "name": "ASV1_300_12B",
+       "cad": [
+        218
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 16,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1159,
         1164,
@@ -4214,6 +5273,7 @@
        "type": "M4x10-flat",
        "docsCount": 3,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         327,
         334,
@@ -4261,12 +5321,19 @@
       "right-arm/12"
      ],
      "parts": [],
+     "rows": [
+      {
+       "name": "WAGO connector",
+       "cad": []
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x12 Socket bolt",
        "type": "M4x12-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         351,
         352,
@@ -4282,6 +5349,7 @@
        "type": "M4x30-socket",
        "docsCount": 12,
        "countNote": null,
+       "lock": null,
        "cad": [
         241,
         250,
@@ -4344,6 +5412,7 @@
       "right-arm/13"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -4396,12 +5465,35 @@
       1030,
       1033
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_01C",
+       "cad": [
+        1010
+       ]
+      },
+      {
+       "name": "ASV1_100_07X",
+       "cad": [
+        1016,
+        1017
+       ]
+      },
+      {
+       "name": "M6 nylon-insert locknuts",
+       "cad": [
+        1030,
+        1033
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M6x85 Socket bolt",
        "type": "M6x85-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "no",
        "cad": [
         1067,
         1066
@@ -4438,12 +5530,30 @@
       1031,
       1032
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_02A",
+       "cad": [
+        1011
+       ]
+      },
+      {
+       "name": "M6 nylon-insert locknuts",
+       "cad": [
+        1034,
+        1035,
+        1031,
+        1032
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M6x25 Flat bolt",
        "type": "M6x25-flat",
        "docsCount": 4,
        "countNote": null,
+       "lock": "no",
        "cad": [
         1081,
         1080,
@@ -4489,12 +5599,27 @@
       1019,
       1012
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_09X",
+       "cad": [
+        1019
+       ]
+      },
+      {
+       "name": "ASV1_100_03A",
+       "cad": [
+        1012
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 4,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         29,
         30,
@@ -4508,6 +5633,7 @@
        "type": "M4x12-flat",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1084,
         1087,
@@ -4586,12 +5712,29 @@
      "parts": [
       1023
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_13X",
+       "cad": [
+        1023
+       ]
+      },
+      {
+       "name": "50 mm AWG 26 wire, cut from the wire and connector kit",
+       "cad": []
+      },
+      {
+       "name": "WAGO connector",
+       "cad": []
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x8 Socket bolt",
        "type": "M4x8-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1074,
         1077,
@@ -4654,6 +5797,20 @@
       1018,
       1014
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_08A",
+       "cad": [
+        1018
+       ]
+      },
+      {
+       "name": "ASV1_100_05A",
+       "cad": [
+        1014
+       ]
+      }
+     ],
      "fastenerGroups": [],
      "cables": [],
      "items": [],
@@ -4704,12 +5861,14 @@
       "pelvis/09"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [
       {
        "name": "M4x20 Socket bolt",
        "type": "M4x20-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         1072,
         1070,
@@ -4765,12 +5924,45 @@
       1028,
       1124
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_16C",
+       "cad": [
+        1025
+       ]
+      },
+      {
+       "name": "ASV1_100_15X",
+       "cad": [
+        1024
+       ]
+      },
+      {
+       "name": "Fan",
+       "cad": [
+        1027
+       ]
+      },
+      {
+       "name": "Motion Control Board",
+       "cad": [
+        1028
+       ]
+      },
+      {
+       "name": "Power Distribution Board",
+       "cad": [
+        1124
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x8 Socket bolt",
        "type": "M3x8-socket",
        "docsCount": 2,
        "countNote": "in RPU Setup",
+       "lock": null,
        "cad": [
         1178,
         1179
@@ -4782,6 +5974,7 @@
        "type": "M3x18-socket",
        "docsCount": 4,
        "countNote": "in RPU Setup",
+       "lock": null,
        "cad": [
         1175,
         1176,
@@ -4795,6 +5988,7 @@
        "type": "M3x8-socket",
        "docsCount": 4,
        "countNote": null,
+       "lock": null,
        "cad": [
         1183,
         1180,
@@ -4858,12 +6052,86 @@
       1,
       0
      ],
+     "rows": [
+      {
+       "name": "ASV1_700_05C",
+       "cad": [
+        4
+       ]
+      },
+      {
+       "name": "ASV1_700_08X",
+       "cad": [
+        7
+       ]
+      },
+      {
+       "name": "ASV1_700_09X",
+       "cad": [
+        8
+       ]
+      },
+      {
+       "name": "RPI5 Active Cooling Fan",
+       "cad": []
+      },
+      {
+       "name": "RPI5 RTC Battery",
+       "cad": []
+      },
+      {
+       "name": "ASV1_700_03C",
+       "cad": [
+        2
+       ]
+      },
+      {
+       "name": "ASV1_700_12X",
+       "cad": [
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      {
+       "name": "Head Board",
+       "cad": [
+        14
+       ]
+      },
+      {
+       "name": "Media Hat Board",
+       "cad": [
+        15
+       ]
+      },
+      {
+       "name": "ASV1_700_13X",
+       "cad": [
+        13
+       ]
+      },
+      {
+       "name": "ASV1_700_02B",
+       "cad": [
+        1
+       ]
+      },
+      {
+       "name": "ASV1_700_01B",
+       "cad": [
+        0
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M2.5x6 Socket bolt",
        "type": "M2.5x6-socket",
        "docsCount": 8,
        "countNote": "in Head Compute Unit Setup",
+       "lock": null,
        "cad": [
         38,
         31,
@@ -4881,6 +6149,7 @@
        "type": "M4x14-socket",
        "docsCount": 4,
        "countNote": "in Head Compute Unit Setup",
+       "lock": null,
        "cad": [
         47,
         48,
@@ -4894,6 +6163,7 @@
        "type": "M3x12-flat",
        "docsCount": 5,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         28,
         1106,
@@ -4908,6 +6178,7 @@
        "type": "M3x12-socket",
        "docsCount": 2,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         45,
         46
@@ -4919,6 +6190,7 @@
        "type": "M3x20-socket",
        "docsCount": 6,
        "countNote": null,
+       "lock": "yes",
        "cad": [
         44,
         43,
@@ -4996,12 +6268,33 @@
       5,
       6
      ],
+     "rows": [
+      {
+       "name": "ASV1_700_04C",
+       "cad": [
+        3
+       ]
+      },
+      {
+       "name": "ASV1_700_06C",
+       "cad": [
+        5
+       ]
+      },
+      {
+       "name": "ASV1_700_07C",
+       "cad": [
+        6
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M4x10 Flat bolt",
        "type": "M4x10-flat",
        "docsCount": 10,
        "countNote": null,
+       "lock": "no",
        "cad": [
         16,
         25,
@@ -5070,12 +6363,57 @@
       1015,
       1013
      ],
+     "rows": [
+      {
+       "name": "ASV1_100_10C",
+       "cad": [
+        1020
+       ]
+      },
+      {
+       "name": "ASV1_100_12C",
+       "cad": [
+        1022
+       ]
+      },
+      {
+       "name": "ASV1_100_11X",
+       "cad": [
+        1021
+       ]
+      },
+      {
+       "name": "ASV1_100_18X",
+       "cad": [
+        1029
+       ]
+      },
+      {
+       "name": "ASV1_100_14X",
+       "cad": [
+        1026
+       ]
+      },
+      {
+       "name": "ASV1_100_06C",
+       "cad": [
+        1015
+       ]
+      },
+      {
+       "name": "ASV1_100_04C",
+       "cad": [
+        1013
+       ]
+      }
+     ],
      "fastenerGroups": [
       {
        "name": "M3x12 Flat bolt",
        "type": "M3x12-flat",
        "docsCount": 2,
        "countNote": "in Battery Setup",
+       "lock": null,
        "cad": [
         1121,
         1120
@@ -5087,6 +6425,7 @@
        "type": "M4x8-socket",
        "docsCount": 4,
        "countNote": "in Battery Setup",
+       "lock": "no",
        "cad": [
         1115,
         1113,
@@ -5100,6 +6439,7 @@
        "type": "M4x8-flat",
        "docsCount": 16,
        "countNote": null,
+       "lock": "no",
        "cad": [
         1091,
         1099,
@@ -5125,6 +6465,7 @@
        "type": "M4x20-flat",
        "docsCount": 2,
        "countNote": null,
+       "lock": null,
        "cad": [
         1119,
         1082
@@ -5167,6 +6508,7 @@
       "torso/10"
      ],
      "parts": [],
+     "rows": [],
      "fastenerGroups": [],
      "cables": [],
      "items": [],

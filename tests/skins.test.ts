@@ -63,9 +63,9 @@ class Checked extends Costume {
     return fit;
   }
 }
-const cut = (dress: (c: Costume) => void) => {
+const cut = (dress: (c: Costume) => Generator<void>) => {
   const c = new Checked(model, { time: { value: 0 }, twinkle: { value: 1 } });
-  dress(c);
+  for (const _ of dress(c));
   return c;
 };
 const costumes = { santa: cut(dressSanta), tree: cut(dressTree), snowman: cut(dressSnowman), dinosaur: cut(dressDinosaur), mechanic: cut(dressMechanic) };

@@ -16,7 +16,7 @@ import { TRAINED_DEFAULT_POSE } from '../../robot/poses.ts';
 import { HOME } from '../../scene/layout.ts';
 import { benchLegPose, type AnkleMicroscope } from '../../understand/ankle-microscope.ts';
 import { meshFromNode } from '../../understand/node-mesh.ts';
-import { COUPLED, DRIVER_RANGE, GRIPPER, GripperBench, jawGapMm } from '../../understand/gripper-bench.ts';
+import { COUPLED, DRIVER_RANGE, GRIPPER, jawGapMm, type GripperBench } from '../../understand/gripper-bench.ts';
 import type { Side } from '../../understand/ankle-linkage.ts';
 import { applyExplode, explodeVectors } from '../../robot/explode.ts';
 import specs from '../../data/joint-specs.json' with { type: 'json' };
@@ -195,11 +195,7 @@ export class UnderstandMode implements Mode {
     this.grip = null;
     history.replaceState(null, '', '#understand/gripper');
     this.ctx.ui.hint('Drag the motor slider or pick a motion · Esc back to the robot');
-    if (!this.gripper) {
-      this.gripper = new GripperBench(this.ctx.base);
-      this.ctx.stage.scene.add(this.gripper.group);
-    }
-    const g = this.gripper;
+    const g = (this.gripper = this.ctx.gripper());
     this.renderGripper();
     g.load().then(() => {
       if (this.view !== 'gripper') return;

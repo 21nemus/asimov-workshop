@@ -34,7 +34,7 @@ function twigGeometry(): BufferGeometry {
 interface Twig { p: Vector3; dir: Vector3; out: Vector3; len: number }
 interface Lamp { p: Vector3; color: Color }
 
-export function dressTree(c: Costume): void {
+export function* dressTree(c: Costume): Generator<void> {
   const rand = seeded(1225);
   const bump = clothBump();
   const under = velvet('#0f3320', '#2f6a44', bump);
@@ -165,6 +165,7 @@ export function dressTree(c: Costume): void {
     plant(g, twigs, lights(g, spiral(body, 4.2, 96, 0.03, 0.4).filter(front)));
     balls(g, [[0.045, 0.1], [0.075, -0.62], [0.12, 0.58], [0.155, -0.2], [0.205, 0.32], [0.225, -0.58]].flatMap(([t, th]) => [pointAt(body, t, th, 0.03), pointAt(body, t + 0.02, th + Math.PI, 0.03)]), 0.0175);
   }
+  yield;
   // ---------- a short tier over the shoulders, like the top of a tree ----------
   {
     const g = c.group(torso);
@@ -175,6 +176,7 @@ export function dressTree(c: Costume): void {
     plant(g, cover(cape, 5, 0.022, 0.07, -1, rand, 0, 0.94), lights(g, spiral(cape, 1.6, 34, 0.03, 0.9)));
     balls(g, Array.from({ length: 7 }, (_, i) => pointAt(cape, 0.322 + (i % 2) * 0.026, ((i + 0.25) / 7) * 2 * Math.PI, 0.03)), 0.017);
   }
+  yield;
   // ---------- skirts of fir from the waist to above the knees ----------
   const tiers: { fit: Fit; pivot: Vector3; twig: number; rows: number; limit: number }[] = [
     { fit: shapeTube(upright, [{ t: -0.175, front: 0.212, back: 0.205, side: 0.235 }, { t: -0.052, front: 0.085, back: 0.112, side: 0.105 }], { rows: 12, angles: 60, power: 2.1 }), pivot: V(-0.006, 0, -0.02), twig: 0.088, rows: 6, limit: 0.07 },
@@ -199,6 +201,7 @@ export function dressTree(c: Costume): void {
 
   for (const side of SIDES) {
     const sg = side === 'left' ? 1 : -1;
+    yield;
     // ---------- arms: branches ----------
     const branch = (name: string, fit: Fit, rows: number, len: number, down: number, bulbsN: number, opts: Parameters<Sewing['cloth']>[1] = {}, inner = true) => {
       const g = c.group(name);
@@ -215,6 +218,7 @@ export function dressTree(c: Costume): void {
     const forearm = c.fit(`${side}_elbow_link`, frame([0, 0, 0], [0.766044, 0, -0.642788], [0.642788, 0, 0.766044]), { from: -0.05, to: 0.106, ease: 0.007, smooth: 5 });
     branch(`${side}_elbow_link`, forearm, 7, 0.056, 1, 16, { start: 'cap' });
 
+    yield;
     // ---------- legs: a trunk in two parts ----------
     const trunk = (name: string, fit: Fit, opts: Parameters<Sewing['cloth']>[1]) => {
       const w = new Sewing();
@@ -225,6 +229,7 @@ export function dressTree(c: Costume): void {
     trunk(`${side}_hip_yaw_link`, c.fit(`${side}_hip_yaw_link`, frame([0, 0, 0]), { from: -0.226, to: 0.074, ease: 0.006, smooth: 6, angles: 72 }), { start: 'cap', end: 'cap' });
     trunk(`${side}_knee_link`, c.fit(`${side}_knee_link`, frame([-0.002, 0, 0]), { from: -0.25, to: 0.08, ease: 0.006, smooth: 6, angles: 72 }), { end: 'cap' });
 
+    yield;
     // ---------- feet: gift boxes, soles at the robot's own foot height ----------
     const g = c.group(`${side}_ankle_roll_link`);
     const box = new Sewing(), ribbon = new Sewing();
@@ -242,6 +247,7 @@ export function dressTree(c: Costume): void {
     c.mesh(g, ribbon.build(), brass);
   }
 
+  yield;
   // ---------- head: the tree's top, with the face looking out below it ----------
   {
     const head = 'neck_pitch_link';

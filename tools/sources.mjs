@@ -74,6 +74,14 @@ const SOURCES = [
       'sim-model/asimov_1_25dof/meshes/*', 'sim-model/asimov_1_27dof/meshes/*',
     ],
   },
+  {
+    id: 'asimov-1@wiring', repository: 'https://github.com/asimovinc/asimov-1', commit: '844a6e625fb89bb0abe45617a141c32793efdbc1',
+    committed: '2026-12-14T08:32:12Z', title: 'Match the parts lists to the BOM: 07C names, JST-XH cable length, BOM links (#37)',
+    why: 'Repository main at retrieval (2026-12-22): the current cable lists (ends and lengths) and the power distribution board, whose layout names the ports.',
+    license: 'CERN-OHL-S-2.0 (HARDWARE-LICENSE.txt); repository software GPL-2.0 (SOFTWARE-LICENSE.txt)',
+    dir: 'asimov-1@844a6e6',
+    files: ['electrical/wiring/motor-wires.csv', 'electrical/wiring/misc-wires.csv', 'electrical/rpu/power_distribution/board/board.kicad_pcb'],
+  },
 ];
 
 const USER_SUPPLIED = [
@@ -97,7 +105,7 @@ function gitBlobSha256(repoDir, commit, path) {
 }
 
 function pin() {
-  const out = { generated: new Date().toISOString(), retrieved: '2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants)', note: 'Hashes are SHA-256 of the exact bytes read from the upstream revision.', sources: [], userSupplied: USER_SUPPLIED };
+  const out = { generated: new Date().toISOString(), retrieved: '2026-10-09 (repositories); 2026-12-22 (docs.asimov.inc export); 2026-11-18 (asimov-1 sim variants); 2026-12-22 (asimov-1 wiring)', note: 'Hashes are SHA-256 of the exact bytes read from the upstream revision.', sources: [], userSupplied: USER_SUPPLIED };
   for (const s of SOURCES) {
     const entry = { ...s, files: {} };
     delete entry.dir; delete entry.gitObjects; delete entry.lfs;
@@ -158,6 +166,13 @@ function fetchAll() {
     mkdirSync(join(CACHE, sv.dir), { recursive: true });
     const tar = execFileSync('git', ['-C', repo, 'archive', sv.commit, 'sim-model'], { maxBuffer: 1 << 30 });
     execFileSync('tar', ['-x', '-C', join(CACHE, sv.dir)], { input: tar });
+  }
+  const w = SOURCES[6];
+  for (const f of w.files) {
+    const dest = join(CACHE, w.dir, f);
+    if (existsSync(dest)) continue;
+    mkdirSync(join(dest, '..'), { recursive: true });
+    execFileSync('curl', ['-sS', '-L', '-o', dest, `${w.repository.replace('github.com', 'raw.githubusercontent.com')}/${w.commit}/${f}`]);
   }
   for (const [i, u] of SOURCES[4].urls.entries()) {
     const dest = join(CACHE, SOURCES[4].files[i]);

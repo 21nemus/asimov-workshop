@@ -7,7 +7,10 @@ import { ROOM } from './layout.ts';
 export interface Shot {
   position: [number, number, number];
   target: [number, number, number];
+  /** Vertical field of view in degrees; the workshop's normal lens when left out. */
   fov?: number;
+  /** Already fitted to the free part of the screen: not pulled back on phones. */
+  exact?: boolean;
 }
 
 export interface OrbitLimits {
@@ -31,9 +34,12 @@ export class CameraDirector {
   bounds = { minX: ROOM.backX + 0.25, maxX: ROOM.frontX - 0.2, minY: 0.12, maxY: ROOM.height - 0.15, minZ: ROOM.rightZ + 0.25, maxZ: ROOM.leftZ - 0.2 };
 
   readonly camera: PerspectiveCamera;
+  /** The normal lens: vertical field of view in degrees. */
+  readonly lens: number;
 
   constructor(camera: PerspectiveCamera, dom: HTMLElement) {
     this.camera = camera;
+    this.lens = camera.fov;
     this.controls = new OrbitControls(camera, dom);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
@@ -57,12 +63,24 @@ export class CameraDirector {
     return this.move !== null;
   }
 
+  /** Turns slowly around the subject until the next shot, in degrees per second (0 stops it). */
+  drift(speed: number): void {
+    this.controls.autoRotateSpeed = speed / 6; // three counts in turns per minute
+    this.hold(false);
+  }
+
+  /** Stops the slow turn for a while, and lets it go on. */
+  hold(on: boolean): void {
+    this.controls.autoRotate = !on && this.controls.autoRotateSpeed !== 0 && !this.reducedMotion;
+  }
+
   /** Authored camera move. Resolves when the move ends (immediately on a cut). */
   goTo(shot: Shot, duration = 1.4): Promise<void> {
     this.followTarget = null;
+    this.drift(0);
     const toT = new Vector3(...shot.target);
-    const toP = new Vector3(...shot.position).sub(toT).multiplyScalar(this.shotScale).add(toT);
-    const toFov = shot.fov ?? this.camera.fov;
+    const toP = new Vector3(...shot.position).sub(toT).multiplyScalar(shot.exact ? 1 : this.shotScale).add(toT);
+    const toFov = shot.fov ?? this.lens;
     if (this.move) this.move.resolve();
     if (this.reducedMotion || duration <= 0) {
       this.camera.position.copy(toP);
@@ -106,7 +124,7 @@ export class CameraDirector {
       this.camera.position.add(delta);
     }
     this.controls.enabled = this.move === null;
-    this.controls.update();
+    this.controls.update(dt);
     const b = this.bounds, p = this.camera.position;
     p.set(MathUtils.clamp(p.x, b.minX, b.maxX), MathUtils.clamp(p.y, b.minY, b.maxY), MathUtils.clamp(p.z, b.minZ, b.maxZ));
   }

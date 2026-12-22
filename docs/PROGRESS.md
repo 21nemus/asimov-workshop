@@ -3,6 +3,35 @@
 Running record so another session can continue without the chat history.
 Newest entries at the top of each section.
 
+## BUILD for a new owner, guided tour, song (2026-12-22)
+
+Asked for by the maintainer: make BUILD useful for someone with a kit in front of them, show the
+cables, renew the tour, and add a Christmas song with a visible play button.
+
+- **Sections of BUILD** (`src/build/section.ts`): before, kit, steps, cables, after. Deep links
+  `#build/<section>` and `#build/<module>/<step>`.
+- **Your kit**: 250 items on 8 sheets, from the manual's module checklists (`src/data/kit.json`).
+  146 parts and actuators count towards "found"; bolts and cables have ticks but do not count.
+  Ticks stay in the browser. Save and print make a list of what is missing.
+- **Cables**: 34 cables, 41 leads, from Asimov's open lists. Ends, lengths and connectors are the
+  lists'; the paths are this project's approximation and say so (`docs/SOURCES.md`).
+- **Steps**: bolts at one scale with hex key and threadlocker, tips and warnings from the manual in
+  our own words, the step's cables. A part number in a text lights the part up, also where the CAD
+  still uses the older name (`partsIn` in `guide.ts`).
+- **Before / After you build**: what the manual asks for around the build, up to standing in the
+  gantry. Nothing here connects to a robot.
+- **Tour**: nine scenes, about 95 s: robot, kit, left leg going together, cables, gantry, ankle,
+  gripper, walk and push, skins. Physics runs live in it; TEST finds its own state unchanged after.
+- **Song** "Jingle Bolts": 78 s, computed by `tools/render-song.py`, fetched on the first press.
+
+Checked: 97 tests, 95 pass, 2 skipped (need the CAD and viewer files of `.reference-cache/`).
+Layouts at 1280x800, 390x844 and 844x390; the tour with keyboard and with reduced motion; a lost
+and restored WebGL context gives the same picture. The tour in real time ran at 57 to 60 fps per
+scene in one 1280x800 window at pixel ratio 1. Not checked: a real phone, a high-resolution window
+at speed, the song by ear (levels and timing were measured only).
+
+Known: the gripper page can show 30.4 and 30.5 degrees for the same position (slider rounding).
+
 ## Three more skins: snowman, dinosaur, mechanic (2026-12-22)
 
 Chosen by the maintainer (the astronaut idea was swapped for the snowman). Same rules as below:

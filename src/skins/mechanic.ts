@@ -9,7 +9,7 @@ import { armFits, block, glove, legFits, outline, patch, ribbon, spot, stitch, t
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
-export function dressMechanic(c: Costume): void {
+export function* dressMechanic(c: Costume): Generator<void> {
   const bump = clothBump();
   const shirt = plaid(bump, '#a8332b', '#2a1a1c', '#e8d6b0');
   const blue = denim(bump), turned = denim(bump, '#8ea6c6', 'rgba(235,242,252,');
@@ -112,6 +112,7 @@ export function dressMechanic(c: Costume): void {
     c.mesh(g, rule.build(), metal);
   }
 
+  yield;
   // ---------- tool belt ----------
   {
     // It hangs from the hips, a touch lower on the right, and swings with the walk.
@@ -192,6 +193,7 @@ export function dressMechanic(c: Costume): void {
     lay(steelwork, metal); lay(wooden, wood); lay(red, redGrip); lay(gold2, brass); lay(dark, rubber);
   }
 
+  yield;
   // ---------- arms and legs ----------
   for (const side of SIDES) {
     const s = side === 'left' ? 1 : -1;
@@ -201,7 +203,7 @@ export function dressMechanic(c: Costume): void {
       return c.mesh(c.group(`${side}_${name}`), w.build(), mat, { cover: true });
     };
     const crease = (deep: number, n: number) => (t: number, th: number) => deep * (1 + Math.sin(t * n + Math.sin(th * 2 + 0.6) * 1.7));
-    const arm = armFits(c, side), leg = legFits(c, side);
+    const arm = yield* armFits(c, side), leg = yield* legFits(c, side);
     put('shoulder_pitch_link', shirt, [arm.shoulder, { end: 'cap' }]);
     put('shoulder_roll_link', shirt, [arm.upper, { end: 'cap', fold: crease(0.0018, 170) }]);
     put('shoulder_yaw_link', shirt, [arm.lower, { start: 'cap', fold: crease(0.002, 190) }]);
@@ -247,6 +249,7 @@ export function dressMechanic(c: Costume): void {
     c.mesh(ankle, eyelets.build(), brass);
   }
 
+  yield;
   // ---------- cap ----------
   {
     const g = c.group(head), f = frame([0.008, 0, 0]);

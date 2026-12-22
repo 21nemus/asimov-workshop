@@ -36,6 +36,8 @@ export const ICONS = {
   x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
   share: wrap('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'),
   hardware: wrap('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  warn: wrap('<path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.3"/>'),
+  sides: wrap('<path d="M12 4v16" stroke-dasharray="2.5 2.5"/><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4"/>'),
   sim: wrap('<circle cx="12" cy="6" r="2.2"/><path d="M12 8.2v5.3"/><circle cx="12" cy="15.5" r="2"/><path d="M12 17.5V21M9 21h6"/><path d="M5 11h3M16 11h3"/>'),
 } as const;
 

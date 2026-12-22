@@ -5,8 +5,15 @@
 An interactive robotics workshop about [Menlo Research](https://github.com/menloresearch)'s open-source
 humanoid, Asimov 1. It runs entirely in the browser:
 
-- **BUILD**: assemble the left leg (or any of the six modules) in place on the robot, step by
-  step, following Asimov's documented assembly guide. Every part is the published CAD part.
+- **BUILD**: the way of someone with a kit in front of them, in five sections:
+  - *Before you build*: tools, checking the box, battery, computer, head and motor IDs.
+  - *Your kit*: every part, actuator, bolt and cable laid out on the floor by module, with a
+    checklist, the step each one is used in, and sheets to print or save.
+  - *Build steps*: all 76 documented steps in place on the robot, with bolts at true size, the hex
+    key and threadlocker for each, and the traps to watch for. Every part is the published CAD part.
+  - *Cables*: all 34 documented cables on the robot, bus by bus, with their connectors, lengths and
+    the step they belong to.
+  - *After you build*: the checks before the first start, up to standing in the gantry.
 - **UNDERSTAND**: explode and section the robot, compare the hardware with the simulation
   model, move every joint through its range (the neck too, from Menlo's newer 25-DOF model), and
   put the parallel ankle under the microscope: the RSU linkage measured from the CAD and solved
@@ -15,7 +22,9 @@ humanoid, Asimov 1. It runs entirely in the browser:
 - **TEST**: Menlo's published walking policy running in MuJoCo, in your browser. Command it,
   push it with a defined load, change the surface, freeze any instant and read the controller's
   numbers. A fall is shown as a fall.
-- **WATCH**: a guided tour of all three, about a minute, built from the same live objects.
+- **WATCH**: a guided tour of all of it, a minute and a half, built from the same live objects.
+
+The Christmas song behind the red button is original too, apart from its tune.
 
 This is an independent educational project. It is not affiliated with or endorsed by Menlo
 Research.
@@ -51,8 +60,8 @@ npm install
 npm run dev
 ```
 
-Then open http://127.0.0.1:5180/. Deep links: `#build/left-leg%2F03`, `#understand/ankle`,
-`#understand/gripper`, `#test`, `#watch`.
+Then open http://127.0.0.1:5180/. Deep links: `#build/left-leg/03`, `#build/kit`, `#build/cables`,
+`#build/before`, `#build/after`, `#understand/ankle`, `#understand/gripper`, `#test`, `#watch`.
 
 ```bash
 npm test
@@ -73,11 +82,12 @@ for example a GitHub Pages project site. Nothing is deployed by this repository.
 | Esc | back to the workshop (or close the drawer) |
 | ← → , R | BUILD: previous / next step, replay |
 | Space, F, R, P | TEST: start or pause, freeze or resume, reset, push |
-| Space, → | WATCH: pause, skip |
+| Space, ← → | WATCH: pause, previous or next scene |
 
 Mouse or touch: drag to orbit, scroll or pinch to zoom, click a part to read its tag. The part
 finder in the workshop panel reaches every part from the keyboard. "Copy link" copies a link to
-the current view (area and step are in the URL); nothing is posted anywhere. `prefers-reduced-motion`
+the current view (area and step are in the URL); nothing is posted anywhere. Ticks in the kit and
+the checklists stay in your browser. `prefers-reduced-motion`
 replaces camera moves and animations with cuts and still poses.
 
 ## Repository layout
@@ -85,7 +95,7 @@ replaces camera moves and animations with cuts and still poses.
 ```
 src/            application (see docs/ARCHITECTURE.md)
 src/data/       extracted and measured data (see docs/SOURCES.md)
-public/         robot meshes, physics model, policy, licence texts
+public/         robot meshes, physics model, policy, song, licence texts
 tools/          the pipeline that builds the data and meshes from the pinned sources
 tests/          Node test suite
 references/     pins.json: SHA-256 of every source file used
@@ -112,4 +122,5 @@ questions to settle before a public release.
 
 Asimov 1, its CAD, simulation model, documentation and walking policy: Menlo Research.
 Policy viewer: Qingzhou Lu and Menlo Research. MuJoCo: Google DeepMind. three.js: its
-authors. Fonts: Barlow and Barlow Condensed (Jeremy Tribby), IBM Plex Mono (IBM).
+authors. Fonts: Barlow and Barlow Condensed (Jeremy Tribby), IBM Plex Mono (IBM). The chorus of
+"Jingle Bolts" uses the tune of "Jingle Bells" (James Lord Pierpont, 1857, public domain).

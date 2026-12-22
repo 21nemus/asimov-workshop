@@ -29,11 +29,23 @@ src/
     highlights.ts            highlight layers over the per-part highlight channel
     modes/
       explore-mode.ts        home: areas, part finder, part tags
-      build-mode.ts          BUILD (uses build/build-plan.ts)
+      build-mode.ts          BUILD: switches between its five sections (build/section.ts)
       understand-mode.ts     UNDERSTAND: explode, section, sim model, joints, ankle microscope
       test-mode.ts           TEST: live policy, push, surface, freeze and inspect
-      watch-mode.ts          WATCH: the guided tour, built from the same objects
-  build/build-plan.ts        assembly plans from the docs lessons; step state, flights, shots
+      watch-mode.ts          WATCH: the timeline, bar and end card of the guided tour
+  build/
+    section.ts               the sections of BUILD and their addresses (`route()`)
+    build-plan.ts            assembly plans from the docs lessons; step state, flights, shots
+    steps-section.ts         build steps; step-help.ts holds the tips and warnings per step
+    kit-section.ts           your kit: list and ticks; kit-layout, kit-sheets, kit-view and
+                             kit-cables lay the parts out on the floor
+    cables-section.ts        cables; cables.ts and cable-geometry.ts draw them on the robot
+    guide-section.ts         before and after you build; prep.ts and commission.ts are their data,
+                             guide-view.ts poses the robot for each stage
+    ticks.ts, kit-store.ts   ticks kept in localStorage
+  tour/                      the scenes of WATCH ("beats"): build-beats.ts and lab-beats.ts, over
+                             the small interface in beat.ts
+  audio/song.ts              the song: one mp3, fetched when play is pressed
   understand/
     ankle-linkage.ts         exact RSU loop closure (IK, Newton FK, docs mapping, torque map)
     ankle-microscope.ts      live linkage: crank and rod proxies posed from the closure
@@ -53,9 +65,10 @@ src/
     materials.ts             BOM finish to PBR, with provenance
     poses.ts, explode.ts     named poses, standing on the floor; exploded view vectors
   scene/                     stage, workshop, lighting, props, procedural textures, layout,
-                             camera director, force arrow, contact shadows
+                             camera director, framing (fit.ts), force arrow, contact shadows
   ui/                        DOM helpers, components, icons, part tag, labels, sources drawer
-  catalog/catalog.ts         BOM, lessons and assembly lookups for a part
+  catalog/                   BOM, lessons and assembly lookups for a part; kit, bolts and hex
+                             keys, wiring, firmware facts
   config/support.ts          optional support card (disabled)
   data/                      extracted and measured data (see SOURCES.md)
 ```
@@ -71,6 +84,20 @@ offset texture (exploded view, BUILD flights), which is in body-frame metres.
 Per-part state lives in two small textures indexed by part. Every merged mesh vertex carries
 its part index (`_PART`), and patched built-in materials read the textures to hide, highlight,
 dim, ghost or offset any part. One texture upload per frame covers any number of changes.
+
+## Shared objects
+
+The kit on the floor, the cables and the gripper are heavy to make and used by more than one mode.
+The app context makes each of them once, on first use (`ctx.kit()`, `ctx.cables()`,
+`ctx.gripper()`), and the tour shows the same ones as BUILD and UNDERSTAND. Costumes are cut one
+garment per frame (`Wardrobe.prepare`), so that the tour's last scene does not stall.
+
+## Framing
+
+`fitShot()` in `scene/fit.ts` finds the closest camera position from a given direction that keeps a
+set of points inside the free part of the screen, that is, what the panel, the caption, the bar and
+the end card leave over (`Stage.freeArea`). The kit, the guides and the whole tour use it, so one
+description of a shot works on a desktop window and on a phone, upright or on its side.
 
 ## Simulation boundary
 
@@ -97,7 +124,8 @@ against a headless harness that runs the viewer's own modules (`tools/baseline/`
 
 WebGL 2, ACES tone mapping, sRGB, PCF soft shadows from one key light that follows the robot,
 rect-area ceiling panels, a rim light, a prefiltered room environment. Adaptive pixel ratio
-backs off under load. The camera aims at the middle of the area the panel leaves free
+backs off under load. If the browser takes the WebGL context away and gives it back, three.js
+restores its own state and `lighting.ts` renders the environment again. The camera aims at the middle of the area the panel leaves free
 (`Stage.setInsets`, a pure frustum shift) and pulls authored shots back on portrait phones.
 `prefers-reduced-motion` turns camera moves into cuts and part flights and tour motions into
 static poses.
@@ -105,5 +133,5 @@ static poses.
 ## What is deliberately not here
 
 No server, no login, no telemetry, no external requests at runtime other than the app's own
-files. No wallet code. No sharing integrations. The support card renders only if a maintainer
+files. Nothing plays sound until the song's button is pressed. No wallet code. No sharing integrations. The support card renders only if a maintainer
 enables it with verified entries.

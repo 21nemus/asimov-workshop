@@ -13,10 +13,10 @@ import { skinPicker } from '../../ui/skins.ts';
 export const HERO_SHOT = { position: [HOME.x + 2.35, 1.3, 1.7] as [number, number, number], target: [HOME.x, 0.64, 0] as [number, number, number] };
 
 const AREAS: { id: ModeId; title: string; icon: IconName; text: string }[] = [
-  { id: 'build', title: 'BUILD', icon: 'build', text: 'Assemble the left leg in place, step by step, from Menlo’s documented assembly guide.' },
-  { id: 'understand', title: 'UNDERSTAND', icon: 'understand', text: 'Section, explode and isolate the robot. Follow the parallel ankle linkage under the microscope.' },
+  { id: 'build', title: 'BUILD', icon: 'build', text: 'From the kit to the first start: every part, step and cable, after Asimov’s own manual.' },
+  { id: 'understand', title: 'UNDERSTAND', icon: 'understand', text: 'Section, explode and isolate the robot. See how the ankle and the gripper work.' },
   { id: 'test', title: 'TEST', icon: 'test', text: 'Run Menlo’s published walking policy in live physics, push it, and freeze any moment.' },
-  { id: 'watch', title: 'WATCH', icon: 'watch', text: 'A guided tour of all three, about a minute.' },
+  { id: 'watch', title: 'WATCH', icon: 'watch', text: 'A guided tour from the kit to the first steps, a minute and a half.' },
 ];
 
 export class ExploreMode implements Mode {
@@ -116,7 +116,7 @@ export class ExploreMode implements Mode {
     clear(panel.body);
     const actions: HTMLElement[] = [];
     const step = stepOf(p);
-    if (step && step.lesson.id === 'left-leg') actions.push(button(`Build step ${step.step.n}`, { icon: 'build', kind: 'primary', onClick: () => void this.ctx.go('build', { step: step.step.id }) }));
+    if (step) actions.push(button(`Build step ${step.step.n}`, { icon: 'build', kind: 'primary', onClick: () => void this.ctx.go('build', { step: step.step.id }) }));
     actions.push(button('Back', { icon: 'prev', kind: 'quiet', onClick: () => { this.ctx.selection.set(null); this.showHome(); } }));
     panel.body.append(partCard(p, actions));
   }

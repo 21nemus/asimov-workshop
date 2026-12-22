@@ -11,6 +11,7 @@ import {
   MeshBasicMaterial,
   MeshDepthMaterial,
   MeshLambertMaterial,
+  Quaternion,
   RGBADepthPacking,
   Ray,
   Vector3,
@@ -23,6 +24,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RobotRig } from './rig.ts';
 import { PartState, applyPartShader } from './part-state.ts';
 import { createRobotMaterials, type MaterialClass } from './materials.ts';
+import { cornersOf } from '../scene/fit.ts';
 
 export interface PartInfo {
   i: number;
@@ -83,6 +85,8 @@ function createGhostMaterial(): MeshLambertMaterial {
 
 const tmpMatrix = new Matrix4();
 const tmpRay = new Ray();
+const partRay = new Ray();
+const tmpQ = new Quaternion();
 const tmpBox = new Box3();
 const tmpV = new Vector3();
 const va = new Vector3(), vb = new Vector3(), vc = new Vector3();
@@ -170,6 +174,11 @@ export class RobotModel {
         this.ghostDepthMeshes.push(depth);
       }
     }
+    // A part turns about its centre, given to the shader in the units of its merged mesh.
+    for (const p of this.parts) {
+      const { position, scale } = this.meshOf(p);
+      this.state.setPivot(p.i, (p.center[0] - position.x) / scale.x, (p.center[1] - position.y) / scale.y, (p.center[2] - position.z) / scale.z);
+    }
     this.loaded = true;
   }
 
@@ -185,14 +194,20 @@ export class RobotModel {
     return m;
   }
 
-  /** World-space bounding box of a part (rig pose + any offset applied). */
+  /** World-space bounding box of a part (rig pose, offset and turn applied). */
   partWorldBox(part: PartInfo, out = new Box3()): Box3 {
     const body = this.rig.body(part.body).content;
     body.updateWorldMatrix(true, false);
     const [ox, oy, oz] = this.state.getOffset(part.i);
     const c = tmpV.set(part.center[0] + ox, part.center[1] + oy, part.center[2] + oz);
-    out.setFromCenterAndSize(c, new Vector3(...part.size));
-    return out.applyMatrix4(body.matrixWorld);
+    out.setFromCenterAndSize(new Vector3(), new Vector3(...part.size));
+    tmpMatrix.makeRotationFromQuaternion(tmpQ.set(...this.state.getTurn(part.i))).setPosition(c).premultiply(body.matrixWorld);
+    return out.applyMatrix4(tmpMatrix);
+  }
+
+  /** The corners of these parts' boxes in the world: what a camera has to keep in view. */
+  corners(parts: PartInfo[]): Vector3[] {
+    return parts.flatMap((p) => cornersOf(this.partWorldBox(p)));
   }
 
   partWorldCenter(part: PartInfo, out = new Vector3()): Vector3 {
@@ -215,10 +230,18 @@ export class RobotModel {
       tmpRay.copy(raycaster.ray).applyMatrix4(tmpMatrix);
       for (const p of list) {
         if (!this.state.isVisible(p.i) || (filter && !filter(p))) continue;
+        // Take the ray to the part as installed, instead of moving its triangles.
         const [ox, oy, oz] = this.state.getOffset(p.i);
-        tmpBox.setFromCenterAndSize(tmpV.set(p.center[0] + ox, p.center[1] + oy, p.center[2] + oz), new Vector3(p.size[0] + 0.002, p.size[1] + 0.002, p.size[2] + 0.002));
-        if (!tmpRay.intersectsBox(tmpBox)) continue;
-        const hit = this.rayPart(p, tmpRay, [ox, oy, oz]);
+        partRay.copy(tmpRay);
+        partRay.origin.sub(tmpV.set(ox, oy, oz));
+        if (this.state.isTurned(p.i)) {
+          tmpQ.set(...this.state.getTurn(p.i)).conjugate();
+          partRay.origin.sub(tmpV.set(...p.center)).applyQuaternion(tmpQ).add(tmpV);
+          partRay.direction.applyQuaternion(tmpQ);
+        }
+        tmpBox.setFromCenterAndSize(tmpV.set(...p.center), new Vector3(p.size[0] + 0.002, p.size[1] + 0.002, p.size[2] + 0.002));
+        if (!partRay.intersectsBox(tmpBox)) continue;
+        const hit = this.rayPart(p, partRay);
         if (hit === null) continue;
         const point = tmpRay.at(hit, new Vector3()).applyMatrix4(content.matrixWorld);
         const distance = point.distanceTo(raycaster.ray.origin);
@@ -229,7 +252,7 @@ export class RobotModel {
   }
 
   /** Ray (body frame) against a part's triangles; returns the ray parameter or null. */
-  private rayPart(p: PartInfo, ray: Ray, offset: [number, number, number]): number | null {
+  private rayPart(p: PartInfo, ray: Ray): number | null {
     const mesh = this.meshOf(p);
     const geo = mesh.geometry as BufferGeometry;
     const pos = geo.getAttribute('position');
@@ -243,9 +266,6 @@ export class RobotModel {
       va.fromBufferAttribute(pos, index.getX(i)).applyMatrix4(local);
       vb.fromBufferAttribute(pos, index.getX(i + 1)).applyMatrix4(local);
       vc.fromBufferAttribute(pos, index.getX(i + 2)).applyMatrix4(local);
-      va.x += offset[0]; va.y += offset[1]; va.z += offset[2];
-      vb.x += offset[0]; vb.y += offset[1]; vb.z += offset[2];
-      vc.x += offset[0]; vc.y += offset[1]; vc.z += offset[2];
       const hit = ray.intersectTriangle(va, vb, vc, false, tmpV);
       if (hit) {
         const t = hit.distanceTo(ray.origin);

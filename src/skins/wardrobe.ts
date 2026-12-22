@@ -9,8 +9,8 @@ import { Signal } from '../ui/dom.ts';
 import { SKINS, wornIn, type SkinId } from './catalog.ts';
 import type { Costume } from './costume.ts';
 
-/** Each costume is its own download. */
-const TAILOR: Record<SkinId, () => Promise<(c: Costume) => void>> = {
+/** Each costume is its own download. It is sewn garment by garment: the function pauses after each one. */
+const TAILOR: Record<SkinId, () => Promise<(c: Costume) => Generator<void>>> = {
   santa: async () => (await import('./santa.ts')).dressSanta,
   tree: async () => (await import('./tree.ts')).dressTree,
   snowman: async () => (await import('./snowman.ts')).dressSnowman,
@@ -23,6 +23,7 @@ export interface WardrobeState { skin: SkinId | null; dim: boolean; busy: boolea
 export class Wardrobe {
   readonly state = new Signal<WardrobeState>({ skin: null, dim: false, busy: false });
   private readonly built = new Map<SkinId, Costume>();
+  private readonly orders = new Map<SkinId, Promise<void>>();
   private readonly clock = { time: { value: 0 }, twinkle: { value: 1 } };
   private readonly robot: RobotModel;
   private readonly lighting: Lighting;
@@ -52,6 +53,29 @@ export class Wardrobe {
     return { ...s, target: [x, y + 0.13, z], position: [x + (s.position[0] - x) * k, y + 0.13 + (s.position[1] - y) * k, z + (s.position[2] - z) * k] };
   }
 
+  /** Makes a costume without putting it on. It is made once, however often it is asked for. */
+  prepare(skin: SkinId): Promise<void> {
+    let order = this.orders.get(skin);
+    if (!order) {
+      this.orders.set(skin, (order = this.sew(skin)));
+      order.catch(() => this.orders.delete(skin)); // a failed download can be tried again
+    }
+    return order;
+  }
+
+  private async sew(skin: SkinId): Promise<void> {
+    const [{ Costume }, dress] = await Promise.all([import('./costume.ts'), TAILOR[skin]()]);
+    const costume = new Costume(this.robot, this.clock);
+    // One garment at a time, with a frame in between: the picture keeps moving.
+    for (const _ of dress(costume)) {
+      costume.setVisible(false);
+      await new Promise((next) => setTimeout(next));
+    }
+    costume.finish();
+    costume.setVisible(false);
+    this.built.set(skin, costume);
+  }
+
   /** Puts a skin on (or takes it off with null). The skin's own code loads on first use. */
   async wear(skin: SkinId | null): Promise<void> {
     if (skin === this.skin && !this.state.value.busy) return;
@@ -59,15 +83,7 @@ export class Wardrobe {
     if (skin && !this.built.has(skin)) {
       this.state.set({ ...this.state.value, busy: true });
       try {
-        const { Costume } = await import('./costume.ts');
-        const dress = await TAILOR[skin]();
-        if (!this.built.has(skin)) {
-          const costume = new Costume(this.robot, this.clock);
-          dress(costume);
-          costume.finish();
-          costume.setVisible(false);
-          this.built.set(skin, costume);
-        }
+        await this.prepare(skin);
       } catch (e) {
         if (ticket === this.request) this.state.set({ ...this.state.value, busy: false });
         throw e;

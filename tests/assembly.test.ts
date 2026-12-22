@@ -3,7 +3,7 @@
 // cannot reach the TEST simulation.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { LESSONS } from '../src/catalog/catalog.ts';
 import { PartState } from '../src/robot/part-state.ts';
 import { applyBuildState, planModule } from '../src/build/build-plan.ts';
@@ -73,7 +73,7 @@ test('assembling step by step (as "assemble the rest" does) ends where a direct 
 });
 
 test('BUILD code cannot reach the TEST simulation', () => {
-  for (const f of ['src/build/build-plan.ts', 'src/app/modes/build-mode.ts']) {
+  for (const f of [...readdirSync(new URL('../src/build/', import.meta.url)).map((n) => `src/build/${n}`), 'src/app/modes/build-mode.ts']) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.doesNotMatch(src, /from ['"][^'"]*simulation\//, `${f} imports simulation code`);
     assert.doesNotMatch(src, /\.sim\(|simIfLoaded/, `${f} asks for the simulation`);

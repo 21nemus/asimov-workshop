@@ -30,9 +30,35 @@ export function frame(origin: [number, number, number], u: [number, number, numb
   return { origin: new Vector3(...origin), u: uu, a: aa, b: new Vector3().crossVectors(uu, aa) };
 }
 
+const WAYS = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)]);
+
+/**
+ * Drops the points that cannot be on the outline: those inside the polygon through the farthest
+ * points in sixteen directions. The hull stays the same, and there is far less to sort.
+ */
+function rim(points: number[]): number[] {
+  const far = new Float64Array(16).fill(-Infinity), at = new Int32Array(16);
+  for (let i = 0; i < points.length; i += 2) {
+    const x = points[i], y = points[i + 1];
+    for (let k = 0; k < 16; k++) { const d = x * WAYS[k][0] + y * WAYS[k][1]; if (d > far[k]) { far[k] = d; at[k] = i; } }
+  }
+  const corners = [...at].filter((i, k) => i !== at[(k + 15) % 16]), edges = corners.length;
+  if (edges < 3) return points;
+  const x0 = corners.map((i) => points[i]), y0 = corners.map((i) => points[i + 1]);
+  const ex = x0.map((x, k) => x0[(k + 1) % edges] - x), ey = y0.map((y, k) => y0[(k + 1) % edges] - y);
+  const out: number[] = [];
+  for (let i = 0; i < points.length; i += 2) {
+    const x = points[i], y = points[i + 1];
+    let k = 0;
+    while (k < edges && ex[k] * (y - y0[k]) - ey[k] * (x - x0[k]) > 1e-9) k++;
+    if (k < edges) out.push(x, y);
+  }
+  return out;
+}
+
 /** Counter-clockwise convex hull of 2D points (monotone chain), flat [x, y, ...] in and out. */
-export function hull2(points: number[]): number[] {
-  const n = points.length / 2;
+export function hull2(all: number[]): number[] {
+  const points = rim(all), n = points.length / 2;
   const order = Array.from({ length: n }, (_, i) => i).sort((i, j) => points[2 * i] - points[2 * j] || points[2 * i + 1] - points[2 * j + 1]);
   const cross = (o: number, p: number, q: number) =>
     (points[2 * p] - points[2 * o]) * (points[2 * q + 1] - points[2 * o + 1]) - (points[2 * p + 1] - points[2 * o + 1]) * (points[2 * q] - points[2 * o]);

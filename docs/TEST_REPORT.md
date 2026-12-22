@@ -4,6 +4,26 @@ Date: 2026-10-09. Machine: macOS (Apple silicon), Node 22.14.0, Chromium (Claude
 browser pane). Commands: `npm test` (Node test runner, TypeScript stripped), `npx tsc --noEmit`,
 `npx vite build`.
 
+## BUILD sections, tour and song (2026-12-22)
+
+`npm test`: 97 tests, 95 pass, 2 skipped (they need CAD and viewer files that are not on the test
+machine; `npm run sources:fetch` restores them). `npx tsc --noEmit` and `npm run build` pass.
+
+| File | What it proves |
+| --- | --- |
+| `kit.test.ts` | Every CAD part is accounted for exactly once; amounts match the CAD; every item says where it is used; the sheets lie on the mat without overlap in both layouts; every cable in the pack has a drawing at its listed length |
+| `wiring.test.ts` | 25 actuators on five buses, linked by the 32 listed motor leads; each bus is an unbroken chain; no cable is drawn longer than it is and its path meets both sockets; its stages are real steps in build order |
+| `guides.test.ts` | Every part, bolt, cable and step the guides and the step help point at exists; every bolt has a hex key; addresses open where they say; no em dashes |
+| `tour.test.ts` | Nine scenes with their own names; the policy walks the parade without falling and stays on the mat; framing fills the free area and stays inside it on three screen shapes; the song file is there and its lines are in order |
+| `assembly.test.ts` | Now covers every file in `src/build/`: none can reach the simulation |
+
+By hand, in the desktop app's browser pane: the tour in all nine scenes at 1280x800, 390x844 and
+844x390, with keyboard and with reduced motion; the BUILD sections at the same sizes; TEST state
+before and after the tour identical (time, tick, positions, velocities, friction); WebGL context
+lost and restored on the kit page with an identical picture. Real time at 1280x800, pixel ratio 1:
+57 to 60 fps per scene, longest hitch 134 ms, at a cut. Not checked: a real phone, a window at
+high pixel density at speed, the song by ear.
+
 ## Thigh housing regression verification (2026-10-21)
 
 On branch `fix/build-thigh-housing-mesh`: **52/52 tests pass**, including eight new

@@ -1,18 +1,22 @@
 // Shared application context handed to every mode. Modes coordinate through it and never
 // reach into each other: BUILD and UNDERSTAND pose a display copy of the rig, TEST owns the
 // physics, and the pose driver decides which of them the rig follows.
-import type { Group } from 'three';
+import type { Group, Raycaster } from 'three';
 import type { Stage } from '../scene/stage.ts';
 import type { CameraDirector } from '../scene/camera-director.ts';
 import type { RobotModel, PartInfo, PartHit } from '../robot/robot-model.ts';
 import type { Workshop } from '../scene/workshop.ts';
 import type { Lighting } from '../scene/lighting.ts';
+import type { ContactShadows } from '../scene/contact-shadows.ts';
 import type { Drawer, Panel } from '../ui/components.ts';
 import type { Signal } from '../ui/dom.ts';
 import type { SimulationAdapter } from '../simulation/adapter.ts';
 import type { Highlights } from './highlights.ts';
 import type { AnkleBench } from '../understand/ankle-bench.ts';
 import type { AnkleMicroscope } from '../understand/ankle-microscope.ts';
+import type { GripperBench } from '../understand/gripper-bench.ts';
+import type { CableSet } from '../build/cables.ts';
+import type { KitView } from '../build/kit-view.ts';
 import type { Wardrobe } from '../skins/wardrobe.ts';
 import type { Side } from '../understand/ankle-linkage.ts';
 import { standOnFloor, TRAINED_DEFAULT_POSE } from '../robot/poses.ts';
@@ -30,8 +34,8 @@ export interface Mode {
   update?(dt: number): void;
   /** Keyboard shortcuts while the mode is active; return true when handled. */
   key?(e: KeyboardEvent): boolean;
-  /** A click on the 3D view (null when it hit no visible part). */
-  pick?(hit: PartHit | null): void;
+  /** A click on the 3D view (null when it hit no visible part), with its ray for things that are not parts. */
+  pick?(hit: PartHit | null, ray?: Raycaster): void;
   /** Hover filter: parts the mode lets the pointer highlight. */
   hoverable?(p: PartInfo): boolean;
 }
@@ -135,12 +139,18 @@ export interface AppContext {
   robot: RobotModel;
   workshop: Workshop;
   lighting: Lighting;
+  /** The soft shadows under the feet (hidden while the robot is in pieces on the floor). */
+  contact: ContactShadows;
   mjFrame: Group;
   /** Display transform above the MuJoCo frame (identity except on the mechanism bench). */
   mount: Group;
   /** The ankle mechanism bench and the per-ankle microscopes (shared by UNDERSTAND and WATCH). */
   bench: AnkleBench;
   microscope(side: Side): AnkleMicroscope;
+  /** The gripper bench, the robot's cables and the kit on the floor: made on first use, shared with WATCH. */
+  gripper(): GripperBench;
+  cables(): CableSet;
+  kit(): Promise<KitView>;
   ui: Ui;
   pose: PoseDriver;
   selection: Signal<PartInfo | null>;

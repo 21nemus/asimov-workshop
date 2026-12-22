@@ -10,6 +10,9 @@ import { createMujocoFrameRoot } from '../utils/frames.ts';
 import { ContactShadows } from '../scene/contact-shadows.ts';
 import { AnkleBench } from '../understand/ankle-bench.ts';
 import { AnkleMicroscope } from '../understand/ankle-microscope.ts';
+import { GripperBench } from '../understand/gripper-bench.ts';
+import { CableSet } from '../build/cables.ts';
+import { KitView } from '../build/kit-view.ts';
 import type { Side } from '../understand/ankle-linkage.ts';
 import { HOME } from '../scene/layout.ts';
 import { Signal } from '../ui/dom.ts';
@@ -36,9 +39,11 @@ function bootState(text: string, fraction?: number) {
 }
 
 function parseHash(): { mode: ModeId; params: ModeParams } {
-  const [id, arg] = location.hash.replace(/^#/, '').split('/');
+  const [id, ...rest] = location.hash.replace(/^#/, '').split('/');
   const mode = (MODE_IDS as string[]).includes(id) ? (id as ModeId) : 'explore';
-  return { mode, params: arg ? { step: decodeURIComponent(arg) } : {} };
+  let step = rest.join('/');
+  try { step = decodeURIComponent(step); } catch { /* a stray % in a hand-typed address */ }
+  return { mode, params: step ? { step } : {} };
 }
 
 export async function startApp(): Promise<void> {
@@ -119,8 +124,11 @@ export async function startApp(): Promise<void> {
   stage.scene.add(bench.fixture);
   stage.onFrame((dt) => bench.update(dt));
   const microscopes = new Map<Side, AnkleMicroscope>();
+  let gripper: GripperBench | null = null, cables: CableSet | null = null, kit: Promise<KitView> | null = null;
+  const contact = new ContactShadows(robot.rig);
+  stage.scene.add(contact.group);
   const ctx: AppContext = {
-    base, stage, camera, robot, workshop, lighting, mjFrame, mount, bench, ui: shell, pose, selection, highlights, wardrobe, syncUrl,
+    base, stage, camera, robot, workshop, lighting, contact, mjFrame, mount, bench, ui: shell, pose, selection, highlights, wardrobe, syncUrl,
     microscope(side) {
       let m = microscopes.get(side);
       if (!m) {
@@ -128,6 +136,19 @@ export async function startApp(): Promise<void> {
         microscopes.set(side, m);
       }
       return m;
+    },
+    gripper() {
+      if (!gripper) stage.scene.add((gripper = new GripperBench(base)).group);
+      return gripper;
+    },
+    cables: () => (cables ??= new CableSet(robot)),
+    kit() {
+      if (!kit) {
+        const small = Math.min(window.innerWidth, window.innerHeight) <= 720;
+        kit = KitView.load(base, robot, small ? 850 : 1300, stage.freeAspect < 0.9).then((view) => { stage.scene.add(view.group); return view; });
+        kit.catch(() => { kit = null; });
+      }
+      return kit;
     },
     reducedMotion: () => camera.reducedMotion,
     sim(onProgress) {
@@ -175,7 +196,7 @@ export async function startApp(): Promise<void> {
     down = null;
     if (!d || d.id !== e.pointerId || !current?.pick) return;
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
-    current.pick(pickAt(e.clientX, e.clientY));
+    current.pick(pickAt(e.clientX, e.clientY), raycaster);
   });
   let hoverEvent: PointerEvent | null = null;
   let lastHover = 0;
@@ -194,14 +215,37 @@ export async function startApp(): Promise<void> {
 
   // The 3D view stays centred in the part of the screen the panel leaves free.
   const inset = { right: 0, bottom: 0 };
-  stage.onLateFrame((dt) => {
-    const p = shell.panel.el;
-    let right = 0, bottom = 0;
-    if (shell.panel.open && p.offsetWidth > 0) {
-      const w = uiRoot.clientWidth, hgt = uiRoot.clientHeight;
-      if (p.offsetWidth > w * 0.8) bottom = Math.min(hgt * 0.55, Math.max(0, hgt - p.offsetTop));
-      else right = Math.max(0, w - p.offsetLeft);
+  // On a low, wide screen the tour's end card stands beside the robot, like a panel.
+  const cardLeft = () => {
+    const left = uiRoot.querySelector('.endcard')?.getBoundingClientRect().left ?? 0;
+    return left > uiRoot.clientWidth * 0.35 ? left : null;
+  };
+  stage.covered = () => {
+    const p = shell.panel.el, card = cardLeft();
+    if (card !== null) return { right: uiRoot.clientWidth - card, bottom: 0 };
+    if (!shell.panel.open || p.offsetWidth === 0) return { right: 0, bottom: 0 };
+    const w = uiRoot.clientWidth, hgt = uiRoot.clientHeight;
+    return p.offsetWidth > w * 0.8
+      ? { right: 0, bottom: Math.min(hgt * 0.55, Math.max(0, hgt - p.offsetTop)) }
+      : { right: Math.max(0, w - p.offsetLeft), bottom: 0 };
+  };
+  stage.bars = () => {
+    const edge = (sel: string) => uiRoot.querySelector<HTMLElement>(sel)?.getBoundingClientRect();
+    const hgt = uiRoot.clientHeight, brand = edge('.brand'), social = edge('.social'), nav = edge('.nav');
+    const low = ['.tourbar', '.endcard', '.caption--in'].map(edge);
+    // The guided tour leaves only the song's button at the top, and its caption and controls below.
+    // On a wide screen that button is in the corner, beside the subject and not above it.
+    if (cardLeft() !== null) return { top: 8, bottom: 8 };
+    if (low[0] || low[1]) {
+      const song = edge('.song__btn'), above = song && song.left < uiRoot.clientWidth * 0.75 ? song.bottom : 0;
+      return { top: above + 8, bottom: hgt - Math.min(...low.map((r) => r?.top ?? hgt)) + 8 };
     }
+    // The X links sit under the title on narrow screens, and in the lower corner on wide ones.
+    const top = Math.max(brand?.bottom ?? 0, social && social.top < hgt / 2 ? social.bottom : 0) + 8;
+    return { top, bottom: nav && nav.top < hgt - stage.covered().bottom ? hgt - nav.top + 8 : 0 };
+  };
+  stage.onLateFrame((dt) => {
+    const { right, bottom } = stage.covered();
     const k = camera.reducedMotion ? 1 : 1 - Math.exp(-dt * 7);
     inset.right += (right - inset.right) * k;
     inset.bottom += (bottom - inset.bottom) * k;
@@ -209,8 +253,6 @@ export async function startApp(): Promise<void> {
   });
 
   // Mode updates, then the pose, then the per-part state upload, then the camera and the render.
-  const contact = new ContactShadows(robot.rig);
-  stage.scene.add(contact.group);
   stage.onFrame((dt) => current?.update?.(dt));
   stage.onFrame((dt) => pose.update(dt));
   stage.onFrame((dt) => wardrobe.update(dt));
